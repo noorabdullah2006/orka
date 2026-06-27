@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Word Counter | Count Words, Characters & Reading Time | OrkaTool</title>
+
+<meta name="description" content="Count words, characters, sentences, paragraphs, and reading time instantly with OrkaTool's free online Word Counter. Analyze keyword frequency and writing statistics.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/word-counter">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Word Counter | OrkaTool">
+<meta property="og:description" content="Count words, characters, reading time, and analyze text online for free.">
+<meta property="og:url" content="https://orkatool.com/text/word-counter">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Word Counter | OrkaTool">
+<meta name="twitter:description" content="Instantly count words, characters, and reading time with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Word Counter",
+  "url": "https://orkatool.com/text/word-counter",
+  "description": "Count words, characters, sentences, paragraphs, and reading time online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* dark mode toggle */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header icon buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.9fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left card - bigger editor */
+    .left-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .left-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 450px !important;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    .live-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.5rem;
+      padding: 1rem;
+      background: rgba(0,0,0,0.02);
+      border-top: 1px solid #d0def5;
+    }
+
+    body.dark .live-stats {
+      border-top-color: #4c6390;
+    }
+
+    .stat-cell {
+      text-align: center;
+      padding: 0.25rem;
+    }
+
+    .stat-num {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: #3f6ac0;
+    }
+
+    .stat-label {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      color: #5e729e;
+    }
+
+    body.dark .stat-label {
+      color: #b6caf0;
+    }
+
+    /* right card - bigger */
+    .right-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .section-title {
+      font-weight: 600;
+      font-size: 1rem;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #3f6ac0;
+    }
+
+    /* keyword full list scroll */
+    .keyword-full-list {
+      max-height: 220px;
+      overflow-y: auto;
+      border: 1px solid #d0def5;
+      border-radius: 1.5rem;
+      padding: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    body.dark .keyword-full-list {
+      border-color: #4c6390;
+    }
+
+    .keyword-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.3rem 0.5rem;
+      border-bottom: 1px dashed #d0def5;
+      font-size: 0.9rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .keyword-item {
+      border-bottom-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .keyword-count {
+      font-weight: 600;
+      color: #3f6ac0;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-between;
+      margin: 0.5rem 0;
+      color: #1f3a6b;
+    }
+
+    body.dark .stats-row {
+      color: #deeaff;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: #d0def5;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 0.5rem 0;
+    }
+
+    body.dark .progress-bar {
+      background: #4c6390;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #3f6ac0;
+      width: 0%;
+    }
+
+    .score-circle {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: conic-gradient(#3f6ac0 0deg 270deg, #d0def5 270deg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .score-circle {
+      background: conic-gradient(#3f6ac0 0deg 270deg, #4c6390 270deg);
+    }
+
+    /* goal box */
+    .goal-box {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .goal-box {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    /* ACTION BUTTONS - prominent and arranged */
+    .action-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+      margin: 1rem 0 0;
+    }
+
+    .action-btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      padding: 0.8rem 0.5rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+      transition: 0.2s;
+      min-width: 0;
+      white-space: nowrap;
+    }
+
+    .action-btn i {
+      font-size: 1.1rem;
+    }
+
+    .action-btn.secondary {
+      background: white;
+      color: #1f3a6b;
+      border: 2px solid #3f6ac0;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .action-btn.secondary {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .action-btn.secondary:hover {
+      background: #eef2f6;
+      color: #1f3a6b;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    body.dark .action-btn.secondary:hover {
+      background: #2d3648;
+      color: #deeaff;
+      border-color: #6f95e5;
+    }
+
+    .action-btn:hover {
+      background: #2b4d9e;
+      transform: scale(1.02);
+    }
+
+    .action-btn.secondary:hover {
+      background: #eef2f6;
+    }
+
+    body.dark .action-btn.secondary:hover {
+      background: #2d3648;
+    }
+
+    /* tablet: 2 columns */
+    @media (max-width: 900px) {
+      .action-strip {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* mobile: 1 column */
+    @media (max-width: 500px) {
+      .action-strip {
+        grid-template-columns: 1fr;
+      }
+      .action-btn {
+        justify-content: flex-start;
+        padding: 0.8rem 1.5rem;
+      }
+    }
+
+    /* seo footer */
+    .seo-block {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .seo-block {
+      background: #1b2333;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-brain"></i>Word Counter</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar (prominent) -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+    <!-- Undo button -->
+    <button class="tool-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left column: editor + action strip -->
+    <div>
+      <div class="left-card">
+        <textarea id="codeMirrorArea"></textarea>
+        <div class="live-stats" id="liveStats">
+          <div class="stat-cell"><span class="stat-num" id="wordCount">0</span><div class="stat-label">Words</div></div>
+          <div class="stat-cell"><span class="stat-num" id="charCount">0</span><div class="stat-label">Chars</div></div>
+          <div class="stat-cell"><span class="stat-num" id="charNoSpace">0</span><div class="stat-label">No spaces</div></div>
+          <div class="stat-cell"><span class="stat-num" id="sentCount">0</span><div class="stat-label">Sentences</div></div>
+          <div class="stat-cell"><span class="stat-num" id="paraCount">0</span><div class="stat-label">Paragraphs</div></div>
+          <div class="stat-cell"><span class="stat-num" id="readTime">0.0</span><div class="stat-label">Read (min)</div></div>
+          <div class="stat-cell"><span class="stat-num" id="speakTime">0.0</span><div class="stat-label">Speak (min)</div></div>
+          <div class="stat-cell"><span class="stat-num" id="typingWpm">0</span><div class="stat-label">Typing WPM</div></div>
+        </div>
+      </div>
+
+      <!-- ACTION BUTTONS - now in a grid, prominent -->
+      <div class="action-strip">
+        <button class="action-btn" id="analyzeBtn"><i class="fa-solid fa-chart-simple"></i> Analyze</button>
+        <button class="action-btn secondary" id="removeSpacesBtn"><i class="fa-solid fa-arrows-left-right"></i> Remove Spaces</button>
+        <button class="action-btn secondary" id="removeDuplicatesBtn"><i class="fa-solid fa-union"></i> Remove Duplicates</button>
+        <button class="action-btn secondary" id="sortWordsBtn"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A-Z</button>
+        <button class="action-btn secondary" id="reverseBtn"><i class="fa-solid fa-rotate-left"></i> Reverse</button>
+        <button class="action-btn secondary" id="uppercaseBtn"><i class="fa-solid fa-uppercase"></i> UPPERCASE</button>
+        <button class="action-btn secondary" id="lowercaseBtn"><i class="fa-solid fa-lowercase"></i> lowercase</button>
+        <button class="action-btn secondary" id="capitalizeBtn"><i class="fa-solid fa-font"></i> Capitalize</button>
+      </div>
+    </div>
+
+    <!-- right column: analysis panel -->
+    <div class="right-card">
+      <!-- Keyword density with FULL list -->
+      <div class="section-title"><i class="fa-solid fa-key"></i> Keyword Density (all words)</div>
+      <div id="keywordFullList" class="keyword-full-list">Loading...</div>
+
+      <!-- text stats + vocabulary -->
+      <div class="section-title"><i class="fa-solid fa-chart-pie"></i> Text Statistics</div>
+      <div id="textStats" class="stats-row"></div>
+      <div class="stats-row"><span>Vocabulary diversity</span> <span id="vocabPercent">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="vocabBar" style="width:0%"></div></div>
+
+      <!-- writing score & readability -->
+      <div style="display: flex; gap: 1.5rem; margin: 1.5rem 0;">
+        <div style="flex:1">
+          <div class="section-title"><i class="fa-regular fa-star"></i> Writing Score</div>
+          <div id="writingScoreDisplay" style="display: flex; align-items: center; gap: 1rem;">
+            <div class="score-circle" id="scoreCircle">82</div>
+            <div style="flex:1">
+              <div>Vocab <span id="scoreVocab">16</span>/20</div><div class="progress-bar"><div class="progress-fill" id="barVocab" style="width:80%"></div></div>
+              <div>Sentence <span id="scoreSent">15</span>/20</div><div class="progress-bar"><div class="progress-fill" id="barSent" style="width:75%"></div></div>
+              <div>Readability <span id="scoreRead">14</span>/20</div><div class="progress-bar"><div class="progress-fill" id="barRead" style="width:70%"></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="flex:1">
+          <div class="section-title"><i class="fa-solid fa-gauge"></i> Readability</div>
+          <div id="readabilityDiv">Grade: 8 (Medium)</div>
+          <div>Flesch: <span id="fleschScore">65.2</span></div>
+          <div style="margin-top:0.5rem;">Language: <span id="detectedLang">English</span></div>
+        </div>
+      </div>
+
+      <!-- speaking speed selector -->
+      <div style="display: flex; align-items: center; gap: 1rem; margin:0.5rem 0;">
+        <span>Speaking speed:</span>
+        <select id="speakSpeed" class="chip" style="background:var(--surface); color:var(--text); border:1px solid var(--border); border-radius:40px; padding:0.3rem 1rem;">
+          <option value="0.8">🐢 Slow</option>
+          <option value="1" selected>⚡ Normal</option>
+          <option value="1.3">🚀 Fast</option>
+        </select>
+      </div>
+
+      <!-- Goal Tracker -->
+      <div class="section-title"><i class="fa-solid fa-bullseye"></i> Writing Goal</div>
+      <div id="goalTracker" class="goal-box"></div>
+    </div>
+  </div>
+
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  // ---- CodeMirror editor ----
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  // Start with blank screen
+  editor.setValue('');
+
+  // ---- Custom Undo stack (for button actions) ----
+  let undoStack = [];
+  let ignoreNextChange = false; // to avoid double push
+
+  // Save current state to undo stack (call before any custom modification)
+  function pushUndo() {
+    undoStack.push(editor.getValue());
+    if (undoStack.length > 30) undoStack.shift();
+  }
+
+  // Undo last custom action
+  function undo() {
+    if (undoStack.length > 0) {
+      const previous = undoStack.pop();
+      ignoreNextChange = true;
+      editor.setValue(previous);
+      ignoreNextChange = false;
+    } else {
+      alert('Nothing to undo');
+    }
+  }
+
+  // Wrapper for custom actions
+  function performAction(actionFn) {
+    pushUndo();
+    actionFn();
+  }
+
+  // Helper to set text and update (without extra undo)
+  function setText(newText) {
+    if (newText !== editor.getValue()) {
+      editor.setValue(newText);
+    }
+  }
+
+  // ---- DOM elements ----
+  const wordSpan = document.getElementById('wordCount');
+  const charSpan = document.getElementById('charCount');
+  const charNoSpaceSpan = document.getElementById('charNoSpace');
+  const sentSpan = document.getElementById('sentCount');
+  const paraSpan = document.getElementById('paraCount');
+  const readSpan = document.getElementById('readTime');
+  const speakSpan = document.getElementById('speakTime');
+  const wpmSpan = document.getElementById('typingWpm');
+  const keywordFullDiv = document.getElementById('keywordFullList');
+  const textStatsDiv = document.getElementById('textStats');
+  const vocabPercent = document.getElementById('vocabPercent');
+  const vocabBar = document.getElementById('vocabBar');
+  const scoreCircle = document.getElementById('scoreCircle');
+  const scoreVocab = document.getElementById('scoreVocab');
+  const scoreSent = document.getElementById('scoreSent');
+  const scoreRead = document.getElementById('scoreRead');
+  const barVocab = document.getElementById('barVocab');
+  const barSent = document.getElementById('barSent');
+  const barRead = document.getElementById('barRead');
+  const readabilityDiv = document.getElementById('readabilityDiv');
+  const fleschSpan = document.getElementById('fleschScore');
+  const langSpan = document.getElementById('detectedLang');
+  const goalDiv = document.getElementById('goalTracker');
+  const speakSpeedSelect = document.getElementById('speakSpeed');
+
+  // Utility functions
+  function getText() { return editor.getValue(); }
+
+  // Counters
+  function countWords(s) { return s.split(/\s+/).filter(w => w.length).length; }
+  function countChars(s) { return s.length; }
+  function countCharsNoSpace(s) { return s.replace(/\s+/g, '').length; }
+  function countSentences(s) {
+    const matches = s.match(/[.!?]+(\s|$)/g);
+    return matches ? matches.length : (s.trim() ? 1 : 0);
+  }
+  function countParagraphs(s) { return s.split(/\n\s*\n/).filter(p => p.trim()).length || (s.trim() ? 1 : 0); }
+  function readingTime(words) { return (words / 200).toFixed(1); }
+  function speakingTime(words, speed = 1) { return (words / (130 * speed)).toFixed(1); }
+
+  // typing speed
+  let lastLength = 0, lastTime = Date.now(), wpm = 0;
+  function updateTypingSpeed() {
+    const newLen = getText().length;
+    const now = Date.now();
+    const deltaTime = (now - lastTime) / 1000 / 60; // minutes
+    if (deltaTime > 0) {
+      const charsTyped = Math.abs(newLen - lastLength);
+      const wordsTyped = charsTyped / 5;
+      wpm = Math.round(wordsTyped / deltaTime);
+      if (wpm > 300) wpm = 300;
+    }
+    wpmSpan.innerText = wpm;
+    lastLength = newLen;
+    lastTime = now;
+  }
+
+  // FULL keyword list with counts (all words)
+  function getFullKeywordList(text) {
+    const words = text.toLowerCase().split(/\s+/).filter(w => w.length > 0);
+    const freq = {};
+    words.forEach(w => freq[w] = (freq[w] || 0) + 1);
+    const sorted = Object.entries(freq).sort((a,b) => b[1] - a[1]);
+    if (sorted.length === 0) return '<div class="keyword-item">No words</div>';
+    return sorted.map(([word, count]) => {
+      return `<div class="keyword-item"><span>${word}</span> <span class="keyword-count">${count}</span></div>`;
+    }).join('');
+  }
+
+  // language detection
+  function detectLanguage(text) {
+    if (/[а-яА-Я]/.test(text)) return 'Russian';
+    if (/[áéíóúñ]/.test(text)) return 'Spanish';
+    if (/[äöüß]/.test(text)) return 'German';
+    return 'English';
+  }
+
+  // flesch grade
+  function fleschGrade(text) {
+    const sentences = countSentences(text) || 1;
+    const words = countWords(text) || 1;
+    const syllables = (text.match(/[aeiouyAEIOUY]+/g) || []).length;
+    return (0.39 * (words / sentences) + 11.8 * (syllables / words) - 15.59).toFixed(1);
+  }
+
+  // writing score
+  function calcScore(text) {
+    const words = text.split(/\s+/).filter(w => w.length);
+    const unique = new Set(words.map(w => w.toLowerCase())).size;
+    const vocabScore = Math.min(20, Math.floor((unique / (words.length || 1)) * 30));
+    const sentLen = words.length / (countSentences(text) || 1);
+    const sentScore = sentLen > 25 ? 10 : (sentLen < 10 ? 18 : 15);
+    const grade = parseFloat(fleschGrade(text)) || 10;
+    const readScore = grade < 7 ? 19 : (grade < 11 ? 15 : 11);
+    const total = Math.min(100, vocabScore + sentScore + readScore + 30);
+    return { total, vocab: vocabScore, sent: sentScore, read: readScore };
+  }
+
+  // main update
+  function updateAll() {
+    const txt = getText();
+    const words = countWords(txt);
+    wordSpan.innerText = words;
+    charSpan.innerText = countChars(txt);
+    charNoSpaceSpan.innerText = countCharsNoSpace(txt);
+    const sents = countSentences(txt);
+    sentSpan.innerText = sents;
+    paraSpan.innerText = countParagraphs(txt);
+    const read = readingTime(words);
+    readSpan.innerText = read;
+    const speed = parseFloat(speakSpeedSelect.value);
+    speakSpan.innerText = speakingTime(words, speed);
+    updateTypingSpeed();
+
+    // full keyword list
+    keywordFullDiv.innerHTML = getFullKeywordList(txt);
+
+    // vocabulary
+    const wordArray = txt.split(/\s+/).filter(w => w.length);
+    const uniqueWords = new Set(wordArray.map(w => w.toLowerCase())).size;
+    const vocab = wordArray.length ? ((uniqueWords / wordArray.length) * 100).toFixed(1) : 0;
+    vocabPercent.innerText = vocab + '%';
+    vocabBar.style.width = vocab + '%';
+    const avgWordLen = (wordArray.reduce((a,w)=> a + w.length,0) / (wordArray.length||1)).toFixed(1);
+    const longest = wordArray.reduce((a,b)=> a.length > b.length ? a : b, '');
+    textStatsDiv.innerHTML = `Avg length: ${avgWordLen} chars | Longest: ${longest.substring(0,12)}`;
+
+    // writing score
+    const score = calcScore(txt);
+    scoreCircle.innerText = score.total;
+    scoreVocab.innerText = score.vocab;
+    scoreSent.innerText = score.sent;
+    scoreRead.innerText = score.read;
+    barVocab.style.width = (score.vocab/20*100) + '%';
+    barSent.style.width = (score.sent/20*100) + '%';
+    barRead.style.width = (score.read/20*100) + '%';
+
+    // readability
+    const grade = fleschGrade(txt);
+    const flesch = (206.835 - 1.015*(words/sents) - 84.6*(grade/10)).toFixed(1);
+    let level = 'Easy';
+    if (grade > 12) level = 'Hard';
+    else if (grade > 8) level = 'Medium';
+    readabilityDiv.innerHTML = `Grade: ${grade} (${level})`;
+    fleschSpan.innerText = flesch;
+    langSpan.innerText = detectLanguage(txt);
+
+    // goal (default 200)
+    const goal = 200;
+    const progress = Math.min(100, (words / goal) * 100);
+    goalDiv.innerHTML = `
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span><i class="fa-solid fa-bullseye"></i> Goal: <strong>200 words</strong></span>
+        <input class="chip" type="number" id="goalInput" value="200" min="1" style="width:80px; background:var(--surface); color:var(--text); text-align:center; border:1px solid var(--border); border-radius:40px; padding:0.2rem 0.5rem;">
+      </div>
+      <div class="progress-bar" style="margin:0.5rem 0;"><div class="progress-fill" style="width:${progress}%"></div></div>
+      <div style="display:flex; justify-content:space-between;">
+        <span><strong>${words}</strong> / ${goal} words</span>
+        <span>${progress.toFixed(0)}%</span>
+      </div>`;
+  }
+
+  editor.on('change', () => {
+    if (!ignoreNextChange) {
+      updateAll();
+    }
+  });
+  speakSpeedSelect.addEventListener('change', updateAll);
+
+  // toolbar listeners
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText('');
+    });
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    performAction(() => {
+      setText(txt);
+    });
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        performAction(() => {
+          setText(ev.target.result);
+        });
+      };
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'text.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Undo button
+  document.getElementById('undoBtn').addEventListener('click', undo);
+
+  // action strip buttons
+  document.getElementById('analyzeBtn').addEventListener('click', updateAll);
+  document.getElementById('removeSpacesBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText(getText().replace(/\s+/g, ' ').trim());
+    });
+  });
+  document.getElementById('removeDuplicatesBtn').addEventListener('click', () => {
+    performAction(() => {
+      const words = getText().split(/\s+/);
+      const unique = [...new Set(words)];
+      setText(unique.join(' '));
+    });
+  });
+  document.getElementById('sortWordsBtn').addEventListener('click', () => {
+    performAction(() => {
+      const words = getText().split(/\s+/);
+      setText(words.sort().join(' '));
+    });
+  });
+  document.getElementById('reverseBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText(getText().split('').reverse().join(''));
+    });
+  });
+  document.getElementById('uppercaseBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText(getText().toUpperCase());
+    });
+  });
+  document.getElementById('lowercaseBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText(getText().toLowerCase());
+    });
+  });
+  document.getElementById('capitalizeBtn').addEventListener('click', () => {
+    performAction(() => {
+      setText(getText().replace(/\b\w/g, l => l.toUpperCase()));
+    });
+  });
+
+  // dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // privacy toggle
+  document.getElementById('privacyToggle').addEventListener('click', function() {
+    alert('Privacy mode: no text stored locally (already true).');
+  });
+
+  // goal input update
+  document.addEventListener('input', (e) => {
+    if (e.target.id === 'goalInput') updateAll();
+  });
+
+  // initial update
+  updateAll();
+})();
+</script>
+<!-- ========== FREE WORD COUNTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --word-bg: #f0f4fa;
+        --word-card-bg: #ffffff;
+        --word-text: #1f3a6b;
+        --word-text-secondary: #475569;
+        --word-primary: #3f6ac0;
+        --word-primary-dark: #2b4d9e;
+        --word-border: #d0def5;
+        --word-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --word-radius: 1.2rem;
+        --word-radius-lg: 1.8rem;
+        --word-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .word-content-section {
+        font-family: var(--word-font);
+        background: var(--word-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .word-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--word-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--word-shadow);
+        border: 1px solid var(--word-border);
+        color: var(--word-text);
+        line-height: 1.7;
+    }
+
+    .word-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--word-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .word-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .word-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .word-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--word-text);
+        border-left: 5px solid var(--word-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .word-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--word-primary-dark);
+    }
+    .word-content-section .content-card p {
+        color: var(--word-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .word-content-section .content-card ul,
+    .word-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--word-text-secondary);
+    }
+    .word-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .word-content-section .content-card strong {
+        color: var(--word-text);
+        font-weight: 600;
+    }
+
+    .word-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .word-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--word-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .word-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .word-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .word-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .word-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--word-border);
+        border-radius: var(--word-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .word-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .word-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--word-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .word-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .word-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--word-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .word-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--word-primary);
+        color: white;
+    }
+    .word-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--word-border);
+        color: var(--word-text-secondary);
+        font-size: 0.96rem;
+    }
+    .word-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .word-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--word-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--word-border);
+        text-align: center;
+    }
+    .word-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .word-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .word-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .word-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="word-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📝 Free Word Counter</h2>
+            <p>Instantly count words and characters in your text – perfect for SEO, academic writing, and social media.</p>
+        </div>
+
+        <p>In digital writing, every word matters. Whether you're creating blog posts, writing SEO content, preparing academic assignments, or crafting social media captions, knowing your exact word count is essential. The <strong>Free Word Counter</strong> from OrkaTool provides a fast, accurate, and reliable way to analyze your text instantly.</p>
+        <p>This powerful <strong>word counter</strong> helps you <strong>count words online</strong>, track characters, and improve writing structure without manual effort.</p>
+
+        <h2>What Is a Free Word Counter?</h2>
+        <p>A <strong>Free Word Counter</strong> is an online tool that allows users to instantly calculate the number of words in a given text. In addition to word count, it often provides insights into characters, sentences, and paragraphs, making it a complete <strong>text word counter</strong> solution.</p>
+        <p>An <strong>online word counter tool</strong> is widely used by writers, students, marketers, and SEO professionals who need precise text analysis for content optimization and platform requirements.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Writing SEO-optimized articles</li>
+            <li>Checking academic word limits</li>
+            <li>Creating social media content</li>
+            <li>Editing blog posts</li>
+            <li>Preparing marketing copy</li>
+            <li>Improving content structure</li>
+        </ul>
+        <p>With OrkaTool, you get a powerful <strong>word and character counter</strong> that works instantly in your browser.</p>
+
+        <h2>How to Use the Free Word Counter</h2>
+        <p>The OrkaTool <strong>word count tool online</strong> is simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste or type your text into the tool.</li>
+            <li>The tool automatically starts counting words in real time.</li>
+            <li>View results instantly on the screen.</li>
+            <li>Edit or refine your content if needed.</li>
+            <li>Copy your final optimized text.</li>
+        </ol>
+        <p>There is no need for manual counting—everything is updated automatically.</p>
+
+        <h2>Why Use a Word Counter?</h2>
+        <p>Using a reliable <strong>count words in text</strong> tool offers many advantages:</p>
+        <ul>
+            <li><strong>Helps Meet Word Limits</strong> – Students and professionals often have strict word requirements for assignments or articles.</li>
+            <li><strong>Improves SEO Content Optimization</strong> – Search engines prefer well-structured content with proper length.</li>
+            <li><strong>Ensures Proper Article Length</strong> – Avoid writing content that is too short or unnecessarily long.</li>
+            <li><strong>Useful for Blogging and Writing Platforms</strong> – Helps maintain consistency in article structure.</li>
+            <li><strong>Social Media Content Planning</strong> – Ensures captions and posts stay within platform limits.</li>
+            <li><strong>Improves Writing Clarity</strong> – Encourages concise and meaningful writing.</li>
+        </ul>
+
+        <h2>Features of Our Free Word Counter</h2>
+        <p>The OrkaTool <strong>online word and character counter</strong> is designed for speed, accuracy, and simplicity.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ Instant word counting</li>
+            <li>✅ No installation required</li>
+            <li>✅ Browser-based tool</li>
+            <li>✅ Counts words, characters, and sentences</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Fast and lightweight performance</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data stored or tracked</li>
+            <li>✅ Real-time updates</li>
+            <li>✅ Clean and simple design</li>
+            <li>✅ Works on all devices</li>
+        </ul>
+
+        <h2>What Can You Count?</h2>
+        <p>The OrkaTool <strong>character and word counter</strong> provides detailed text analysis:</p>
+        <ul>
+            <li><strong>Words</strong> – Counts total number of words in your content.</li>
+            <li><strong>Characters (With Spaces)</strong> – Includes letters, numbers, symbols, and spaces.</li>
+            <li><strong>Characters (Without Spaces)</strong> – Excludes spaces for precise measurement.</li>
+            <li><strong>Sentences</strong> – Helps analyze sentence structure.</li>
+            <li><strong>Paragraphs (if applicable)</strong> – Provides structural insights for longer content.</li>
+        </ul>
+        <p>This makes it a complete <strong>text analyzer tool</strong> for writers and professionals.</p>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>word counter tool free</strong> is useful in many real-world scenarios:</p>
+        <ul>
+            <li><strong>SEO Content Writing</strong> – Optimize blog posts and articles for search engines.</li>
+            <li><strong>Blogging and Article Writing</strong> – Maintain proper content length and structure.</li>
+            <li><strong>Academic Assignments</strong> – Follow strict word limits for essays and reports.</li>
+            <li><strong>Social Media Captions</strong> – Create engaging posts within platform limits.</li>
+            <li><strong>Email Writing</strong> – Keep communication clear and professional.</li>
+            <li><strong>Copywriting and Marketing</strong> – Ensure ad copy fits required limits.</li>
+            <li><strong>Script Writing</strong> – Maintain structured and readable scripts.</li>
+            <li><strong>Freelancing Projects</strong> – Deliver content according to client requirements.</li>
+        </ul>
+
+        <h2>Word Counter vs Character Counter</h2>
+        <p>Both tools are important but serve different purposes.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Word Counter</th><th>Character Counter</th></tr></thead>
+            <tbody>
+                <tr><td>Focus</td><td>Total number of words</td><td>Letters, symbols, and spaces</td></tr>
+                <tr><td>Used For</td><td>Essays, blogs, articles</td><td>Social media, ads, SMS</td></tr>
+                <tr><td>Importance</td><td>Content length and structure</td><td>Exact text size limits</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Why Both Matter:</strong> SEO optimization requires both metrics, different platforms have different limits, and writers use both for precision.</p>
+
+        <h2>Benefits of Using a Word Counter Tool</h2>
+        <p>Using a <strong>word and character counter</strong> provides several advantages:</p>
+        <ul>
+            <li>Improves SEO performance</li>
+            <li>Saves time in editing and writing</li>
+            <li>Helps meet content requirements</li>
+            <li>Enhances writing quality</li>
+            <li>Ensures better readability</li>
+            <li>Increases productivity</li>
+            <li>Reduces manual effort</li>
+            <li>Improves content accuracy</li>
+        </ul>
+        <p>It is an essential tool for anyone working with digital text.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>word counter tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Always check word limits before publishing</li>
+            <li>Optimize content for SEO guidelines</li>
+            <li>Avoid unnecessary filler words</li>
+            <li>Keep sentences clear and concise</li>
+            <li>Review output before final submission</li>
+            <li>Balance readability and length</li>
+        </ul>
+        <p>These practices help create high-quality content.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even experienced writers make mistakes without proper checking:</p>
+        <ul>
+            <li>Ignoring word limits</li>
+            <li>Writing without structure</li>
+            <li>Confusing words with characters</li>
+            <li>Overstuffing content with keywords</li>
+            <li>Not proofreading after editing</li>
+            <li>Ignoring readability and flow</li>
+        </ul>
+        <p>Avoiding these mistakes improves writing quality significantly.</p>
+
+        <h2>Who Can Use a Free Word Counter?</h2>
+        <p>The OrkaTool <strong>text word counter</strong> is useful for a wide range of users:</p>
+        <ul>
+            <li><strong>Students</strong> – For essays, assignments, and reports.</li>
+            <li><strong>Writers</strong> – For books, articles, and content writing.</li>
+            <li><strong>Bloggers</strong> – For SEO-optimized blog posts.</li>
+            <li><strong>SEO Experts</strong> – For keyword-rich content optimization.</li>
+            <li><strong>Developers</strong> – For content validation and text handling.</li>
+            <li><strong>Content Creators</strong> – For scripts, descriptions, and posts.</li>
+            <li><strong>Marketers</strong> – For ad copy and campaigns.</li>
+            <li><strong>Freelancers</strong> – For client-based writing projects.</li>
+            <li><strong>Researchers</strong> – For academic and data writing.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Word Counter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that counts the number of words in a text instantly.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool word counter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. What does it count exactly? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It counts words, characters, sentences, and paragraphs.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Can it count characters too? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it also works as a character counter tool.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it accurate? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it provides real-time and highly accurate results.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it for SEO writing? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is perfect for SEO content optimization.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Does it work on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works on all smartphones, tablets, and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Does it store my text? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. What is the difference between words and characters? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Words are complete units of meaning, while characters include letters, numbers, symbols, and spaces.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Why is word counting important? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It helps ensure content meets requirements, improves SEO, and enhances readability.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Count words with confidence</h2>
+            <p>In digital content creation, accuracy and structure are essential. With OrkaTool's <strong>Free Word Counter</strong>, you can <strong>count words online</strong>, analyze text, and optimize content for SEO, academic work, and professional writing. Try it today for fast, precise, and effortless text analysis.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.word-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE WORD COUNTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

@@ -1,0 +1,1314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Character Counter | Count Characters, Letters & Text Online | OrkaTool</title>
+
+<meta name="description" content="Count characters, letters, spaces, words, sentences, and reading time instantly with OrkaTool's free online Character Counter and text analyzer.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/character-counter">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Character Counter | OrkaTool">
+<meta property="og:description" content="Count characters, words, spaces, and analyze text online for free with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/text/character-counter">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Character Counter | OrkaTool">
+<meta name="twitter:description" content="Count characters, letters, words, and spaces online instantly with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Character Counter",
+  "url": "https://orkatool.com/text/character-counter",
+  "description": "Count characters, words, spaces, sentences, and reading time online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* dark mode toggle — exactly like resizer */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header icon buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left column (editor + live stats) */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .editor-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .editor-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 350px;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    .live-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      padding: 1.2rem;
+      background: rgba(0,0,0,0.02);
+      border-top: 1px solid #d0def5;
+    }
+
+    body.dark .live-stats {
+      border-top-color: #4c6390;
+    }
+
+    .stat-cell {
+      text-align: center;
+    }
+
+    .stat-num {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #3f6ac0;
+    }
+
+    .stat-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      color: #5e729e;
+    }
+
+    body.dark .stat-label {
+      color: #b6caf0;
+    }
+
+    /* ========== REDESIGNED RIGHT PANEL ========== */
+    .right-panel {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-panel {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .panel-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      margin-bottom: 1.5rem;
+      color: #3f6ac0;
+      border-bottom: 2px solid #d0def5;
+      padding-bottom: 0.5rem;
+    }
+
+    body.dark .panel-heading {
+      border-bottom-color: #4c6390;
+    }
+
+    .analysis-section {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+    }
+
+    body.dark .analysis-section {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: #3f6ac0;
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .section-header i {
+      font-size: 1.2rem;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.8rem;
+    }
+
+    .stat-card {
+      background: white;
+      border-radius: 1.5rem;
+      padding: 0.8rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid #d0def5;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+    }
+
+    body.dark .stat-card {
+      background: #1b2333;
+      border-color: #4c6390;
+    }
+
+    .stat-card .label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: #5e729e;
+      font-size: 0.9rem;
+    }
+
+    body.dark .stat-card .label {
+      color: #b6caf0;
+    }
+
+    .stat-card .value {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: #3f6ac0;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 0.25rem 0.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      background: #3f6ac0;
+      color: white;
+    }
+
+    .badge.easy {
+      background: #10b981;
+    }
+
+    .badge.medium {
+      background: #f59e0b;
+    }
+
+    .badge.hard {
+      background: #ef4444;
+    }
+
+    .readability-box {
+      background: white;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-top: 0.5rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .readability-box {
+      background: #1b2333;
+      border-color: #4c6390;
+    }
+
+    .readability-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 0.5rem 0;
+      color: #1f3a6b;
+    }
+
+    body.dark .readability-row {
+      color: #deeaff;
+    }
+
+    .progress-bar {
+      height: 10px;
+      background: #d0def5;
+      border-radius: 10px;
+      overflow: hidden;
+      margin: 0.5rem 0 1rem;
+    }
+
+    body.dark .progress-bar {
+      background: #4c6390;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: #3f6ac0;
+      width: 0%;
+    }
+
+    .time-estimate {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      margin-top: 1rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .time-estimate {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .speed-select {
+      background: white;
+      color: #1f3a6b;
+      border: 2px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.3rem 0.8rem;
+      font-weight: 600;
+    }
+
+    body.dark .speed-select {
+      background: #253247;
+      color: #deeaff;
+      border-color: #4c6390;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-toolbar {
+        padding: 0.8rem;
+      }
+      .tool-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      .live-stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stat-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-regular fa-keyboard"></i> Character Counter</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left column (editor + live stats) -->
+    <div class="left-col">
+      <div class="editor-card">
+        <textarea id="codeMirrorArea"></textarea>
+        <div class="live-stats" id="liveStats">
+          <div class="stat-cell"><span class="stat-num" id="charCount">0</span><div class="stat-label">Characters</div></div>
+          <div class="stat-cell"><span class="stat-num" id="charNoSpace">0</span><div class="stat-label">No Spaces</div></div>
+          <div class="stat-cell"><span class="stat-num" id="wordCount">0</span><div class="stat-label">Words</div></div>
+          <div class="stat-cell"><span class="stat-num" id="lineCount">0</span><div class="stat-label">Lines</div></div>
+          <div class="stat-cell"><span class="stat-num" id="sentCount">0</span><div class="stat-label">Sentences</div></div>
+          <div class="stat-cell"><span class="stat-num" id="paraCount">0</span><div class="stat-label">Paragraphs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- right panel (DEEP TEXT ANALYSIS - REDESIGNED) -->
+    <div class="right-panel">
+      <div class="panel-heading">
+        <i class="fa-solid fa-chart-pie"></i> Deep Text Analysis
+      </div>
+
+      <!-- Section 1: Text Volume -->
+      <div class="analysis-section">
+        <div class="section-header"><i class="fa-solid fa-calculator"></i> Text Volume</div>
+        <div class="stat-grid">
+          <div class="stat-card"><span class="label"><i class="fa-regular fa-file-lines"></i> Characters (with spaces)</span> <span class="value" id="statChars">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-regular fa-file-lines"></i> Characters (no spaces)</span> <span class="value" id="statCharsNoSpace">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-font"></i> Words</span> <span class="value" id="statWords">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-paragraph"></i> Paragraphs</span> <span class="value" id="statParas">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-grip-lines"></i> Sentences</span> <span class="value" id="statSents">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-arrow-right"></i> Lines</span> <span class="value" id="statLines">0</span></div>
+        </div>
+      </div>
+
+      <!-- Section 2: Character Composition -->
+      <div class="analysis-section">
+        <div class="section-header"><i class="fa-solid fa-cubes"></i> Character Composition</div>
+        <div class="stat-grid">
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-a"></i> Alpha</span> <span class="value" id="statAlpha">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-0"></i> Numeric</span> <span class="value" id="statNumeric">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-hashtag"></i> Alphanumeric</span> <span class="value" id="statAlnum">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-at"></i> Symbols / Spaces</span> <span class="value" id="statOther">0</span></div>
+        </div>
+      </div>
+
+      <!-- Section 3: Syllable & Word Complexity -->
+      <div class="analysis-section">
+        <div class="section-header"><i class="fa-solid fa-chart-line"></i> Syllable & Word Complexity</div>
+        <div class="stat-grid">
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-wave-square"></i> Syllables</span> <span class="value" id="statSyllables">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-regular fa-circle-1"></i> Monosyllabic (1)</span> <span class="value" id="statMono">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-3"></i> Polysyllabic (≥3)</span> <span class="value" id="statPoly">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-divide"></i> Syllables/word</span> <span class="value" id="statSylPerWord">0.0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-arrow-up-short-wide"></i> Long words (≥7)</span> <span class="value" id="statLongWords">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-arrow-down-short-wide"></i> Short words (≤3)</span> <span class="value" id="statShortWords">0</span></div>
+        </div>
+      </div>
+
+      <!-- Section 4: Readability (Dale-Chall) -->
+      <div class="analysis-section">
+        <div class="section-header"><i class="fa-solid fa-graduation-cap"></i> Readability (Dale‑Chall)</div>
+        <div class="readability-box">
+          <div class="readability-row">
+            <span class="label">Score</span>
+            <span class="value" id="daleScore">0.0</span>
+          </div>
+          <div class="readability-row">
+            <span class="label">Level</span>
+            <span class="badge" id="daleLevel">N/A</span>
+          </div>
+          <div class="readability-row">
+            <span class="label">Description</span>
+            <span class="value" id="daleDesc">-</span>
+          </div>
+          <div class="progress-bar" style="margin-top:1rem;">
+            <div class="progress-fill" id="daleBar" style="width:0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 5: Unique & Average Stats -->
+      <div class="analysis-section">
+        <div class="section-header"><i class="fa-solid fa-crown"></i> Unique & Averages</div>
+        <div class="stat-grid">
+          <div class="stat-card"><span class="label"><i class="fa-regular fa-star"></i> Unique words</span> <span class="value" id="statUnique">0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-ruler"></i> Avg word length</span> <span class="value" id="statAvgWordLen">0.0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-ruler-horizontal"></i> Avg sentence length</span> <span class="value" id="statAvgSentLen">0.0</span></div>
+          <div class="stat-card"><span class="label"><i class="fa-solid fa-dice-d6"></i> Difficult words</span> <span class="value" id="statDifficult">0</span></div>
+        </div>
+      </div>
+
+      <!-- Time estimates with speed selector -->
+      <div class="time-estimate">
+        <div>
+          <div class="stat-item" style="display:flex; gap:1rem;">
+            <span><i class="fa-regular fa-clock"></i> Reading</span>
+            <span class="value" id="readingTime">0 min</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+            <span class="label">Speaking speed:</span>
+            <select id="speakSpeed" class="speed-select">
+              <option value="0.8">Slow</option>
+              <option value="1" selected>Normal</option>
+              <option value="1.3">Fast</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="stat-item">
+            <span><i class="fa-regular fa-clock"></i> Speaking</span>
+            <span class="value" id="speakingTime">0 min</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- CodeMirror -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  editor.setValue(''); // blank start
+
+  // Helper functions
+  function getText() { return editor.getValue(); }
+  function setText(t) { editor.setValue(t); }
+
+  // syllable counter (approximate)
+  function countSyllables(word) {
+    if (!word.length) return 0;
+    word = word.toLowerCase();
+    if (word.endsWith('e') && !/le$/.test(word)) word = word.slice(0, -1);
+    const matches = word.match(/[aeiouy]+/g);
+    if (!matches) return 1;
+    let count = matches.length;
+    if (word.endsWith('le') && word.length > 2 && !/[aeiouy]/.test(word[word.length-3])) count++;
+    return count || 1;
+  }
+
+  // Dale-Chall
+  function computeDaleChall(words, sentences) {
+    if (words.length === 0 || sentences === 0) return { score: 0, level: 'N/A', description: 'No text' };
+    const difficultWords = words.filter(w => countSyllables(w) >= 3).length;
+    const pdw = (difficultWords / words.length) * 100;
+    const asl = words.length / sentences;
+    let raw = 0.1579 * pdw + 0.0496 * asl;
+    const score = raw + 3.6365;
+    let level, description, badgeClass = 'medium';
+    if (score <= 4.9) { level = 'Grade 4 or lower'; description = 'very easy'; badgeClass = 'easy'; }
+    else if (score <= 5.9) { level = 'Grade 5-6'; description = 'easy'; badgeClass = 'easy'; }
+    else if (score <= 6.9) { level = 'Grade 7-8'; description = 'fairly easy'; badgeClass = 'easy'; }
+    else if (score <= 7.9) { level = 'Grade 9-10'; description = 'standard'; badgeClass = 'medium'; }
+    else if (score <= 8.9) { level = 'Grade 11-12'; description = 'fairly difficult'; badgeClass = 'medium'; }
+    else if (score <= 9.9) { level = 'College'; description = 'difficult'; badgeClass = 'hard'; }
+    else { level = 'Graduate'; description = 'very difficult'; badgeClass = 'hard'; }
+    return { score: score.toFixed(1), level, description, badgeClass, pdw, asl };
+  }
+
+  // Update all stats
+  function updateAll() {
+    const txt = getText();
+    const chars = txt.length;
+    const charsNoSpace = txt.replace(/\s+/g, '').length;
+    const words = txt.split(/\s+/).filter(w => w.length > 0);
+    const wordCount = words.length;
+    const letters = (txt.match(/[a-zA-Z]/g) || []).length;
+    const numbers = (txt.match(/[0-9]/g) || []).length;
+    const alnum = letters + numbers;
+    const other = chars - alnum;
+    const lines = txt.split('\n').length;
+    const sentences = (txt.match(/[.!?]+(\s|$)/g) || []).length || (txt.trim() ? 1 : 0);
+    const paragraphs = txt.split(/\n\s*\n/).filter(p => p.trim()).length || (txt.trim() ? 1 : 0);
+
+    // Syllables
+    const syllableCounts = words.map(w => countSyllables(w));
+    const totalSyllables = syllableCounts.reduce((a,b) => a + b, 0);
+    const monosyllabic = syllableCounts.filter(s => s === 1).length;
+    const polysyllabic = syllableCounts.filter(s => s >= 3).length;
+    const sylPerWord = wordCount ? (totalSyllables / wordCount).toFixed(2) : 0;
+
+    // Unique, short, long
+    const uniqueWords = new Set(words.map(w => w.toLowerCase())).size;
+    const shortWords = words.filter(w => w.length <= 3).length;
+    const longWords = words.filter(w => w.length >= 7).length;
+
+    // Averages
+    const avgWordLen = wordCount ? (words.reduce((sum,w) => sum + w.length, 0) / wordCount).toFixed(1) : 0;
+    const avgSentLen = sentences ? (wordCount / sentences).toFixed(1) : 0;
+
+    // Dale-Chall
+    const dale = computeDaleChall(words, sentences);
+
+    // Update live stats (top row)
+    document.getElementById('charCount').innerText = chars;
+    document.getElementById('charNoSpace').innerText = charsNoSpace;
+    document.getElementById('wordCount').innerText = wordCount;
+    document.getElementById('lineCount').innerText = lines;
+    document.getElementById('sentCount').innerText = sentences;
+    document.getElementById('paraCount').innerText = paragraphs;
+
+    // Update detailed panel fields
+    document.getElementById('statChars').innerText = chars;
+    document.getElementById('statCharsNoSpace').innerText = charsNoSpace;
+    document.getElementById('statWords').innerText = wordCount;
+    document.getElementById('statParas').innerText = paragraphs;
+    document.getElementById('statSents').innerText = sentences;
+    document.getElementById('statLines').innerText = lines;
+    document.getElementById('statAlpha').innerText = letters;
+    document.getElementById('statNumeric').innerText = numbers;
+    document.getElementById('statAlnum').innerText = alnum;
+    document.getElementById('statOther').innerText = other;
+    document.getElementById('statSyllables').innerText = totalSyllables;
+    document.getElementById('statMono').innerText = monosyllabic;
+    document.getElementById('statPoly').innerText = polysyllabic;
+    document.getElementById('statSylPerWord').innerText = sylPerWord;
+    document.getElementById('statLongWords').innerText = longWords;
+    document.getElementById('statShortWords').innerText = shortWords;
+    document.getElementById('statUnique').innerText = uniqueWords;
+    document.getElementById('statAvgWordLen').innerText = avgWordLen;
+    document.getElementById('statAvgSentLen').innerText = avgSentLen;
+    document.getElementById('statDifficult').innerText = polysyllabic; // using polysyllabic as difficult words
+
+    // Readability
+    document.getElementById('daleScore').innerText = dale.score;
+    const levelSpan = document.getElementById('daleLevel');
+    levelSpan.innerText = dale.level;
+    levelSpan.className = 'badge ' + dale.badgeClass;
+    document.getElementById('daleDesc').innerText = dale.description;
+    // approximate progress bar (score mapped to 0-15 range)
+    const barWidth = Math.min(100, (parseFloat(dale.score) / 15) * 100);
+    document.getElementById('daleBar').style.width = barWidth + '%';
+
+    // Reading / speaking time
+    const readMin = (wordCount / 200).toFixed(1);
+    document.getElementById('readingTime').innerText = readMin + ' min';
+    const speedFactor = parseFloat(document.getElementById('speakSpeed').value);
+    const speakMin = (wordCount / (130 * speedFactor)).toFixed(1);
+    document.getElementById('speakingTime').innerText = speakMin + ' min';
+  }
+
+  editor.on('change', updateAll);
+  document.getElementById('speakSpeed').addEventListener('change', updateAll);
+
+  // Toolbar listeners
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => setText(''));
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    setText(txt);
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => setText(ev.target.result);
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'text.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy
+  document.getElementById('privacyToggle').addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // Initial update
+  updateAll();
+})();
+</script>
+<!-- ========== FREE CHARACTER COUNTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --char-bg: #f0f4fa;
+        --char-card-bg: #ffffff;
+        --char-text: #1f3a6b;
+        --char-text-secondary: #475569;
+        --char-primary: #3f6ac0;
+        --char-primary-dark: #2b4d9e;
+        --char-border: #d0def5;
+        --char-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --char-radius: 1.2rem;
+        --char-radius-lg: 1.8rem;
+        --char-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .char-content-section {
+        font-family: var(--char-font);
+        background: var(--char-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .char-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--char-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--char-shadow);
+        border: 1px solid var(--char-border);
+        color: var(--char-text);
+        line-height: 1.7;
+    }
+
+    .char-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--char-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .char-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .char-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .char-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--char-text);
+        border-left: 5px solid var(--char-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .char-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--char-primary-dark);
+    }
+    .char-content-section .content-card p {
+        color: var(--char-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .char-content-section .content-card ul,
+    .char-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--char-text-secondary);
+    }
+    .char-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .char-content-section .content-card strong {
+        color: var(--char-text);
+        font-weight: 600;
+    }
+
+    .char-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .char-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--char-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .char-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .char-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .char-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .char-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--char-border);
+        border-radius: var(--char-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .char-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .char-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--char-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .char-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .char-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--char-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .char-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--char-primary);
+        color: white;
+    }
+    .char-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--char-border);
+        color: var(--char-text-secondary);
+        font-size: 0.96rem;
+    }
+    .char-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .char-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--char-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--char-border);
+        text-align: center;
+    }
+    .char-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .char-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .char-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .char-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="char-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📊 Free Character Counter</h2>
+            <p>Count characters, words, and sentences instantly – perfect for SEO, social media, and academic writing.</p>
+        </div>
+
+        <p>In the world of digital content creation, every word and character matters. Whether you're writing SEO articles, social media captions, academic assignments, or ad copy, staying within limits is essential for clarity and performance. The <strong>Free Character Counter</strong> from OrkaTool provides a fast, accurate, and easy way to analyze your text in real time.</p>
+        <p>This powerful <strong>character counter</strong> helps you <strong>count characters online</strong>, track word usage, and ensure your content meets platform requirements without manual calculation.</p>
+
+        <h2>What Is a Free Character Counter?</h2>
+        <p>A <strong>Free Character Counter</strong> is an online tool that helps users instantly measure the length of text by counting characters, words, sentences, and sometimes paragraphs. It is widely used in writing, editing, and content optimization where strict limits are required.</p>
+        <p>A modern <strong>text character counter</strong> is essential for digital creators who need precision and efficiency in their writing. Instead of manually counting letters or words, the tool provides instant results.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Writing SEO-optimized articles</li>
+            <li>Creating social media posts with limits</li>
+            <li>Crafting SMS and ad copy</li>
+            <li>Academic writing and assignments</li>
+            <li>Editing blog content</li>
+            <li>Website and app content management</li>
+        </ul>
+        <p>With OrkaTool, you get a reliable <strong>online word and character counter</strong> that works instantly in your browser.</p>
+
+        <h2>How to Use the Free Character Counter</h2>
+        <p>The OrkaTool <strong>word counter tool</strong> is designed to be simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste or type your text into the input box.</li>
+            <li>The tool automatically starts analyzing your content.</li>
+            <li>View real-time results for characters and words.</li>
+            <li>Edit or adjust your text as needed.</li>
+            <li>Use the final optimized content anywhere you want.</li>
+        </ol>
+        <p>There is no need to click multiple buttons—everything updates instantly.</p>
+
+        <h2>Why Use a Character Counter?</h2>
+        <p>Using a <strong>character limit checker</strong> is essential for modern digital writing.</p>
+        <ul>
+            <li><strong>Helps Meet Platform Limits</strong> – Social media platforms like Twitter (X), SMS systems, and ads have strict character limits.</li>
+            <li><strong>Improves SEO Optimization</strong> – Search engines often prefer well-structured content with ideal length.</li>
+            <li><strong>Ensures Proper Content Length</strong> – Avoid writing too short or too long content.</li>
+            <li><strong>Useful for Academic Writing</strong> – Students must follow strict word and character guidelines.</li>
+            <li><strong>Social Media Planning</strong> – Helps craft perfect captions and posts.</li>
+            <li><strong>Avoids Writing Mistakes</strong> – Prevents overloading or under-delivering content.</li>
+        </ul>
+
+        <h2>Features of Our Free Character Counter</h2>
+        <p>The OrkaTool <strong>letter counter tool</strong> is fast, accurate, and easy to use.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ Instant real-time counting</li>
+            <li>✅ No installation required</li>
+            <li>✅ Browser-based tool</li>
+            <li>✅ Counts characters, words, and sentences</li>
+            <li>✅ Supports space and no-space counting</li>
+            <li>✅ Mobile-friendly design</li>
+            <li>✅ Lightweight and fast performance</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data storage or tracking</li>
+            <li>✅ Simple and clean interface</li>
+            <li>✅ Works on all devices</li>
+        </ul>
+
+        <h2>What Can You Count?</h2>
+        <p>The <strong>text analyzer tool</strong> provides detailed insights into your content:</p>
+        <ul>
+            <li><strong>Characters (With Spaces)</strong> – Counts every letter, number, symbol, and space.</li>
+            <li><strong>Characters (Without Spaces)</strong> – Excludes spaces for precise character measurement.</li>
+            <li><strong>Words</strong> – Counts total words in your text.</li>
+            <li><strong>Sentences</strong> – Identifies sentence structure and count.</li>
+            <li><strong>Paragraphs (if applicable)</strong> – Helps analyze text structure in longer content.</li>
+        </ul>
+        <p>This makes it a complete <strong>word count tool online</strong> for writers and editors.</p>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>online word and character counter</strong> is useful in many scenarios:</p>
+        <ul>
+            <li><strong>SEO Content Writing</strong> – Ensure articles meet ideal length for ranking.</li>
+            <li><strong>Blogging</strong> – Optimize posts for readability and structure.</li>
+            <li><strong>Social Media Posts</strong> – Create captions within platform limits.</li>
+            <li><strong>Academic Assignments</strong> – Follow strict word count requirements.</li>
+            <li><strong>Email Writing</strong> – Keep messages concise and professional.</li>
+            <li><strong>Ad Copywriting</strong> – Fit content into limited ad spaces.</li>
+            <li><strong>App & Website Content</strong> – Meet UI and system character limits.</li>
+        </ul>
+
+        <h2>Character Counter vs Word Counter</h2>
+        <p>Although often used together, they serve different purposes.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Character Counter</th><th>Word Counter</th></tr></thead>
+            <tbody>
+                <tr><td>Focus</td><td>Letters, symbols, spaces</td><td>Total number of words</td></tr>
+                <tr><td>Important For</td><td>Strict limits (SMS, ads, social media)</td><td>Essays, blogs, articles</td></tr>
+                <tr><td>Measurement</td><td>Exact text length</td><td>Content structure</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Why Both Matter:</strong> In modern writing, both tools are essential for SEO optimization, content planning, platform compliance, and professional writing standards.</p>
+
+        <h2>Benefits of Using a Character Counter Tool</h2>
+        <p>Using a <strong>count words and characters</strong> tool offers many advantages:</p>
+        <ul>
+            <li>Better SEO optimization</li>
+            <li>Saves time during editing</li>
+            <li>Ensures platform compliance</li>
+            <li>Improves writing accuracy</li>
+            <li>Helps meet strict content limits</li>
+            <li>Enhances productivity</li>
+            <li>Reduces manual effort</li>
+            <li>Supports professional writing standards</li>
+        </ul>
+        <p>It is an essential tool for modern digital content creation.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the most out of a <strong>character counter tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Always check limits before publishing</li>
+            <li>Optimize content for platform requirements</li>
+            <li>Avoid unnecessary filler words</li>
+            <li>Keep sentences clear and concise</li>
+            <li>Use the tool during editing phase</li>
+            <li>Balance readability and length</li>
+        </ul>
+        <p>These practices ensure high-quality and effective content.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even experienced writers make mistakes without proper checking:</p>
+        <ul>
+            <li>Ignoring character limits</li>
+            <li>Confusing words with characters</li>
+            <li>Writing without SEO length optimization</li>
+            <li>Overloading social media captions</li>
+            <li>Not reviewing final content length</li>
+            <li>Using too much unnecessary text</li>
+        </ul>
+        <p>Avoiding these mistakes improves content quality significantly.</p>
+
+        <h2>Who Can Use a Free Character Counter?</h2>
+        <p>The OrkaTool <strong>text analyzer tool</strong> is useful for a wide range of users:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, essays, and reports.</li>
+            <li><strong>Bloggers</strong> – For optimizing blog post length.</li>
+            <li><strong>Writers</strong> – For editing books, articles, and content.</li>
+            <li><strong>SEO Experts</strong> – For optimizing meta titles and descriptions.</li>
+            <li><strong>Developers</strong> – For handling text limits in applications.</li>
+            <li><strong>Social Media Managers</strong> – For caption and post optimization.</li>
+            <li><strong>Digital Marketers</strong> – For ad copy and campaign content.</li>
+            <li><strong>Content Creators</strong> – For scripts, descriptions, and posts.</li>
+            <li><strong>Business Owners</strong> – For professional communication and branding.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Character Counter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that counts characters, words, and sentences in text.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool character counter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. What does it count exactly? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It counts characters (with and without spaces), words, and sentences.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Can it count words too? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it also works as a word counter tool.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it accurate? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it provides real-time and highly accurate results.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it for SEO writing? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is perfect for SEO content optimization.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Does it work on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works on all mobile devices and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Does it store my text? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. What is the difference between words and characters? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Words are complete units of language, while characters include letters, numbers, symbols, and spaces.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Why do I need a character counter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>To ensure your content meets platform limits, improves readability, and stays optimized for SEO.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Take control of your text length</h2>
+            <p>In digital writing, precision matters as much as creativity. With OrkaTool's <strong>Free Character Counter</strong>, you can <strong>count characters online</strong>, optimize SEO content, and create perfectly formatted text for any platform. Try it today for fast, accurate, and professional text analysis.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.char-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE CHARACTER COUNTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

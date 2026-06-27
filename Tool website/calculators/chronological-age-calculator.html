@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronological Age Calculator – Exact Age in Years, Months & Days</title>
+    <meta name="description" content="Free online chronological age calculator. Calculate exact age in years, months, weeks, days, hours, minutes and seconds. Includes zodiac, Chinese zodiac, next birthday countdown.">
+    <meta name="keywords" content="age calculator, chronological age, exact age calculator, years months days, zodiac, Chinese zodiac, birthday countdown">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://orkatool.com/calculators/chronological-age-calculator">
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --card-bg: #ffffff;
+            --text: #1e293b;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-light: #eef2ff;
+            --border: #e2e8f0;
+            --border-focus: #4f46e5;
+            --error-bg: #fef2f2;
+            --error-border: #fecaca;
+            --error-text: #b91c1c;
+            --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.07), 0 2px 4px -2px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 40px -12px rgba(0,0,0,0.12), 0 8px 16px -8px rgba(0,0,0,0.06);
+            --radius-sm: 0.75rem;
+            --radius: 1rem;
+            --radius-lg: 1.5rem;
+            --radius-xl: 2rem;
+            --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+            --font-mono: 'SF Mono', 'Cascadia Code', 'Consolas', 'Monaco', monospace;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .main-container {
+            width: 100%;
+            max-width: 880px;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            padding: 0.5rem 0 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius-xl);
+            padding: 1.75rem 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            transition: box-shadow var(--transition), border-color var(--transition);
+        }
+        .card:hover { box-shadow: var(--shadow-lg); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-header .icon {
+            font-size: 1.5rem;
+            width: 2.5rem;
+            height: 2.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .card-header h2 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+        .card-header h2 span { color: var(--primary); }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+        }
+        .form-group label {
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .form-group label .label-icon { font-size: 0.9rem; }
+
+        .date-input-group {
+            display: flex;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .date-input-group select,
+        .date-input-group input {
+            padding: 0.75rem 0.8rem;
+            border: 2px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 1rem;
+            font-family: inherit;
+            color: var(--text);
+            background: #fafbfc;
+            transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
+            outline: none;
+        }
+        .date-input-group select:focus,
+        .date-input-group input:focus {
+            border-color: var(--border-focus);
+            box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+            background: #fff;
+        }
+        .date-input-group select { flex: 2; min-width: 0; }
+        .date-input-group select:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            background: #f1f5f9;
+        }
+        .date-input-group input[type="number"] {
+            flex: 3; min-width: 0;
+            -moz-appearance: textfield;
+        }
+        .date-input-group input[type="number"]::-webkit-outer-spin-button,
+        .date-input-group input[type="number"]::-webkit-inner-spin-button {
+            -webkit-appearance: none; margin: 0;
+        }
+
+        .leap-option {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+            font-size: 0.8rem;
+        }
+        .leap-option select {
+            padding: 0.35rem 0.5rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: #fafbfc;
+            font-size: 0.8rem;
+        }
+
+        .btn-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 1.25rem;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+            font-family: inherit;
+            border-radius: var(--radius);
+            border: none;
+            cursor: pointer;
+            transition: all var(--transition);
+            white-space: nowrap;
+            letter-spacing: 0.01em;
+            user-select: none;
+        }
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+        }
+        .btn-primary:hover {
+            background: var(--primary-hover);
+            box-shadow: 0 6px 20px rgba(79, 70, 229, 0.4);
+            transform: translateY(-1px);
+        }
+        .btn-primary:active { transform: translateY(0); box-shadow: 0 2px 8px rgba(79,70,229,0.3); }
+        .btn-outline { background: #fff; color: var(--text); border: 2px solid var(--border); }
+        .btn-outline:hover { background: #f8fafc; border-color: #cbd5e1; }
+        .btn-ghost { background: transparent; color: var(--text-secondary); border: 2px solid transparent; }
+        .btn-ghost:hover { background: #f1f5f9; border-color: #e2e8f0; }
+        .btn-sm { padding: 0.5rem 1rem; font-size: 0.85rem; border-radius: var(--radius-sm); }
+
+        .error-message {
+            display: none;
+            align-items: center;
+            gap: 0.6rem;
+            padding: 0.9rem 1.2rem;
+            background: var(--error-bg);
+            border: 1px solid var(--error-border);
+            border-radius: var(--radius);
+            color: var(--error-text);
+            font-weight: 500;
+            font-size: 0.9rem;
+            margin-top: 0.75rem;
+            animation: shake 0.4s ease;
+        }
+        .error-message.visible { display: flex; }
+        .error-message .err-icon { font-size: 1.2rem; flex-shrink: 0; }
+
+        @keyframes shake {
+            0%,100% { transform: translateX(0); }
+            20% { transform: translateX(-6px); }
+            40% { transform: translateX(6px); }
+            60% { transform: translateX(-4px); }
+            80% { transform: translateX(4px); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(16px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.45s ease forwards; }
+
+        .results-section { display: none; flex-direction: column; gap: 1.5rem; }
+        .results-section.visible { display: flex; }
+
+        .age-display {
+            text-align: center;
+            padding: 1.5rem 1rem;
+            background: linear-gradient(135deg, #eef2ff 0%, #faf5ff 50%, #fdf2f8 100%);
+            border-radius: var(--radius-lg);
+            border: 2px solid #e0e7ff;
+        }
+        .age-display .age-main {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            font-weight: 800;
+            color: #1e293b;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+        .age-display .age-main .num { color: var(--primary); font-family: var(--font-mono); }
+        .age-display .age-sub { font-size: 0.9rem; color: var(--text-muted); margin-top: 0.3rem; font-weight: 500; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; }
+        .stat-item {
+            background: #f8fafc;
+            border-radius: var(--radius);
+            padding: 1rem 0.9rem;
+            text-align: center;
+            border: 1px solid #f1f5f9;
+            transition: background var(--transition), border-color var(--transition);
+        }
+        .stat-item:hover { background: #f1f5f9; border-color: #e2e8f0; }
+        .stat-item .stat-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            font-family: var(--font-mono);
+            letter-spacing: -0.01em;
+        }
+        .stat-item .stat-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 0.15rem;
+        }
+
+        .bonus-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.75rem; }
+        .bonus-card {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 1rem 0.7rem;
+            text-align: center;
+            border: 1px solid var(--border);
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .bonus-card:hover { border-color: #cbd5e1; box-shadow: var(--shadow); transform: translateY(-2px); }
+        .bonus-card .bonus-emoji { font-size: 1.8rem; }
+        .bonus-card .bonus-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .bonus-card .bonus-value { font-size: 0.95rem; font-weight: 700; color: var(--text); line-height: 1.3; }
+        .bonus-card.countdown-card {
+            background: linear-gradient(135deg, #fffbeb, #fef3c7);
+            border-color: #fcd34d;
+        }
+        .bonus-card.countdown-card .bonus-value { color: #b45309; font-size: 1.1rem; }
+
+        .action-row { display: flex; flex-wrap: wrap; gap: 0.6rem; justify-content: center; }
+
+        .related-section { margin-top: 0.5rem; }
+        .related-section h3 { font-size: 1rem; font-weight: 700; color: var(--text); margin-bottom: 0.8rem; text-align: center; }
+        .related-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.6rem; }
+        .related-link {
+            display: block;
+            padding: 0.8rem 0.6rem;
+            text-align: center;
+            background: #f8fafc;
+            border-radius: var(--radius-sm);
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            font-size: 0.85rem;
+            border: 1px solid #f1f5f9;
+            transition: all var(--transition);
+        }
+        .related-link:hover { background: #eef2ff; border-color: #c7d2fe; color: var(--primary); }
+
+        .print-footer { display: none; }
+
+        @media print {
+            body { background: #fff; padding: 0; }
+            .main-container { max-width: 100%; gap: 0.8rem; }
+            .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; border-radius: 0.5rem; padding: 1rem; }
+            .btn-row,.action-row,.related-section,.error-message,#errorMsg { display: none !important; }
+            .form-grid { display: none; }
+            .results-section { display: flex !important; }
+            .card-header .icon { background: #eee; }
+            .age-display { background: #f9fafb; border: 1px solid #ddd; }
+            .bonus-card { border: 1px solid #ddd; }
+            .stat-item { background: #f9fafb; border: 1px solid #eee; }
+            .print-footer {
+                display: block;
+                text-align: center;
+                margin-top: 1.5rem;
+                font-size: 0.8rem;
+                color: #666;
+                border-top: 1px solid #ccc;
+                padding-top: 1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .card { padding: 1.25rem 1.1rem; border-radius: var(--radius-lg); }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+            .bonus-grid { grid-template-columns: repeat(2, 1fr); gap: 0.5rem; }
+            .bonus-grid .bonus-card:last-child { grid-column: 1 / -1; }
+            .related-grid { grid-template-columns: repeat(2, 1fr); }
+            .btn-row { gap: 0.5rem; }
+            .btn { padding: 0.65rem 1.1rem; font-size: 0.9rem; }
+            .age-display .age-main { font-size: 1.5rem; }
+            .stat-item .stat-value { font-size: 1.1rem; }
+        }
+
+        @media (max-width: 480px) {
+            body { padding: 0.3rem; }
+            .main-container { gap: 1rem; }
+            .card { padding: 1rem 0.85rem; border-radius: var(--radius); }
+            .card-header h2 { font-size: 1.1rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+            .stat-item { padding: 0.7rem 0.5rem; }
+            .stat-item .stat-value { font-size: 1rem; }
+            .bonus-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+            .bonus-card { padding: 0.7rem 0.5rem; }
+            .bonus-card .bonus-value { font-size: 0.8rem; }
+            .related-grid { grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+            .btn { padding: 0.55rem 0.9rem; font-size: 0.82rem; border-radius: var(--radius-sm); }
+            .btn-row { gap: 0.4rem; }
+            .date-input-group { gap: 0.3rem; }
+            .date-input-group select,
+            .date-input-group input { padding: 0.55rem 0.5rem; font-size: 0.85rem; }
+        }
+    </style>
+</head>
+<body>
+    <main class="main-container" aria-label="Chronological Age Calculator">
+        <section class="card" aria-labelledby="input-heading">
+            <div class="card-header">
+                <span class="icon">📅</span>
+                <h2 id="input-heading">Chronological <span>Age Calculator</span></h2>
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label><span class="label-icon">🎂</span> Date of Birth</label>
+                    <div class="date-input-group" id="dobGroup">
+                        <select id="dobMonth" aria-label="Birth month">
+                            <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                            <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+                            <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+                            <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                        </select>
+                        <select id="dobDay" aria-label="Birth day" disabled></select>
+                        <input type="number" id="dobYear" placeholder="YYYY" min="1800" max="2100" maxlength="4" aria-label="Birth year">
+                    </div>
+                    <div class="leap-option" id="leapOptionContainer">
+                        <label for="leapOption">Feb 29 celebrate on:</label>
+                        <select id="leapOption">
+                            <option value="1">Mar 1</option>
+                            <option value="28">Feb 28</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label><span class="label-icon">📆</span> Age As Of</label>
+                    <div class="date-input-group" id="targetGroup">
+                        <select id="targetMonth" aria-label="Target month">
+                            <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option>
+                            <option value="4">Apr</option><option value="5">May</option><option value="6">Jun</option>
+                            <option value="7">Jul</option><option value="8">Aug</option><option value="9">Sep</option>
+                            <option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                        </select>
+                        <select id="targetDay" aria-label="Target day"></select>
+                        <input type="number" id="targetYear" placeholder="YYYY" min="1800" max="2100" maxlength="4" aria-label="Target year">
+                    </div>
+                </div>
+            </div>
+            <div class="btn-row">
+                <button class="btn btn-primary" id="calcBtn" aria-label="Calculate age">🔍 Calculate Age</button>
+                <button class="btn btn-outline" id="resetBtn" aria-label="Reset form">🔄 Reset</button>
+            </div>
+            <div class="error-message" id="errorMsg" role="alert" aria-live="polite">
+                <span class="err-icon">⚠️</span>
+                <span id="errorText"></span>
+            </div>
+        </section>
+
+        <section class="results-section" id="resultsSection" aria-labelledby="results-heading" aria-live="polite">
+            <div class="card animate-in" id="ageCard">
+                <div class="age-display">
+                    <div class="age-main" id="ageMainLine">
+                        <span class="num" id="yearsVal">0</span> Years ·
+                        <span class="num" id="monthsVal">0</span> Months ·
+                        <span class="num" id="daysVal">0</span> Days
+                    </div>
+                    <div class="age-sub" id="ageSubtitle">Exact chronological age</div>
+                </div>
+            </div>
+
+            <div class="card animate-in" style="animation-delay:0.08s;">
+                <div class="card-header">
+                    <span class="icon">📊</span>
+                    <h2>Total Breakdown</h2>
+                </div>
+                <div class="stats-grid">
+                    <div class="stat-item"><div class="stat-value" id="totalMonths">0</div><div class="stat-label">Total Months</div></div>
+                    <div class="stat-item">
+                        <div class="stat-value">
+                            <span id="totalWeeksVal">0</span> Weeks <span id="remWeeksDays">0</span> Days
+                        </div>
+                        <div class="stat-label">Total Weeks</div>
+                    </div>
+                    <div class="stat-item"><div class="stat-value" id="totalDays">0</div><div class="stat-label">Total Days</div></div>
+                    <div class="stat-item"><div class="stat-value" id="totalHours">0</div><div class="stat-label">Total Hours</div></div>
+                    <div class="stat-item"><div class="stat-value" id="totalMinutes">0</div><div class="stat-label">Total Minutes</div></div>
+                    <div class="stat-item"><div class="stat-value" id="totalSeconds">0</div><div class="stat-label">Total Seconds</div></div>
+                </div>
+            </div>
+
+            <div class="card animate-in" style="animation-delay:0.16s;">
+                <div class="card-header">
+                    <span class="icon">✨</span>
+                    <h2>Bonus Insights</h2>
+                </div>
+                <div class="bonus-grid">
+                    <div class="bonus-card"><div class="bonus-emoji">📅</div><div class="bonus-title">Day of Birth</div><div class="bonus-value" id="dayOfBirth">—</div></div>
+                    <div class="bonus-card"><div class="bonus-emoji">🎂</div><div class="bonus-title">Next Birthday</div><div class="bonus-value" id="nextBirthday">—</div></div>
+                    <div class="bonus-card countdown-card"><div class="bonus-emoji">⏳</div><div class="bonus-title">Days Until</div><div class="bonus-value" id="daysUntil">—</div></div>
+                    <div class="bonus-card"><div class="bonus-emoji" id="zodiacEmoji">♈</div><div class="bonus-title">Zodiac Sign</div><div class="bonus-value" id="zodiacSign">—</div></div>
+                    <div class="bonus-card"><div class="bonus-emoji" id="chineseZodiacEmoji">🐉</div><div class="bonus-title">Chinese Zodiac</div><div class="bonus-value" id="chineseZodiac">—</div></div>
+                </div>
+            </div>
+
+            <div class="action-row animate-in" style="animation-delay:0.2s;">
+                <button class="btn btn-outline btn-sm" id="copyBtn" aria-label="Copy results to clipboard">📋 Copy Results</button>
+                <button class="btn btn-ghost btn-sm" id="printBtn" aria-label="Print results">🖨️ Print</button>
+            </div>
+        </section>
+
+        <section class="card related-section animate-in" style="animation-delay:0.24s;" aria-labelledby="related-heading">
+            <h3 id="related-heading">🔗 Related Tools</h3>
+            <div class="related-grid">
+                <a href="#" class="related-link">📆 Date Calculator</a>
+                <a href="#" class="related-link">⏱️ Time Duration</a>
+                <a href="#" class="related-link">🎂 Birthday Countdown</a>
+                <a href="#" class="related-link">♈ Zodiac Finder</a>
+                <a href="#" class="related-link">📅 Days Between Dates</a>
+                <a href="#" class="related-link">📋 Week Number</a>
+                <a href="#" class="related-link">🏖️ Retirement Calc</a>
+                <a href="#" class="related-link">🐉 Chinese Zodiac</a>
+            </div>
+        </section>
+
+        <div class="print-footer" id="printFooter">
+            Generated on <span id="printDate"></span> by OrkaTool
+        </div>
+    </main>
+
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- DOM CACHE ----------
+            const $ = (id) => document.getElementById(id);
+            const dobMonth = $('dobMonth');
+            const dobDay = $('dobDay');
+            const dobYear = $('dobYear');
+            const targetMonth = $('targetMonth');
+            const targetDay = $('targetDay');
+            const targetYear = $('targetYear');
+            const leapOption = $('leapOption');
+            const leapOptionContainer = $('leapOptionContainer');
+            const calcBtn = $('calcBtn');
+            const resetBtn = $('resetBtn');
+            const errorMsg = $('errorMsg');
+            const errorText = $('errorText');
+            const resultsSection = $('resultsSection');
+            const copyBtn = $('copyBtn');
+            const printBtn = $('printBtn');
+            const printFooter = $('printFooter');
+            const printDateSpan = $('printDate');
+
+            const ageMainLine = $('ageMainLine');
+            const yearsVal = $('yearsVal');
+            const monthsVal = $('monthsVal');
+            const daysVal = $('daysVal');
+            const ageSubtitle = $('ageSubtitle');
+            const totalMonths = $('totalMonths');
+            const totalWeeksVal = $('totalWeeksVal');
+            const remWeeksDays = $('remWeeksDays');
+            const totalDays = $('totalDays');
+            const totalHours = $('totalHours');
+            const totalMinutes = $('totalMinutes');
+            const totalSeconds = $('totalSeconds');
+            const dayOfBirthEl = $('dayOfBirth');
+            const nextBirthdayEl = $('nextBirthday');
+            const daysUntilEl = $('daysUntil');
+            const zodiacEmoji = $('zodiacEmoji');
+            const zodiacSign = $('zodiacSign');
+            const chineseZodiacEmoji = $('chineseZodiacEmoji');
+            const chineseZodiac = $('chineseZodiac');
+
+            // ---------- STATE ----------
+            let lastResults = null;
+            let liveInterval = null;
+            let debounceTimer = null;
+            const DEBOUNCE_DELAY = 400;
+
+            // ---------- HELPERS ----------
+            const monthNamesShort = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+            const weekdayNames = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+            function getDaysInMonth(month, year) {
+                if (month === 2) {
+                    return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0 ? 29 : 28;
+                }
+                return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+            }
+
+            function formatNumber(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+
+            function pluralize(count, singular) {
+                return count === 1 ? `${count} ${singular}` : `${count} ${singular}s`;
+            }
+
+            // Updated populateDayDropdown: disables dropdown if year invalid, else populates.
+            function populateDayDropdown(selectEl, monthVal, yearVal) {
+                const month = parseInt(monthVal, 10);
+                const year = parseInt(yearVal, 10);
+                const isYearValid = !isNaN(year) && year >= 1800 && year <= 2100;
+
+                if (!isYearValid || isNaN(month) || month < 1 || month > 12) {
+                    selectEl.innerHTML = '<option value="">Select Year First</option>';
+                    selectEl.disabled = true;
+                    return;
+                }
+
+                selectEl.disabled = false;
+                const maxDays = getDaysInMonth(month, year);
+                const currentDay = parseInt(selectEl.value, 10);
+                selectEl.innerHTML = '';
+                for (let d = 1; d <= maxDays; d++) {
+                    const opt = document.createElement('option');
+                    opt.value = d;
+                    opt.textContent = d;
+                    selectEl.appendChild(opt);
+                }
+                if (!isNaN(currentDay) && currentDay >= 1 && currentDay <= maxDays) {
+                    selectEl.value = currentDay;
+                } else {
+                    selectEl.value = maxDays;
+                }
+            }
+
+            function refreshDobDay() {
+                populateDayDropdown(dobDay, dobMonth.value, dobYear.value);
+            }
+
+            function refreshTargetDay() {
+                // Target year is always valid (pre-filled) so we can just populate without disabling.
+                populateDayDropdown(targetDay, targetMonth.value, targetYear.value);
+            }
+
+            function showLeapOption() {
+                leapOptionContainer.style.display = (dobMonth.value === '2' && dobDay.value === '29' && !dobDay.disabled) ? 'flex' : 'none';
+            }
+
+            function enforceFourDigits(input) {
+                let val = input.value.replace(/\D/g, '');
+                if (val.length > 4) val = val.slice(0, 4);
+                input.value = val;
+            }
+
+            function stopLiveTimer() {
+                if (liveInterval) {
+                    clearInterval(liveInterval);
+                    liveInterval = null;
+                }
+            }
+
+            // ---------- VALIDATION ----------
+            function validateInputs() {
+                const bMonth = parseInt(dobMonth.value, 10);
+                const bDay = parseInt(dobDay.value, 10);
+                const bYear = parseInt(dobYear.value, 10);
+                const tMonth = parseInt(targetMonth.value, 10);
+                const tDay = parseInt(targetDay.value, 10);
+                const tYear = parseInt(targetYear.value, 10);
+
+                if (isNaN(bYear) || dobYear.value.trim() === '') return { valid: false, msg: 'Please enter your Birth Year.' };
+                if (bYear < 1800 || bYear > 2100) return { valid: false, msg: 'Birth Year must be between 1800 and 2100.' };
+                if (isNaN(tYear) || targetYear.value.trim() === '') return { valid: false, msg: 'Please enter the Target Year.' };
+                if (tYear < 1800 || tYear > 2100) return { valid: false, msg: 'Target Year must be between 1800 and 2100.' };
+                if (dobDay.value === '' || isNaN(bDay)) return { valid: false, msg: 'Please select a valid Birth Day.' };
+                if (targetDay.value === '' || isNaN(tDay)) return { valid: false, msg: 'Please select a valid Target Day.' };
+
+                const dobDate = new Date(bYear, bMonth - 1, bDay);
+                const targetDate = new Date(tYear, tMonth - 1, tDay);
+
+                if (dobDate.getFullYear() !== bYear || dobDate.getMonth() !== bMonth - 1 || dobDate.getDate() !== bDay) {
+                    return { valid: false, msg: 'Invalid Birth Date. Please check the day/month/year.' };
+                }
+                if (targetDate.getFullYear() !== tYear || targetDate.getMonth() !== tMonth - 1 || targetDate.getDate() !== tDay) {
+                    return { valid: false, msg: 'Invalid Target Date. Please check the day/month/year.' };
+                }
+                const today = new Date();
+                today.setHours(0, 0, 0, 0);
+                if (dobDate > today) {
+                    return { valid: false, msg: 'Date of Birth cannot be in the future.' };
+                }
+                if (targetDate < dobDate) {
+                    return { valid: false, msg: '"Age As Of" date must be on or after Birth Date.' };
+                }
+                return { valid: true, dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay };
+            }
+
+            // ---------- ZODIAC & CHINESE ZODIAC ----------
+            function getZodiacInfo(month, day) {
+                const zodiacs = [
+                    { sign: 'Capricorn', emoji: '♑', start: [12, 22], end: [1, 19] },
+                    { sign: 'Aquarius', emoji: '♒', start: [1, 20], end: [2, 18] },
+                    { sign: 'Pisces', emoji: '♓', start: [2, 19], end: [3, 20] },
+                    { sign: 'Aries', emoji: '♈', start: [3, 21], end: [4, 19] },
+                    { sign: 'Taurus', emoji: '♉', start: [4, 20], end: [5, 20] },
+                    { sign: 'Gemini', emoji: '♊', start: [5, 21], end: [6, 20] },
+                    { sign: 'Cancer', emoji: '♋', start: [6, 21], end: [7, 22] },
+                    { sign: 'Leo', emoji: '♌', start: [7, 23], end: [8, 22] },
+                    { sign: 'Virgo', emoji: '♍', start: [8, 23], end: [9, 22] },
+                    { sign: 'Libra', emoji: '♎', start: [9, 23], end: [10, 22] },
+                    { sign: 'Scorpio', emoji: '♏', start: [10, 23], end: [11, 21] },
+                    { sign: 'Sagittarius', emoji: '♐', start: [11, 22], end: [12, 21] }
+                ];
+                for (const z of zodiacs) {
+                    const [sm, sd] = z.start;
+                    const [em, ed] = z.end;
+                    if (sm === 12 && em === 1) {
+                        if ((month === 12 && day >= sd) || (month === 1 && day <= ed)) return z;
+                    } else if ((month === sm && day >= sd) || (month === em && day <= ed)) {
+                        return z;
+                    }
+                }
+                return { sign: 'Capricorn', emoji: '♑' };
+            }
+
+            function getChineseZodiac(year) {
+                const animals = [
+                    { name: 'Rat', emoji: '🐀' }, { name: 'Ox', emoji: '🐂' },
+                    { name: 'Tiger', emoji: '🐅' }, { name: 'Rabbit', emoji: '🐇' },
+                    { name: 'Dragon', emoji: '🐉' }, { name: 'Snake', emoji: '🐍' },
+                    { name: 'Horse', emoji: '🐎' }, { name: 'Goat', emoji: '🐐' },
+                    { name: 'Monkey', emoji: '🐒' }, { name: 'Rooster', emoji: '🐓' },
+                    { name: 'Dog', emoji: '🐕' }, { name: 'Pig', emoji: '🐖' }
+                ];
+                const index = ((year - 4) % 12 + 12) % 12;
+                return animals[index];
+            }
+
+            function getNextBirthdayInfo(bMonth, bDay, bYear, tYear, tMonth, tDay) {
+                let nextBdayYear = tYear;
+                if (bMonth < tMonth || (bMonth === tMonth && bDay < tDay)) {
+                    nextBdayYear = tYear + 1;
+                }
+                let actualMonth = bMonth;
+                let actualDay = bDay;
+
+                if (bMonth === 2 && bDay === 29) {
+                    const isLeap = (nextBdayYear % 4 === 0 && nextBdayYear % 100 !== 0) || nextBdayYear % 400 === 0;
+                    if (!isLeap) {
+                        const celebrateOn = parseInt(leapOption.value, 10);
+                        if (celebrateOn === 28) {
+                            actualMonth = 2; actualDay = 28;
+                        } else {
+                            actualMonth = 3; actualDay = 1;
+                        }
+                    }
+                }
+
+                const nextBdayDate = new Date(nextBdayYear, actualMonth - 1, actualDay);
+                const targetDate = new Date(tYear, tMonth - 1, tDay);
+                let diffMs = nextBdayDate.getTime() - targetDate.getTime();
+                let diffDays = Math.ceil(diffMs / 86400000);
+
+                if (diffDays < 0) {
+                    const nextYear = nextBdayYear + 1;
+                    let nyMonth = bMonth;
+                    let nyDay = bDay;
+                    if (bMonth === 2 && bDay === 29) {
+                        const isLeap = (nextYear % 4 === 0 && nextYear % 100 !== 0) || nextYear % 400 === 0;
+                        if (!isLeap) {
+                            const celebrateOn = parseInt(leapOption.value, 10);
+                            if (celebrateOn === 28) { nyMonth = 2; nyDay = 28; } else { nyMonth = 3; nyDay = 1; }
+                        }
+                    }
+                    const nbDate = new Date(nextYear, nyMonth - 1, nyDay);
+                    diffMs = nbDate.getTime() - targetDate.getTime();
+                    diffDays = Math.ceil(diffMs / 86400000);
+                }
+
+                const dateStr = `${monthNamesShort[actualMonth - 1]} ${actualDay}, ${nextBdayYear}`;
+                const turningAge = nextBdayYear - bYear;
+                return { daysRemaining: diffDays, dateString: dateStr, turningAge };
+            }
+
+            // ---------- CALCULATE AGE ----------
+            function computeAge(dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay) {
+                const diffMs = targetDate.getTime() - dobDate.getTime();
+                const isSameDay = diffMs === 0;
+
+                let years = 0, months = 0, days = 0;
+                if (!isSameDay) {
+                    years = tYear - bYear;
+                    months = tMonth - bMonth;
+                    days = tDay - bDay;
+
+                    if (days < 0) {
+                        months -= 1;
+                        const prevMonth = tMonth - 1 === 0 ? 12 : tMonth - 1;
+                        const prevYear = tMonth - 1 === 0 ? tYear - 1 : tYear;
+                        days = getDaysInMonth(prevMonth, prevYear) + days;
+                    }
+                    if (months < 0) {
+                        years -= 1;
+                        months += 12;
+                    }
+                    if (years < 0) years = 0;
+                }
+
+                const totalDaysCalc = Math.floor(diffMs / 86400000);
+                const totalHoursCalc = Math.floor(diffMs / 3600000);
+                const totalMinutesCalc = Math.floor(diffMs / 60000);
+                const totalSecondsCalc = Math.floor(diffMs / 1000);
+                const totalMonthsCalc = years * 12 + months;
+                const totalWeeksCalc = Math.floor(totalDaysCalc / 7);
+                const remainingDays = totalDaysCalc % 7;
+                const dobWeekday = weekdayNames[dobDate.getDay()];
+
+                return {
+                    isSameDay,
+                    years,
+                    months,
+                    days,
+                    totalDaysCalc,
+                    totalHoursCalc,
+                    totalMinutesCalc,
+                    totalSecondsCalc,
+                    totalMonthsCalc,
+                    totalWeeksCalc,
+                    remainingDays,
+                    dobWeekday,
+                    diffMs,
+                    dobDate,
+                    targetDate
+                };
+            }
+
+            function updateUI(results, dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay) {
+                if (results.isSameDay) {
+                    ageMainLine.innerHTML = `<span style="font-size:1.3em;">🎉 Today is the birth date!</span>`;
+                    ageSubtitle.textContent = '';
+                } else {
+                    ageMainLine.innerHTML = `
+                        <span class="num" id="yearsVal">${results.years}</span> Years ·
+                        <span class="num" id="monthsVal">${results.months}</span> Months ·
+                        <span class="num" id="daysVal">${results.days}</span> Days
+                    `;
+                    ageSubtitle.textContent = `From ${monthNamesShort[bMonth - 1]} ${bDay}, ${bYear} to ${monthNamesShort[tMonth - 1]} ${tDay}, ${tYear}`;
+                }
+
+                totalMonths.textContent = formatNumber(results.totalMonthsCalc);
+                totalWeeksVal.textContent = formatNumber(results.totalWeeksCalc);
+                remWeeksDays.textContent = results.remainingDays;
+                totalDays.textContent = formatNumber(results.totalDaysCalc);
+                totalHours.textContent = formatNumber(results.totalHoursCalc);
+                totalMinutes.textContent = formatNumber(results.totalMinutesCalc);
+                totalSeconds.textContent = formatNumber(results.totalSecondsCalc);
+
+                dayOfBirthEl.textContent = results.dobWeekday;
+
+                const nbInfo = getNextBirthdayInfo(bMonth, bDay, bYear, tYear, tMonth, tDay);
+                nextBirthdayEl.textContent = nbInfo.dateString;
+                daysUntilEl.textContent = nbInfo.daysRemaining === 0 ? '🎉 Today!' : pluralize(nbInfo.daysRemaining, 'day');
+
+                const zodiac = getZodiacInfo(bMonth, bDay);
+                zodiacEmoji.textContent = zodiac.emoji;
+                zodiacSign.textContent = zodiac.sign;
+
+                const chineseZ = getChineseZodiac(bYear);
+                chineseZodiacEmoji.textContent = chineseZ.emoji;
+                chineseZodiac.textContent = chineseZ.name;
+
+                resultsSection.classList.add('visible');
+                const animatedElements = resultsSection.querySelectorAll('.animate-in');
+                animatedElements.forEach(el => {
+                    el.style.animation = 'none';
+                    void el.offsetHeight;
+                    el.style.animation = '';
+                });
+            }
+
+            function updateLiveTimerIfNeeded(results) {
+                stopLiveTimer();
+                const now = new Date();
+                const tMonth = parseInt(targetMonth.value, 10);
+                const tYear = parseInt(targetYear.value, 10);
+                const tDay = parseInt(targetDay.value, 10);
+                if (tYear === now.getFullYear() && tMonth === now.getMonth() + 1 && tDay === now.getDate() && !results.isSameDay) {
+                    liveInterval = setInterval(() => {
+                        const currentDiffMs = Date.now() - results.dobDate.getTime();
+                        totalSeconds.textContent = formatNumber(Math.floor(currentDiffMs / 1000));
+                        totalMinutes.textContent = formatNumber(Math.floor(currentDiffMs / 60000));
+                        totalHours.textContent = formatNumber(Math.floor(currentDiffMs / 3600000));
+                    }, 1000);
+                }
+            }
+
+            function handleCalculate(immediate, scrollToResults = false) {
+                if (!immediate) return;
+                stopLiveTimer();
+                const validation = validateInputs();
+                if (!validation.valid) {
+                    errorText.textContent = validation.msg;
+                    errorMsg.classList.add('visible');
+                    resultsSection.classList.remove('visible');
+                    return;
+                }
+                errorMsg.classList.remove('visible');
+                const { dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay } = validation;
+                const results = computeAge(dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay);
+                updateUI(results, dobDate, targetDate, bYear, bMonth, bDay, tYear, tMonth, tDay);
+                updateLiveTimerIfNeeded(results);
+                lastResults = { ...results, bYear, bMonth, bDay, tYear, tMonth, tDay, nbInfo: getNextBirthdayInfo(bMonth, bDay, bYear, tYear, tMonth, tDay) };
+                if (scrollToResults) {
+                    resultsSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            }
+
+            function autoCalculate() {
+                stopLiveTimer();
+                clearTimeout(debounceTimer);
+                debounceTimer = setTimeout(() => {
+                    handleCalculate(true, false);
+                }, DEBOUNCE_DELAY);
+            }
+
+            // ---------- EVENT LISTENERS ----------
+            function bindInputChanges() {
+                const inputs = [dobMonth, dobDay, dobYear, targetMonth, targetDay, targetYear, leapOption];
+                inputs.forEach(el => {
+                    el.addEventListener('change', () => {
+                        if (el === dobMonth || el === dobYear) refreshDobDay();
+                        if (el === targetMonth || el === targetYear) refreshTargetDay();
+                        showLeapOption();
+                        autoCalculate();
+                    });
+                    el.addEventListener('input', () => {
+                        if (el === dobYear || el === targetYear) enforceFourDigits(el);
+                        autoCalculate();
+                    });
+                });
+                dobDay.addEventListener('change', () => { showLeapOption(); autoCalculate(); });
+            }
+
+            calcBtn.addEventListener('click', () => {
+                clearTimeout(debounceTimer);
+                stopLiveTimer();
+                handleCalculate(true, true);
+            });
+
+            resetBtn.addEventListener('click', () => {
+                clearTimeout(debounceTimer);
+                stopLiveTimer();
+                initForm();
+                errorMsg.classList.remove('visible');
+                resultsSection.classList.remove('visible');
+                lastResults = null;
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            });
+
+            copyBtn.addEventListener('click', () => {
+                if (!lastResults) return;
+                const r = lastResults;
+                const text = `Chronological Age Calculation
+────────────────────────
+Birth: ${monthNamesShort[r.bMonth - 1]} ${r.bDay}, ${r.bYear}
+As Of: ${monthNamesShort[r.tMonth - 1]} ${r.tDay}, ${r.tYear}
+────────────────────────
+Age: ${r.years} Years, ${r.months} Months, ${r.days} Days
+Total Months: ${formatNumber(r.totalMonthsCalc)}
+Total Weeks: ${formatNumber(r.totalWeeksCalc)} Weeks ${r.remainingDays} Days
+Total Days: ${formatNumber(r.totalDaysCalc)}
+Total Hours: ${formatNumber(r.totalHoursCalc)}
+Total Minutes: ${formatNumber(r.totalMinutesCalc)}
+Total Seconds: ${formatNumber(r.totalSecondsCalc)}
+Day of Birth: ${r.dobWeekday}
+Next Birthday: ${r.nbInfo.dateString}
+Days Until: ${r.nbInfo.daysRemaining}
+Zodiac: ${getZodiacInfo(r.bMonth, r.bDay).emoji} ${getZodiacInfo(r.bMonth, r.bDay).sign}
+Chinese Zodiac: ${getChineseZodiac(r.bYear).emoji} ${getChineseZodiac(r.bYear).name}
+────────────────────────
+Generated by OrkaTool`;
+
+                const copyFallback = () => {
+                    const textarea = document.createElement('textarea');
+                    textarea.value = text;
+                    textarea.style.position = 'fixed';
+                    textarea.style.opacity = '0';
+                    document.body.appendChild(textarea);
+                    textarea.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(textarea);
+                };
+
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(text).then(() => {
+                        copyBtn.innerHTML = '✅ Copied!';
+                        copyBtn.style.background = '#f0fdf4';
+                        copyBtn.style.borderColor = '#86efac';
+                        setTimeout(() => {
+                            copyBtn.innerHTML = '📋 Copy Results';
+                            copyBtn.style.background = '';
+                            copyBtn.style.borderColor = '';
+                        }, 2000);
+                    }).catch(() => {
+                        copyFallback();
+                    });
+                } else {
+                    copyFallback();
+                }
+            });
+
+            printBtn.addEventListener('click', () => {
+                const now = new Date();
+                printDateSpan.textContent = now.toLocaleString('en-US', { dateStyle: 'long', timeStyle: 'short' });
+                window.print();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' && document.activeElement && document.activeElement.closest('.card')) {
+                    e.preventDefault();
+                    calcBtn.click();
+                }
+            });
+
+            // ---------- URL PARAMETERS ----------
+            function parseURLParams() {
+                const params = new URLSearchParams(window.location.search);
+                const dobParam = params.get('dob');
+                const asofParam = params.get('asof');
+                if (dobParam) {
+                    const parts = dobParam.split('-');
+                    if (parts.length === 3) {
+                        const y = parseInt(parts[0], 10);
+                        const m = parseInt(parts[1], 10);
+                        const d = parseInt(parts[2], 10);
+                        if (!isNaN(y) && y >= 1800 && y <= 2100 && !isNaN(m) && m >= 1 && m <= 12 && !isNaN(d) && d >= 1 && d <= 31) {
+                            dobYear.value = y;
+                            dobMonth.value = m;
+                            refreshDobDay();
+                            dobDay.value = d;
+                        }
+                    }
+                }
+                if (asofParam) {
+                    const parts = asofParam.split('-');
+                    if (parts.length === 3) {
+                        const y = parseInt(parts[0], 10);
+                        const m = parseInt(parts[1], 10);
+                        const d = parseInt(parts[2], 10);
+                        if (!isNaN(y) && y >= 1800 && y <= 2100 && !isNaN(m) && m >= 1 && m <= 12 && !isNaN(d) && d >= 1 && d <= 31) {
+                            targetYear.value = y;
+                            targetMonth.value = m;
+                            refreshTargetDay();
+                            targetDay.value = d;
+                        }
+                    }
+                }
+                if (dobParam || asofParam) {
+                    clearTimeout(debounceTimer);
+                    handleCalculate(true, false);
+                }
+            }
+
+            // ---------- INIT ----------
+            function initForm() {
+                dobMonth.value = '1';
+                dobYear.value = '';
+                refreshDobDay(); // will disable dobDay since year empty
+                showLeapOption();
+
+                const now = new Date();
+                targetMonth.value = now.getMonth() + 1;
+                targetYear.value = now.getFullYear();
+                refreshTargetDay();
+                targetDay.value = now.getDate();
+            }
+
+            bindInputChanges();
+            initForm();
+            parseURLParams();
+        })();
+    </script>
+</body>
+</html>

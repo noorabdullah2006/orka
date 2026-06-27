@@ -1,0 +1,1707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Calculate Age from Date of Birth — Step-by-Step Guide</title>
+    <meta name="description" content="Learn how to calculate exact age from a date of birth — manually, in Excel, and in Google Sheets. Includes simple examples, formulas, and a free age calculator.">
+    <meta name="keywords" content="calculate age from date of birth, age calculator, DATEDIF Excel, age formula, calculate age manually, Google Sheets age, exact age calculation, date of birth age">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://orkatool.com/blog/how-to-calculate-age-from-date-of-birth">
+    <meta property="og:title" content="How to Calculate Age from Date of Birth — Step-by-Step Guide">
+    <meta property="og:description" content="Learn how to calculate exact age from a date of birth — manually, in Excel, and in Google Sheets. Includes simple examples, formulas, and a free age calculator.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://orkatool.com/blog/how-to-calculate-age-from-date-of-birth">
+    <meta property="og:site_name" content="OrkaTool">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="How to Calculate Age from Date of Birth — Step-by-Step Guide">
+    <meta name="twitter:description" content="Learn how to calculate exact age from a date of birth — manually, in Excel, and in Google Sheets. Includes simple examples, formulas, and a free age calculator.">
+
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "Article",
+            "headline": "How to Calculate Age from Date of Birth — Simple Step-by-Step Guide",
+            "description": "Learn how to calculate exact age from a date of birth — manually, in Excel, and in Google Sheets. Includes simple examples, formulas, and a free age calculator.",
+            "author": { "@type": "Organization", "name": "OrkaTool", "url": "https://orkatool.com" },
+            "publisher": { "@type": "Organization", "name": "OrkaTool", "logo": { "@type": "ImageObject", "url": "https://orkatool.com/logo.png" } },
+            "datePublished": "2026-01-15",
+            "dateModified": "2026-06-27",
+            "mainEntityOfPage": { "@type": "WebPage", "@id": "https://orkatool.com/blog/how-to-calculate-age-from-date-of-birth" },
+            "image": "https://orkatool.com/images/age-calculation-guide.jpg"
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://orkatool.com" },
+                { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://orkatool.com/blog" },
+                { "@type": "ListItem", "position": 3, "name": "How to Calculate Age from Date of Birth", "item": "https://orkatool.com/blog/how-to-calculate-age-from-date-of-birth" }
+            ]
+        }
+    </script>
+    <script type="application/ld+json">
+        {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+                { "@type": "Question", "name": "What is the most accurate way to calculate exact age?", "acceptedAnswer": { "@type": "Answer", "text": "The most accurate method is using a calendar-aware formula like Excel's =DATEDIF() or a reliable online age calculator. These tools reference real calendar data, handle leap years correctly, and account for varying month lengths — no mental math needed." } },
+                { "@type": "Question", "name": "Does your age change on your birthday or the day after?", "acceptedAnswer": { "@type": "Answer", "text": "Your age increases by one year on your birthday — at midnight. Legally, you remain your current age until the calendar date matches your official date of birth." } },
+                { "@type": "Question", "name": "How do you calculate how many days are left until your next birthday?", "acceptedAnswer": { "@type": "Answer", "text": "In Excel or Google Sheets, enter your next birthday date in a cell and subtract TODAY() from it. The result gives you the number of days remaining. You can also use the OrkaTool Days Until Birthday Calculator for a quick answer." } },
+                { "@type": "Question", "name": "Why do different age calculators sometimes show different results?", "acceptedAnswer": { "@type": "Answer", "text": "Differences usually happen when a calculator uses fixed-length month approximations — like assuming every month has 30.42 days — instead of tracking real calendar dates. A proper age calculator maps calculations to actual month boundaries, which gives you an exact and consistent result." } },
+                { "@type": "Question", "name": "How do insurance companies calculate age?", "acceptedAnswer": { "@type": "Answer", "text": "Many life insurance companies use a system called 'Age Nearest.' If you are 34 years and 5 months old, they rate you as age 34. But once you pass the 6-month mark, they round up and price your premium as if you were already 35." } },
+                { "@type": "Question", "name": "How is age calculated for legal purposes?", "acceptedAnswer": { "@type": "Answer", "text": "Legally, a person turns a year older on the anniversary of their birth date — not the day after. This applies to most legal milestones: driving age, voting age, retirement eligibility, and similar thresholds." } },
+                { "@type": "Question", "name": "Can I calculate age if I only know the birth month and year — not the exact day?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, but only approximately. Without the exact birth day, you can calculate the age in years and months, but not in exact days. If you need a precise result, you'll need the full date of birth." } },
+                { "@type": "Question", "name": "What is the difference between chronological age and biological age?", "acceptedAnswer": { "@type": "Answer", "text": "Chronological age is the straightforward calculation based on your date of birth — the number of years, months, and days you have lived. Biological age refers to how old your body appears based on health markers like fitness level, cellular health, and lifestyle habits. The methods in this guide calculate chronological age only." } }
+            ]
+        }
+    </script>
+
+    <style>
+        :root {
+            --bg: #F8FAFC;
+            --card: #FFFFFF;
+            --primary: #4F46E5;
+            --primary-hover: #4338CA;
+            --primary-light: #EEF2FF;
+            --primary-gradient: linear-gradient(135deg, #4F46E5 0%, #6366F1 50%, #4338CA 100%);
+            --text: #1E293B;
+            --text-secondary: #64748B;
+            --border: #E2E8F0;
+            --success: #16A34A;
+            --success-light: #F0FDF4;
+            --success-border: #BBF7D0;
+            --warning: #F59E0B;
+            --warning-light: #FFFBEB;
+            --warning-border: #FDE68A;
+            --danger: #DC2626;
+            --danger-light: #FEF2F2;
+            --danger-border: #FECACA;
+            --info-light: #EFF6FF;
+            --info-border: #BFDBFE;
+            --radius-sm: 6px;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 20px;
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow: 0 4px 16px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 48px rgba(0, 0, 0, 0.1), 0 8px 20px rgba(0, 0, 0, 0.06);
+            --content-width: 780px;
+            --wide-width: 1100px;
+            --sidebar-width: 220px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-slow: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', system-ui, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            font-size: 16px;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+        }
+
+  
+
+        /* ── MAIN LAYOUT ── */
+        .page-wrapper {
+            max-width: var(--wide-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── BREADCRUMB ── */
+        .breadcrumb-nav {
+            padding: 18px 0 6px;
+        }
+        .breadcrumb-list {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            list-style: none;
+        }
+        .breadcrumb-list li {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .breadcrumb-list li+li::before {
+            content: '›';
+            color: #94A3B8;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+        .breadcrumb-list a {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color var(--transition);
+        }
+        .breadcrumb-list a:hover {
+            color: var(--primary-hover);
+            text-decoration: underline;
+        }
+        .breadcrumb-list .current {
+            color: var(--text-secondary);
+            pointer-events: none;
+        }
+
+        /* ── HERO ── */
+        .hero-section {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 36px 32px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        }
+        .hero-category {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            margin-bottom: 16px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+        }
+        .hero-title {
+            font-size: 2.2rem;
+            font-weight: 800;
+            line-height: 1.2;
+            color: var(--text);
+            letter-spacing: -0.6px;
+            margin-bottom: 14px;
+        }
+        .hero-description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 18px;
+            max-width: 650px;
+        }
+        .hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            align-items: center;
+        }
+        .hero-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .hero-meta .meta-dot {
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #CBD5E1;
+        }
+        .hero-image-placeholder {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: linear-gradient(135deg, #E0E7FF 0%, #DDD6FE 50%, #C7D2FE 100%);
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: 600;
+            font-size: 0.9rem;
+            letter-spacing: 0.2px;
+            margin-top: 20px;
+            border: 1px solid #DDD6FE;
+            text-align: center;
+            padding: 20px;
+        }
+
+        /* ── CONTENT LAYOUT with SIDEBAR TOC ── */
+        .content-layout {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+        .article-main {
+            flex: 1;
+            min-width: 0;
+            max-width: var(--content-width);
+        }
+        .toc-sidebar {
+            width: var(--sidebar-width);
+            flex-shrink: 0;
+            display: none;
+        }
+        .toc-sidebar-inner {
+            position: sticky;
+            top: 84px;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 18px 16px;
+            box-shadow: var(--shadow-xs);
+            max-height: calc(100vh - 120px);
+            overflow-y: auto;
+        }
+        .toc-sidebar-title {
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            color: var(--text);
+            letter-spacing: -0.1px;
+        }
+        .toc-sidebar-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .toc-sidebar-list li a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.8rem;
+            font-weight: 500;
+            transition: all var(--transition);
+            display: block;
+            padding: 5px 0 5px 10px;
+            border-left: 2px solid transparent;
+            line-height: 1.4;
+        }
+        .toc-sidebar-list li a:hover,
+        .toc-sidebar-list li a:focus {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            padding-left: 14px;
+            outline: none;
+        }
+        .toc-sidebar-list li a.active-toc {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+            background: var(--primary-light);
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+        }
+
+        /* ── MOBILE TOC ── */
+        .mobile-toc-wrapper {
+            display: block;
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-xs);
+            overflow: hidden;
+        }
+        .mobile-toc-toggle {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 15px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            transition: background var(--transition);
+        }
+        .mobile-toc-toggle:hover {
+            background: #F8FAFC;
+        }
+        .mobile-toc-toggle .toc-arrow {
+            transition: transform var(--transition);
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+        .mobile-toc-toggle.open .toc-arrow {
+            transform: rotate(180deg);
+        }
+        .mobile-toc-content {
+            display: none;
+            padding: 0 18px 14px;
+        }
+        .mobile-toc-content.open {
+            display: block;
+        }
+        .mobile-toc-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+        .mobile-toc-list li a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: block;
+            padding: 6px 0 6px 10px;
+            border-left: 2px solid transparent;
+            line-height: 1.4;
+            transition: all var(--transition);
+        }
+        .mobile-toc-list li a:hover {
+            color: var(--primary);
+            border-left-color: var(--primary);
+        }
+        .mobile-toc-list li a.active-toc {
+            color: var(--primary);
+            border-left-color: var(--primary);
+            font-weight: 600;
+        }
+
+        /* ── ARTICLE CONTENT ── */
+        .article-content h2 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 40px 0 14px;
+            letter-spacing: -0.3px;
+            line-height: 1.3;
+            scroll-margin-top: 80px;
+        }
+        .article-content h2:first-of-type {
+            margin-top: 0;
+        }
+        .article-content h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--text);
+            margin: 28px 0 10px;
+            letter-spacing: -0.2px;
+            line-height: 1.35;
+            scroll-margin-top: 80px;
+        }
+        .article-content h4 {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            margin: 22px 0 8px;
+            scroll-margin-top: 80px;
+        }
+        .article-content p {
+            margin-bottom: 14px;
+            color: var(--text);
+            line-height: 1.8;
+            word-wrap: break-word;
+        }
+        .article-content ul,
+        .article-content ol {
+            margin-bottom: 16px;
+            padding-left: 22px;
+        }
+        .article-content li {
+            margin-bottom: 6px;
+            line-height: 1.75;
+            color: var(--text);
+        }
+        .article-content strong {
+            font-weight: 700;
+            color: #0F172A;
+        }
+        .article-content a {
+            color: var(--primary);
+            text-decoration: underline;
+            text-underline-offset: 3px;
+            transition: color var(--transition);
+            font-weight: 500;
+        }
+        .article-content a:hover {
+            color: var(--primary-hover);
+        }
+
+        /* ── SPECIAL BLOCKS ── */
+        .info-block {
+            border-radius: var(--radius);
+            padding: 16px 20px;
+            margin: 22px 0;
+            border-left: 4px solid;
+            font-size: 0.92rem;
+            line-height: 1.7;
+            position: relative;
+        }
+        .info-block strong.block-heading {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9rem;
+            letter-spacing: 0.1px;
+            font-weight: 700;
+        }
+        .info-block.tip {
+            background: var(--success-light);
+            border-left-color: var(--success);
+            color: #14532D;
+            border: 1px solid var(--success-border);
+            border-left-width: 4px;
+        }
+        .info-block.tip strong.block-heading {
+            color: #15803D;
+        }
+        .info-block.important {
+            background: var(--info-light);
+            border-left-color: #3B82F6;
+            color: #1E3A5F;
+            border: 1px solid var(--info-border);
+            border-left-width: 4px;
+        }
+        .info-block.important strong.block-heading {
+            color: #2563EB;
+        }
+        .info-block.warning {
+            background: var(--warning-light);
+            border-left-color: var(--warning);
+            color: #78350F;
+            border: 1px solid var(--warning-border);
+            border-left-width: 4px;
+        }
+        .info-block.warning strong.block-heading {
+            color: #B45309;
+        }
+        .info-block.mistake {
+            background: var(--danger-light);
+            border-left-color: var(--danger);
+            color: #7F1D1D;
+            border: 1px solid var(--danger-border);
+            border-left-width: 4px;
+        }
+        .info-block.mistake strong.block-heading {
+            color: #B91C1C;
+        }
+        .info-block.example {
+            background: #F8FAFC;
+            border-left-color: #64748B;
+            color: #334155;
+            border: 1px solid var(--border);
+            border-left-width: 4px;
+        }
+        .info-block.example strong.block-heading {
+            color: #475569;
+        }
+        .info-block.pro-tip {
+            background: var(--primary-light);
+            border-left-color: var(--primary);
+            color: #312E81;
+            border: 1px solid #DDD6FE;
+            border-left-width: 4px;
+        }
+        .info-block.pro-tip strong.block-heading {
+            color: var(--primary);
+        }
+        .block-icon {
+            display: inline-block;
+            margin-right: 4px;
+            font-size: 1rem;
+        }
+
+        /* ── TABLES ── */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 22px 0;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            -webkit-overflow-scrolling: touch;
+            box-shadow: var(--shadow-xs);
+        }
+        .table-wrapper table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 480px;
+            font-size: 0.88rem;
+        }
+        .table-wrapper thead {
+            background: #F1F5F9;
+        }
+        .table-wrapper th {
+            padding: 13px 16px;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text);
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            white-space: nowrap;
+        }
+        .table-wrapper td {
+            padding: 11px 16px;
+            border-top: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: top;
+        }
+        .table-wrapper tbody tr {
+            transition: background var(--transition);
+        }
+        .table-wrapper tbody tr:hover {
+            background: #F8FAFC;
+        }
+        .table-wrapper code {
+            background: #EEF2FF;
+            color: var(--primary);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.82rem;
+            font-weight: 600;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', 'Menlo', monospace;
+            white-space: nowrap;
+        }
+
+        /* ── CODE ── */
+        .article-content code {
+            background: #EEF2FF;
+            color: var(--primary);
+            padding: 2px 7px;
+            border-radius: 4px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            font-family: 'SF Mono', 'Fira Code', 'Consolas', 'Menlo', monospace;
+        }
+        .code-block-wrapper {
+            position: relative;
+            background: #1E293B;
+            border-radius: var(--radius);
+            padding: 18px 44px 18px 20px;
+            margin: 18px 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        .code-block-wrapper code {
+            background: transparent;
+            color: #E2E8F0;
+            font-size: 0.85rem;
+            font-weight: 500;
+            padding: 0;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .copy-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #CBD5E1;
+            padding: 5px 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            transition: all var(--transition);
+            text-transform: uppercase;
+        }
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: #fff;
+        }
+        .copy-btn.copied {
+            background: var(--success);
+            border-color: var(--success);
+            color: #fff;
+        }
+
+        /* ── IMAGE PLACEHOLDERS ── */
+        .inline-placeholder {
+            display: block;
+            width: 100%;
+            max-width: 100%;
+            margin: 18px auto;
+            padding: 28px 18px;
+            background: #F1F5F9;
+            border: 2px dashed #CBD5E1;
+            border-radius: var(--radius);
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 500;
+            letter-spacing: 0.2px;
+            word-wrap: break-word;
+        }
+
+        /* ── FAQ ACCORDION ── */
+        .faq-section {
+            margin: 40px 0 32px;
+        }
+        .faq-section h2 {
+            margin-bottom: 20px;
+        }
+        .faq-item {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: box-shadow var(--transition);
+        }
+        .faq-item:hover {
+            box-shadow: var(--shadow-sm);
+        }
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 16px 18px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text);
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            transition: color var(--transition);
+            line-height: 1.5;
+            touch-action: manipulation;
+        }
+        .faq-question:hover {
+            color: var(--primary);
+        }
+        .faq-question:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: -2px;
+            border-radius: var(--radius);
+        }
+        .faq-icon {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            position: relative;
+            transition: transform var(--transition);
+        }
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: #94A3B8;
+            border-radius: 2px;
+            transition: all var(--transition);
+        }
+        .faq-icon::before {
+            width: 12px;
+            height: 2px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .faq-icon::after {
+            width: 2px;
+            height: 12px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+        }
+        .faq-item.open .faq-icon::before,
+        .faq-item.open .faq-icon::after {
+            background: var(--primary);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), padding 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            padding: 0 18px;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 350px;
+            padding: 0 18px 16px;
+        }
+        .faq-answer p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.75;
+            margin: 0;
+        }
+
+        /* ── RELATED ARTICLES ── */
+        .related-section {
+            margin: 44px 0 32px;
+        }
+        .related-section h2 {
+            margin-bottom: 18px;
+            font-size: 1.3rem;
+        }
+        .related-cards {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+        }
+        .related-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-decoration: none;
+            color: var(--text);
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            touch-action: manipulation;
+        }
+        .related-card:hover {
+            box-shadow: var(--shadow);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+        .related-card .related-tag {
+            font-size: 0.7rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+        .related-card .related-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            color: var(--text);
+        }
+        .related-card .related-desc {
+            font-size: 0.82rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ── CTA ── */
+        .cta-section {
+            background: var(--primary-gradient);
+            color: #FFFFFF;
+            border-radius: var(--radius-xl);
+            padding: 36px 28px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: var(--shadow-lg);
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-section::after {
+            content: '';
+            position: absolute;
+            top: -40px;
+            right: -40px;
+            width: 160px;
+            height: 160px;
+            background: rgba(255, 255, 255, 0.06);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .cta-section h2 {
+            color: #FFFFFF;
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            letter-spacing: -0.3px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-section p {
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-btn {
+            display: inline-block;
+            background: #FFFFFF;
+            color: var(--primary);
+            font-weight: 700;
+            padding: 14px 32px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-size: 1rem;
+            transition: all var(--transition);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+            letter-spacing: -0.1px;
+            position: relative;
+            z-index: 1;
+        }
+        .cta-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.25);
+        }
+
+
+        /* ── BACK TO TOP ── */
+        .back-to-top {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            box-shadow: var(--shadow);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition);
+            z-index: 50;
+            touch-action: manipulation;
+        }
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+        .back-to-top:hover {
+            transform: translateY(-2px);
+            background: var(--primary-hover);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (min-width: 1024px) {
+            .toc-sidebar {
+                display: block;
+            }
+            .mobile-toc-wrapper {
+                display: none;
+            }
+            .content-layout {
+                display: flex;
+            }
+            .hero-title {
+                font-size: 2.6rem;
+            }
+            .related-cards {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 16px;
+            }
+        }
+        @media (min-width: 769px) and (max-width: 1023px) {
+            .toc-sidebar {
+                display: none;
+            }
+            .mobile-toc-wrapper {
+                display: block;
+            }
+            .content-layout {
+                display: block;
+            }
+            .related-cards {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 14px;
+            }
+            .hero-title {
+                font-size: 2rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .toc-sidebar {
+                display: none;
+            }
+            .mobile-toc-wrapper {
+                display: block;
+            }
+            .content-layout {
+                display: block;
+            }
+            .header-nav {
+                display: none;
+            }
+            .mobile-menu-btn {
+                display: block;
+            }
+            .hero-section {
+                padding: 24px 18px;
+            }
+            .hero-title {
+                font-size: 1.6rem;
+                letter-spacing: -0.3px;
+            }
+            .hero-description {
+                font-size: 0.9rem;
+            }
+            .hero-meta {
+                font-size: 0.78rem;
+                gap: 10px;
+            }
+            .article-content h2 {
+                font-size: 1.3rem;
+                margin: 32px 0 12px;
+                scroll-margin-top: 70px;
+            }
+            .article-content h3 {
+                font-size: 1.1rem;
+                margin: 24px 0 8px;
+                scroll-margin-top: 70px;
+            }
+            .page-wrapper {
+                padding: 0 14px;
+            }
+            .breadcrumb-nav {
+                padding: 14px 0 4px;
+            }
+            .breadcrumb-list {
+                font-size: 0.75rem;
+            }
+            .cta-section {
+                padding: 28px 18px;
+            }
+            .cta-section h2 {
+                font-size: 1.2rem;
+            }
+            .cta-btn {
+                display: block;
+                width: 100%;
+                padding: 14px 20px;
+            }
+            .related-cards {
+                grid-template-columns: 1fr;
+            }
+            .info-block {
+                padding: 14px 16px;
+                font-size: 0.88rem;
+            }
+            .faq-question {
+                font-size: 0.88rem;
+                padding: 14px 16px;
+            }
+            .faq-answer {
+                padding: 0 16px;
+            }
+            .faq-item.open .faq-answer {
+                padding: 0 16px 14px;
+            }
+            .table-wrapper table {
+                min-width: 400px;
+                font-size: 0.8rem;
+            }
+            .table-wrapper th,
+            .table-wrapper td {
+                padding: 9px 12px;
+            }
+            .code-block-wrapper {
+                padding: 14px 40px 14px 16px;
+            }
+            .code-block-wrapper code {
+                font-size: 0.78rem;
+            }
+            .site-footer {
+                padding: 20px 14px;
+                font-size: 0.78rem;
+            }
+        }
+        @media (max-width: 480px) {
+            .hero-title {
+                font-size: 1.4rem;
+            }
+            .hero-section {
+                padding: 18px 14px;
+                border-radius: var(--radius);
+            }
+            .hero-section::before {
+                border-radius: var(--radius) var(--radius) 0 0;
+            }
+            .article-content h2 {
+                font-size: 1.2rem;
+                scroll-margin-top: 60px;
+            }
+            .article-content h3 {
+                font-size: 1rem;
+                scroll-margin-top: 60px;
+            }
+            body {
+                font-size: 15px;
+            }
+            .page-wrapper {
+                padding: 0 10px;
+            }
+            .back-to-top {
+                bottom: 16px;
+                right: 16px;
+                width: 38px;
+                height: 38px;
+            }
+        }
+
+        /* ── PRINT ── */
+        @media print {
+            body {
+                background: #fff;
+                color: #000;
+                font-size: 13px;
+                line-height: 1.5;
+            }
+            .site-header,
+            .site-footer,
+            .toc-sidebar,
+            .mobile-toc-wrapper,
+            .cta-section,
+            .related-section,
+            .faq-section,
+            .breadcrumb-nav,
+            .hero-category,
+            .hero-image-placeholder,
+            .inline-placeholder,
+            .back-to-top,
+            .copy-btn {
+                display: none !important;
+            }
+            .hero-section {
+                border: none;
+                box-shadow: none;
+                padding: 0;
+                margin-bottom: 16px;
+            }
+            .hero-section::before {
+                display: none;
+            }
+            .page-wrapper {
+                max-width: 100%;
+                padding: 0;
+            }
+            .article-main {
+                max-width: 100%;
+            }
+            .hero-title {
+                font-size: 1.4rem;
+            }
+            a {
+                color: #000;
+                text-decoration: underline;
+            }
+        }
+
+        /* ── FADE-IN ANIMATION ── */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-in {
+            animation: fadeInUp 0.5s ease-out forwards;
+        }
+        .blog-figure{
+    margin:24px 0;
+    text-align:center;
+}
+
+.blog-figure img{
+    width:100%;
+    max-width:900px;
+    border-radius:12px;
+}
+
+.blog-figure figcaption{
+    margin-top:8px;
+    color:#666;
+    font-size:14px;
+}
+
+.blog-image,
+.article-image img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 25px auto;
+    border-radius: 12px;
+}
+
+.article-image {
+    text-align: center;
+    margin: 30px 0;
+}
+
+.article-image figcaption {
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+.hero-image {
+    margin: 30px 0;
+    text-align: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 1200px;
+    height: auto;
+    display: block;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+    </style>
+</head>
+<body>
+ <script src="../header.js"></script>
+    <!-- ── MAIN CONTENT ── -->
+    <main class="page-wrapper" role="main">
+
+
+        <!-- Hero Section -->
+        <section class="hero-section" aria-labelledby="hero-heading">
+            <span class="hero-category">Guides &amp; Tutorials</span>
+            <h1 class="hero-title" id="hero-heading">How to Calculate Age from Date of Birth — Simple Step-by-Step Guide</h1>
+            <p class="hero-description">Learn how to calculate exact age from a date of birth manually, in Excel, and in Google Sheets. Includes simple examples, formulas, and a free age calculator.</p>
+            <div class="hero-meta">
+                <span>📅 Last Updated: <time datetime="2026-06-27">June 27, 2026</time></span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>⏱️ 8 min read</span>
+                <span class="meta-dot" aria-hidden="true"></span>
+                <span>📂 How-To</span>
+          <!-- Featured Image -->
+<div class="hero-image">
+    <img
+        src="/image assits/blog3.png"
+        alt="Age Calculation Guide showing a calendar, calculator, and clock"
+        loading="lazy"
+        width="1200"
+        height="630"
+    >
+</div>
+        </section>
+
+        <!-- Mobile TOC -->
+        <div class="mobile-toc-wrapper" id="mobileTocWrapper" aria-label="Table of Contents">
+            <button class="mobile-toc-toggle" id="mobileTocToggle" aria-expanded="false" aria-controls="mobileTocContent">
+                📑 Table of Contents <span class="toc-arrow">▾</span>
+            </button>
+            <div class="mobile-toc-content" id="mobileTocContent">
+                <ul class="mobile-toc-list" id="mobileTocList">
+                    <li><a href="#why-simple-subtraction-gets-it-wrong">Why Simple Subtraction Gets It Wrong</a></li>
+                    <li><a href="#method-1-manual">Method 1: How to Calculate Age Manually</a></li>
+                    <li><a href="#method-2-excel">Method 2: How to Calculate Age in Excel</a></li>
+                    <li><a href="#method-3-google-sheets">Method 3: How to Calculate Age in Google Sheets</a></li>
+                    <li><a href="#method-4-online-calculator">Method 4: Use an Online Age Calculator</a></li>
+                    <li><a href="#leap-years">How Leap Years Affect Age Calculations</a></li>
+                    <li><a href="#comparison">Quick Comparison: Which Method Should You Use?</a></li>
+                    <li><a href="#common-mistakes">3 Common Mistakes to Avoid</a></li>
+                    <li><a href="#faqs">FAQs</a></li>
+                    <li><a href="#conclusion">Conclusion</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Content Layout: Sidebar TOC + Article -->
+        <div class="content-layout">
+            <!-- Desktop Sidebar TOC -->
+            <aside class="toc-sidebar" aria-label="Table of Contents">
+                <div class="toc-sidebar-inner">
+                    <div class="toc-sidebar-title">📑 On This Page</div>
+                    <ul class="toc-sidebar-list" id="desktopTocList">
+                        <li><a href="#why-simple-subtraction-gets-it-wrong">Why Simple Subtraction Gets It Wrong</a></li>
+                        <li><a href="#method-1-manual">Method 1: How to Calculate Age Manually</a></li>
+                        <li><a href="#method-2-excel">Method 2: How to Calculate Age in Excel</a></li>
+                        <li><a href="#method-3-google-sheets">Method 3: How to Calculate Age in Google Sheets</a></li>
+                        <li><a href="#method-4-online-calculator">Method 4: Use an Online Age Calculator</a></li>
+                        <li><a href="#leap-years">How Leap Years Affect Age Calculations</a></li>
+                        <li><a href="#comparison">Quick Comparison: Which Method Should You Use?</a></li>
+                        <li><a href="#common-mistakes">3 Common Mistakes to Avoid</a></li>
+                        <li><a href="#faqs">FAQs</a></li>
+                        <li><a href="#conclusion">Conclusion</a></li>
+                    </ul>
+                </div>
+            </aside>
+
+            <!-- Article Body -->
+            <article class="article-main" itemscope itemtype="https://schema.org/Article">
+                <div class="article-content" itemprop="articleBody">
+
+                    <p>Calculating someone's age seems easy until you need the <strong>exact</strong> answer.</p>
+                    <p>Most people subtract the birth year from the current year and call it done. But that only gives you an estimate. If the person hasn't had their birthday yet this year, you're already off by one full year.</p>
+                    <p>This is more than just a small math error. In real situations filling out a legal form, checking eligibility for a benefit, verifying an applicant's age, or calculating a retirement date one year off can cause a real problem.</p>
+                    <p>This guide shows you the right way to calculate age manually, in Excel, in Google Sheets, and online with clear examples that anyone can follow. No complicated formulas, no confusing theory.</p>
+
+                    <div class="info-block pro-tip">
+                        <strong class="block-heading"><span class="block-icon">⚡</span> Pro Tip</strong>
+                        Skip the math? Use the free <a href="https://orkatool.com/calculators/age-calculator" target="_blank" rel="noopener">OrkaTool Age Calculator</a> to get your exact age in seconds.
+                    </div>
+
+                    <h2 id="why-simple-subtraction-gets-it-wrong">Why Simple Subtraction Gets It Wrong</h2>
+                    <p>Let's say the current year is 2026 and someone was born in 1996.</p>
+                    <p><strong>2026 − 1996 = 30</strong></p>
+                    <p>Simple enough. But here's the problem.</p>
+                    <p>If today is June 27 and their birthday falls on November 12, they haven't turned 30 yet. They're still 29 and won't turn 30 for another four and a half months.</p>
+                    <p>Simple subtraction ignores this completely. It assumes every person has already had their birthday this year, which is only true half the time.</p>
+
+                    <div class="info-block important">
+                        <strong class="block-heading"><span class="block-icon">📌</span> To get the correct age, you need to check three things in order:</strong>
+                        <ol style="margin-top:8px;margin-bottom:0;padding-left:20px;">
+                            <li><strong>Year difference</strong>  the gap between the two calendar years</li>
+                            <li><strong>Month</strong>  has the birth month already passed this year?</li>
+                            <li><strong>Day</strong>  has the birth day already passed this month?</li>
+                        </ol>
+                    </div>
+                    <p>Only when all three line up correctly will you get the right answer. Let's go through each method step by step.</p>
+
+                    <h2 id="method-1-manual">Method 1: How to Calculate Age Manually</h2>
+                    <p>The manual method works like regular subtraction but applied to calendar units: days, months, and years.</p>
+                    <p>The one rule you must follow is this: <strong>always work right to left</strong>  Days first, then Months, then Years.</p>
+                    <p>This order matters because you may need to borrow from a larger unit when the smaller one doesn't have enough to subtract from. It's the same logic as borrowing in regular arithmetic, just applied to time.</p>
+
+                    <h3>Step 1: Write the Dates in Three Columns</h3>
+                    <p>Start by setting up your dates in a clear layout. Put today's date on top and the birth date directly below it, aligned in three separate columns for Year, Month, and Day.</p>
+
+                  <figure class="article-image">
+    <img
+        src="/image assits/blog2.png"
+        alt="Three-column date layout showing Year, Month, and Day for age calculation"
+        loading="lazy"
+        width="900"
+        height="420"
+    >
+    <figcaption>
+        Three-column date layout used to manually calculate age.
+    </figcaption>
+</figure>
+                    
+                    <p>This visual setup makes it much easier to see where borrowing is needed before you start calculating.</p>
+
+                    <h3>Step 2: Subtract the Days</h3>
+                    <p>Look at the Day column. Is the top number smaller than the bottom number?</p>
+                    <p>If yes, you cannot subtract directly. You need to <strong>borrow 1 month</strong> from the Month column. Convert that borrowed month into days using the number of days in the <strong>previous month</strong>, not the current one and add those days to your top day number. Then subtract.</p>
+                    <p>If the top number is already larger, just subtract normally.</p>
+
+                    <h3>Step 3: Subtract the Months</h3>
+                    <p>Now look at the Month column. Is your remaining top month number smaller than the birth month?</p>
+                    <p>If yes, <strong>borrow 1 year</strong> from the Year column. That 1 year equals 12 months. Add those 12 months to your current month number, then subtract the birth month.</p>
+
+                    <h3>Step 4: Subtract the Years</h3>
+                    <p>Finally, subtract the birth year from whatever is left in the Year column. The numbers you have across all three columns are your final answer: exact age in years, months, and days.</p>
+
+                    <div class="info-block example">
+                        <strong class="block-heading"><span class="block-icon">📝</span> Worked Example: Full Calculation with Borrowing</strong>
+                        <p style="margin-top:8px;">Let's walk through a real example where borrowing is required in both the days and months columns this is the most common situation you'll encounter.</p>
+                        <p><strong>Today's Date:</strong> June 27, 2026<br>
+                            <strong>Date of Birth:</strong> September 30, 1998</p>
+                        <p><strong>Set up the columns:</strong></p>
+                        <table style="width:100%;border-collapse:collapse;margin:8px 0;font-size:0.85rem;">
+                            <tr><td style="padding:4px 8px;"></td><td style="padding:4px 8px;font-weight:700;">Year</td><td style="padding:4px 8px;font-weight:700;">Month</td><td style="padding:4px 8px;font-weight:700;">Day</td></tr>
+                            <tr><td style="padding:4px 8px;font-weight:600;">Today:</td><td style="padding:4px 8px;">2026</td><td style="padding:4px 8px;">06</td><td style="padding:4px 8px;">27</td></tr>
+                            <tr><td style="padding:4px 8px;font-weight:600;">DOB:</td><td style="padding:4px 8px;">1998</td><td style="padding:4px 8px;">09</td><td style="padding:4px 8px;">30</td></tr>
+                        </table>
+                        <p><strong>Calculating the Days:</strong> 27 &lt; 30 → borrow 1 month from 06 → 05. Previous month (May) = 31 days. 27 + 31 = 58. 58 − 30 = <strong>28 days</strong>.</p>
+                        <p><strong>Calculating the Months:</strong> 5 &lt; 9 → borrow 1 year from 2026 → 2025. 5 + 12 = 17. 17 − 9 = <strong>8 months</strong>.</p>
+                        <p><strong>Calculating the Years:</strong> 2025 − 1998 = <strong>27 years</strong>.</p>
+                        <p><strong>✅ Final Answer: 27 years, 8 months, and 28 days</strong></p>
+                    </div>
+
+                    <div class="info-block mistake">
+                        <strong class="block-heading"><span class="block-icon">⚠️</span> Most Common Mistake</strong>
+                        When borrowing days, always look at the number of days in the <strong>previous month</strong> not the current one. June has 30 days, but we borrowed from May (31 days). Using the wrong month here will give you an incorrect day count every time.
+                    </div>
+
+                    <h2 id="method-2-excel">Method 2: How to Calculate Age in Excel</h2>
+                    <p>If you're working with a list of dates whether for HR records, school registrations, or financial reports doing this manually for every row would take forever. Excel handles it instantly and without errors.</p>
+                    <p>The function to use is called <strong>DATEDIF</strong>. It's built into Excel and calculates the exact time between two dates.</p>
+
+                    <div class="info-block tip">
+                        <strong class="block-heading"><span class="block-icon">💡</span> Did You Know?</strong>
+                        DATEDIF does <strong>not</strong> appear in Excel's autocomplete suggestions. You have to type it manually. But it works perfectly once you do.
+                    </div>
+
+                    <h3>Basic DATEDIF Syntax</h3>
+                    <p><code>=DATEDIF(start_date, end_date, "unit")</code></p>
+                    <ul>
+                        <li><strong>start_date</strong>  the date of birth</li>
+                        <li><strong>end_date</strong>  today's date (use <code>TODAY()</code> to make it update automatically)</li>
+                        <li><strong>unit</strong>  what you want to calculate (years, months, or days)</li>
+                    </ul>
+
+                    <h3>Full Age Formula in One Cell</h3>
+                    <p>Assume the date of birth is entered in cell <strong>A2</strong>. This formula returns the complete age years, months, and days all in one cell:</p>
+                    <div class="code-block-wrapper">
+                        <button class="copy-btn" onclick="copyCode(this,'=DATEDIF(A2, TODAY(), \"Y\") & \" Years, \" & DATEDIF(A2, TODAY(), \"YM\") & \" Months, \" & DATEDIF(A2, TODAY(), \"MD\") & \" Days\"')">Copy</button>
+                        <code>=DATEDIF(A2, TODAY(), "Y") & " Years, " & DATEDIF(A2, TODAY(), "YM") & " Months, " & DATEDIF(A2, TODAY(), "MD") & " Days"</code>
+                    </div>
+                   <figure class="blog-figure">
+    <img
+        src="/image assits/blog1.png"
+        alt="Excel DATEDIF formula showing 27 Years, 8 Months, 28 Days"
+        loading="lazy"
+        width="900"
+        height="450">
+
+    <figcaption>
+        Excel DATEDIF formula displaying the age as 27 Years, 8 Months, 28 Days.
+    </figcaption>
+</figure>
+                    <h3>What the Unit Codes Do</h3>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Code</th><th>What It Returns</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td><code>"Y"</code></td><td>Total completed years between the two dates</td></tr>
+                                <tr><td><code>"YM"</code></td><td>Remaining months after the last full year</td></tr>
+                                <tr><td><code>"MD"</code></td><td>Remaining days after the last full month</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>The reason we use <code>"YM"</code> instead of just <code>"M"</code> is important. Using <code>"M"</code> would give you the <strong>total</strong> number of months between the two dates  which could be something like 332 months. That's not useful. <code>"YM"</code> gives you only the leftover months after whole years are removed, which is what you actually need.</p>
+
+                    <div class="info-block pro-tip">
+                        <strong class="block-heading"><span class="block-icon">⚡</span> Pro Tip</strong>
+                        Use <code>TODAY()</code> as the end date if you want the formula to update automatically every day. If you need to calculate age as of a specific date. for example, someone's age on January 1, 2025  replace <code>TODAY()</code> with that date in quotes: <code>"2025-01-01"</code>.
+                    </div>
+
+                    <h2 id="method-3-google-sheets">Method 3: How to Calculate Age in Google Sheets</h2>
+                    <p>The exact same DATEDIF formula works in Google Sheets without any changes. Google Sheets does show DATEDIF in its autocomplete suggestions, which makes it slightly easier to use than Excel.</p>
+                    <p>Enter the date of birth in cell <strong>A2</strong> and paste this formula in any other cell:</p>
+                    <div class="code-block-wrapper">
+                        <button class="copy-btn" onclick="copyCode(this,'=DATEDIF(A2, TODAY(), \"Y\") & \" Years, \" & DATEDIF(A2, TODAY(), \"YM\") & \" Months, \" & DATEDIF(A2, TODAY(), \"MD\") & \" Days\"')">Copy</button>
+                        <code>=DATEDIF(A2, TODAY(), "Y") & " Years, " & DATEDIF(A2, TODAY(), "YM") & " Months, " & DATEDIF(A2, TODAY(), "MD") & " Days"</code>
+                    </div>
+                    <p>The output will be identical to Excel. Both applications reference the same Gregorian calendar system and handle leap years the same way.</p>
+                    <p>If you only need the age in years. for example, to check if someone is above 18 this shorter formula is enough:</p>
+                    <p><code>=DATEDIF(A2, TODAY(), "Y")</code></p>
+                    <p>This returns a single number: the person's age in completed years.</p>
+
+                    <h2 id="method-4-online-calculator">Method 4: Use an Online Age Calculator</h2>
+                    <p>If you don't need a spreadsheet and just want a quick answer, an online age calculator is the fastest option.</p>
+                    <p>The <a href="https://orkatool.com/calculators/age-calculator" target="_blank" rel="noopener">OrkaTool Age Calculator</a> calculates your exact age in years, months, and days the moment you enter a date of birth. It handles leap years, varying month lengths, and calendar boundaries automatically  no formulas required.</p>
+                    <p>This is especially useful when you need a one-time calculation and don't want to open a spreadsheet or do the manual math.</p>
+
+                    <h2 id="leap-years">How Leap Years Affect Age Calculations</h2>
+                    <p>For most people, leap years don't change anything in everyday age calculations. But there are two situations where they matter.</p>
+
+                    <h3>If You Were Born on February 29</h3>
+                    <p>Leap day birthdays only occur every four years. In the years in between, different systems handle this differently:</p>
+                    <ul>
+                        <li>Most countries and legal systems recognize your birthday on <strong>March 1</strong> in non-leap years.</li>
+                        <li>Some insurance companies default to <strong>February 28</strong> instead.</li>
+                        <li>Some automated systems may handle this inconsistently, so it's worth checking if your birthday ever comes up wrong in a software application.</li>
+                    </ul>
+
+                    <h3>If You're Counting Age in Total Days</h3>
+                    <p>If you ever need to calculate someone's exact age as a raw number of days for medical records, scientific research, or detailed record-keeping you must account for every leap year in the range. Each leap year adds one extra day to the total count.</p>
+                    <p>Spreadsheet functions like <code>DATEDIF</code> and <code>TODAY()</code> handle this for you automatically. If you're writing your own code or doing the calculation by hand, you'll need to count leap years manually.</p>
+
+                    <h2 id="comparison">Quick Comparison: Which Method Should You Use?</h2>
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr><th>Situation</th><th>Best Method</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>One quick calculation</td><td>Online calculator</td></tr>
+                                <tr><td>Manual verification without a device</td><td>Manual borrowing method</td></tr>
+                                <tr><td>Working with a list of dates in a file</td><td>Excel or Google Sheets formula</td></tr>
+                                <tr><td>Building a website or app</td><td>Programming language date functions</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2 id="common-mistakes">3 Common Mistakes to Avoid</h2>
+
+                    <div class="info-block mistake">
+                        <strong class="block-heading"><span class="block-icon">❌</span> 1. Dividing total days by 365</strong>
+                        A common shortcut is to calculate the total number of days between two dates and divide by 365 to get the age in years. This seems logical, but it ignores leap years. Over long periods, this can cause an error of several days. Use <strong>365.25</strong> if you must estimate, or use a proper date function for accuracy.
+                    </div>
+
+                    <div class="info-block mistake">
+                        <strong class="block-heading"><span class="block-icon">❌</span> 2. Borrowing from the wrong month</strong>
+                        When doing the manual calculation, people often look at the <strong>current</strong> month's day count when borrowing  instead of the <strong>previous</strong> month. If today is in June (30 days), but you're borrowing, you need the day count for May (31 days). Using June's 30 days instead of May's 31 days will give you the wrong result.
+                    </div>
+
+                    <div class="info-block warning">
+                        <strong class="block-heading"><span class="block-icon">⚠️</span> 3. Time zone errors in software</strong>
+                        If you're building an age calculator or any tool that checks a person's age automatically, always pull the current date from the <strong>user's local time zone</strong>  not from a global server clock. A server running on UTC time may show a different date than what the user actually sees on their device. For someone born late in the evening, this can show them as one day younger or older than they actually are.
+                    </div>
+
+                    <div class="inline-placeholder">
+                        🎨 Infographic  3 Common Age Calculation Mistakes: Visual Summary with Icons
+                    </div>
+
+                    <section class="faq-section" id="faqs" aria-labelledby="faq-heading">
+                        <h2 id="faq-heading">Frequently Asked Questions</h2>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-1">
+                                What is the most accurate way to calculate exact age?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-1">
+                                <p>The most accurate method is using a calendar-aware formula like Excel's <code>=DATEDIF()</code> or a reliable online age calculator. These tools reference real calendar data, handle leap years correctly, and account for varying month lengths no mental math needed.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-2">
+                                Does your age change on your birthday or the day after?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-2">
+                                <p>Your age increases by one year <strong>on</strong> your birthday at midnight. Legally, you remain your current age until the calendar date matches your official date of birth.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-3">
+                                How do you calculate how many days are left until your next birthday?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-3">
+                                <p>In Excel or Google Sheets, enter your next birthday date in a cell and subtract <code>TODAY()</code> from it. The result gives you the number of days remaining. You can also use the <a href="https://orkatool.com/days-until-birthday" target="_blank" rel="noopener">OrkaTool Days Until Birthday Calculator</a> for a quick answer.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-4">
+                                Why do different age calculators sometimes show different results?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-4">
+                                <p>Differences usually happen when a calculator uses fixed-length month approximations  like assuming every month has 30.42 days  instead of tracking real calendar dates. A proper age calculator maps calculations to actual month boundaries, which gives you an exact and consistent result.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-5">
+                                How do insurance companies calculate age?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-5">
+                                <p>Many life insurance companies use a system called <strong>"Age Nearest."</strong> If you are 34 years and 5 months old, they rate you as age 34. But once you pass the 6-month mark, they round up and price your premium as if you were already 35. This can affect how much you pay, so it's worth knowing before you apply for a policy.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-6">
+                                How is age calculated for legal purposes?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-6">
+                                <p>Legally, a person turns a year older on the <strong>anniversary</strong> of their birth date  not the day after. This applies to most legal milestones: driving age, voting age, retirement eligibility, and similar thresholds.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-7">
+                                Can I calculate age if I only know the birth month and year — not the exact day?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-7">
+                                <p>Yes, but only approximately. Without the exact birth day, you can calculate the age in years and months, but not in exact days. If you need a precise result, you'll need the full date of birth.</p>
+                            </div>
+                        </div>
+                        <div class="faq-item">
+                            <button class="faq-question" aria-expanded="false" aria-controls="faq-answer-8">
+                                What is the difference between chronological age and biological age?
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer" id="faq-answer-8">
+                                <p><strong>Chronological age</strong> is the straightforward calculation based on your date of birth  the number of years, months, and days you have lived. <strong>Biological age</strong>, on the other hand, refers to how old your body appears based on health markers like fitness level, cellular health, and lifestyle habits. The methods in this guide calculate chronological age only.</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <h2 id="conclusion">Conclusion</h2>
+                    <p>Getting someone's rough age is easy. Getting the <strong>exact</strong> age  down to the day takes just a little more care.</p>
+                    <p>For manual calculations, the key is to always work right to left: days first, then months, then years. Borrow when needed, and always borrow from the correct unit. Once you do it once, the logic becomes second nature.</p>
+                    <p>For anything involving a list of dates, spreadsheet formulas like <code>DATEDIF</code> are far more practical. They handle every edge case leap years, month length differences, and calendar boundaries without any manual effort on your part.</p>
+                    <p>And if you just need a quick one-time answer, an online calculator is the fastest option of all.</p>
+
+                    <div class="info-block pro-tip">
+                        <strong class="block-heading"><span class="block-icon">⚡</span> Don't want to do the math?</strong>
+                        The free <a href="https://orkatool.com/calculators/age-calculator" target="_blank" rel="noopener">OrkaTool Age Calculator</a> gives you an exact result in years, months, and days in one click  no formulas, no borrowing, no mistakes.
+                    </div>
+
+                </div>
+            </article>
+        </div>
+
+        <!-- Related Articles -->
+        <section class="related-section" aria-labelledby="related-heading">
+            <h2 id="related-heading">Related Tools on OrkaTool</h2>
+            <div class="related-cards">
+                <a href="/calculators/age-calculator.html" class="related-card">
+                    <span class="related-tag">Calculator</span>
+                    <span class="related-title">Age Calculator</span>
+                    <span class="related-desc">Get your exact age in years, months, and days instantly.</span>
+                </a>
+                <a href="/calculators/chronological-age-calculator.html" class="related-card">
+                    <span class="related-tag">Calculator</span>
+                    <span class="related-title">Chronological Age Calculator</span>
+                    <span class="related-desc">Calculate the exact number of days between any two dates.</span>
+                </a>
+                <a href="/calculators/discount-calculator.html" class="related-card">
+                    <span class="related-tag">Calculator</span>
+                    <span class="related-title">Discount Calculator</span>
+                    <span class="related-desc">Calculate discounts and savings on any purchase.</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="cta-section" aria-labelledby="cta-heading">
+            <h2 id="cta-heading">Ready to Calculate Your Exact Age?</h2>
+            <p>Use the free OrkaTool Age Calculator no formulas, no manual math, instant results.</p>
+            <a href="https://orkatool.com/calculators/age-calculator" class="cta-btn" target="_blank" rel="noopener" aria-label="Open OrkaTool Age Calculator">🔢 Try the Free Age Calculator →</a>
+        </section>
+
+    </main>
+
+
+    <!-- ── BACK TO TOP ── -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">↑</button>
+
+    <script>
+        (function() {
+            // FAQ Accordion
+            const faqItems = document.querySelectorAll('.faq-item');
+            faqItems.forEach(function(item) {
+                const questionBtn = item.querySelector('.faq-question');
+                questionBtn.addEventListener('click', function() {
+                    const isOpen = item.classList.contains('open');
+                    faqItems.forEach(function(fi) {
+                        fi.classList.remove('open');
+                        fi.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                    });
+                    if (!isOpen) {
+                        item.classList.add('open');
+                        questionBtn.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                questionBtn.addEventListener('keydown', function(e) {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        questionBtn.click();
+                    }
+                });
+            });
+
+            // Mobile TOC toggle
+            const mobileTocToggle = document.getElementById('mobileTocToggle');
+            const mobileTocContent = document.getElementById('mobileTocContent');
+            if (mobileTocToggle && mobileTocContent) {
+                mobileTocToggle.addEventListener('click', function() {
+                    const isOpen = mobileTocContent.classList.contains('open');
+                    if (isOpen) {
+                        mobileTocContent.classList.remove('open');
+                        mobileTocToggle.classList.remove('open');
+                        mobileTocToggle.setAttribute('aria-expanded', 'false');
+                    } else {
+                        mobileTocContent.classList.add('open');
+                        mobileTocToggle.classList.add('open');
+                        mobileTocToggle.setAttribute('aria-expanded', 'true');
+                    }
+                });
+            }
+
+            // TOC active link highlighting (works for both desktop & mobile)
+            const allTocLinks = document.querySelectorAll('.toc-sidebar-list li a, .mobile-toc-list li a');
+            const headings = [];
+            allTocLinks.forEach(function(link) {
+                const href = link.getAttribute('href');
+                if (href && href.startsWith('#')) {
+                    const target = document.querySelector(href);
+                    if (target) headings.push({ link: link, target: target });
+                }
+            });
+
+            function updateActiveTocLink() {
+                let currentActive = null;
+                const scrollPos = window.scrollY + 100;
+                headings.forEach(function(item) {
+                    if (item.target.offsetTop <= scrollPos) {
+                        currentActive = item.link;
+                    }
+                });
+                allTocLinks.forEach(function(link) {
+                    link.classList.remove('active-toc');
+                });
+                if (currentActive) {
+                    currentActive.classList.add('active-toc');
+                }
+            }
+
+            window.addEventListener('scroll', updateActiveTocLink, { passive: true });
+            updateActiveTocLink();
+
+            // Back to top
+            const backToTop = document.getElementById('backToTop');
+            if (backToTop) {
+                window.addEventListener('scroll', function() {
+                    if (window.scrollY > 500) {
+                        backToTop.classList.add('visible');
+                    } else {
+                        backToTop.classList.remove('visible');
+                    }
+                }, { passive: true });
+                backToTop.addEventListener('click', function() {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            }
+
+            // Resize handler for mobile TOC
+            window.addEventListener('resize', function() {
+                if (mobileTocContent && mobileTocToggle) {
+                    if (window.innerWidth >= 1024) {
+                        mobileTocContent.classList.remove('open');
+                        mobileTocToggle.classList.remove('open');
+                        mobileTocToggle.setAttribute('aria-expanded', 'false');
+                    }
+                }
+            });
+        })();
+
+        // Copy code function
+        function copyCode(btn, text) {
+            navigator.clipboard.writeText(text).then(function() {
+                btn.textContent = 'Copied!';
+                btn.classList.add('copied');
+                setTimeout(function() {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            }).catch(function() {
+                btn.textContent = 'Error';
+                setTimeout(function() {
+                    btn.textContent = 'Copy';
+                }, 1500);
+            });
+        }
+    </script>
+     <script src="../footer.js"></script>
+</body>
+</html>

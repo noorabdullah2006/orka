@@ -1,0 +1,57 @@
+[
+    {
+  "id": 1,
+  "title": "How to Calculate Age from Date of Birth — Step-by-Step Guide",
+  "slug": "how-to-calculate-age-from-date-of-birth",
+  "excerpt": "Learn how to calculate age from a date of birth manually, in Excel, and in Google Sheets. Follow simple step-by-step methods with formulas, examples, and a free online age calculator.",
+  "category": "Calculator Guide",
+  "categoryColor": "#2563eb",
+  "icon": "📅",
+  "iconBg": "linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%)",
+  "readTime": "8 min read",
+  "date": "June 2026",
+  "dateISO": "2026-06-27",
+  "relatedTool": {
+    "label": "Try our Age Calculator",
+    "url": "/calculators/age-calculator.html",
+    "icon": "🎂"
+  }
+},
+ 
+  {
+    "id": 2,
+    "title": "Chronological Age vs Biological Age: What's the Difference?",
+    "slug": "chronological-age-vs-biological-age",
+    "excerpt": "Your birth date gives your chronological age — but your body may tell a different story. Discover what biological age means, why the two differ, and how both are measured.",
+    "category": "Health & Science",
+    "categoryColor": "#059669",
+    "icon": "🔬",
+    "iconBg": "linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%)",
+    "readTime": "7 min read",
+    "date": "June 2025",
+    "dateISO": "2025-06-10",
+    "relatedTool": {
+      "label": "Try our Chronological Calculator",
+      "url": "/calculators/chronological-age-calculator.html",
+      "icon": "🧮"
+    }
+  },
+  {
+    "id": 3,
+    "title": "How Does an Age Calculator Work? A Simple Explanation",
+    "slug": "how-age-calculator-works",
+    "excerpt": "Ever wondered what's happening behind the scenes when you enter your birthdate? We break down the logic, the date math, and the edge cases that make age calculators tick.",
+    "category": "Tool Explained",
+    "categoryColor": "#d97706",
+    "icon": "⚙️",
+    "iconBg": "linear-gradient(135deg, #fff7ed 0%, #fed7aa 100%)",
+    "readTime": "6 min read",
+    "date": "May 2025",
+    "dateISO": "2025-05-28",
+    "relatedTool": {
+      "label": "Try our Age Calculator",
+      "url": "/calculators/age-calculator.html",
+      "icon": "🧮"
+    }
+  }
+]

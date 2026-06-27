@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Duplicate Line Remover | Remove Duplicate Text Lines | OrkaTool</title>
+
+<meta name="description" content="Remove duplicate lines from text instantly with OrkaTool. Supports case-insensitive matching, fuzzy matching, keep first or last occurrence, sorting, and detailed text statistics.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/remove-duplicate-lines">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Duplicate Line Remover | OrkaTool">
+<meta property="og:description" content="Remove duplicate text lines online with advanced filtering, sorting, and matching options.">
+<meta property="og:url" content="https://orkatool.com/text/remove-duplicate-lines">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Duplicate Line Remover | OrkaTool">
+<meta name="twitter:description" content="Quickly remove duplicate lines from text online with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Duplicate Line Remover",
+  "url": "https://orkatool.com/text/remove-duplicate-lines",
+  "description": "Remove duplicate lines from text online with advanced matching and filtering options.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* dark mode toggle */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header icon buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left column (input) */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .editor-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .editor-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 350px;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* right column (output) */
+    .right-col {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-col {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .output-textarea {
+      width: 100%;
+      min-height: 300px;
+      background: #f5f9ff;
+      border: 2px solid #d0def5;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #1f3a6b;
+      resize: vertical;
+      outline: none;
+    }
+
+    body.dark .output-textarea {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .output-textarea:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* options panel */
+    .options-panel {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .options-panel {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      color: #1f3a6b;
+      font-weight: 500;
+    }
+
+    body.dark .checkbox-label {
+      color: #deeaff;
+    }
+
+    .checkbox-label input[type="checkbox"] {
+      accent-color: #3f6ac0;
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .slider {
+      width: 100%;
+      accent-color: #3f6ac0;
+    }
+
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+      font-weight: 500;
+      color: #1f3a6b;
+    }
+
+    body.dark .stats-row {
+      color: #deeaff;
+    }
+
+    /* removed lines panel */
+    .removed-panel {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .removed-panel {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .removed-content {
+      background: #f5f9ff;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      max-height: 200px;
+      overflow-y: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.9rem;
+      color: #1f3a6b;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .removed-content {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* highlight style for duplicate lines in CodeMirror */
+    .duplicate-line-highlight {
+      background: #fef08a !important;
+      color: #000 !important;
+    }
+
+    body.dark .duplicate-line-highlight {
+      background: #b45309 !important;
+      color: #fff !important;
+    }
+
+    /* PROMINENT BUTTONS */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2rem 0 1rem;
+    }
+
+    .btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+      letter-spacing: 0.3px;
+    }
+
+    .btn i {
+      font-size: 1.2rem;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1f3a6b;
+      border: 2px solid #3f6ac0;
+      box-shadow: none;
+      padding: 0.9rem 1.8rem;
+    }
+
+    body.dark .btn.secondary {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .btn.secondary:hover {
+      background: #eef2f6;
+      color: #1f3a6b;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+    }
+
+    body.dark .btn.secondary:hover {
+      background: #2d3648;
+      color: #deeaff;
+      border-color: #6f95e5;
+    }
+
+    .btn:hover {
+      background: #2b4d9e;
+      transform: scale(1.03);
+      box-shadow: 0 12px 20px rgba(63, 106, 192, 0.5);
+    }
+
+    /* footer */
+    .seo-block {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .seo-block {
+      background: #1b2333;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-buttons {
+        justify-content: center;
+      }
+      .btn {
+        padding: 0.8rem 1.5rem;
+        font-size: 1rem;
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-eraser"></i> Duplicate Line Remover</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+    <button class="tool-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left: input -->
+    <div class="left-col">
+      <div class="editor-card">
+        <textarea id="codeMirrorArea" placeholder="Enter your lines here..."></textarea>
+      </div>
+    </div>
+    <!-- right: output -->
+    <div class="right-col">
+      <h3 style="margin-bottom:1rem;">Clean Output</h3>
+      <textarea id="outputArea" class="output-textarea" readonly placeholder="Result will appear here..."></textarea>
+      <div class="stats-row" id="stats">
+        <span>Total: <span id="totalLines">0</span></span>
+        <span>Unique: <span id="uniqueLines">0</span></span>
+        <span>Removed: <span id="removedCount">0</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- options panel (column-based removed) -->
+  <div class="options-panel">
+    <h3 style="margin-bottom:1rem;">🔧 Smart Options</h3>
+    <div class="options-grid">
+      <div class="option-item"><input type="checkbox" id="ignoreCase" checked> <label for="ignoreCase">Ignore Case</label></div>
+      <div class="option-item"><input type="checkbox" id="trimSpaces" checked> <label for="trimSpaces">Trim Spaces</label></div>
+      <div class="option-item"><input type="checkbox" id="removeEmptyLines" checked> <label for="removeEmptyLines">Remove Empty Lines</label></div>
+      <div class="option-item"><input type="checkbox" id="ignoreWordOrder"> <label for="ignoreWordOrder">Ignore Word Order</label></div>
+      <div class="option-item" style="grid-column:span 2;">
+        <label>Fuzzy Matching: <input type="range" id="fuzzyThreshold" min="0" max="100" value="80"> <span id="fuzzyValue">80%</span></label>
+        <input type="checkbox" id="enableFuzzy"> Enable Fuzzy
+      </div>
+      <div class="option-item">
+        <label>Keep First <input type="radio" name="keepFirstLast" value="first" checked></label>
+        <label>Keep Last <input type="radio" name="keepFirstLast" value="last"></label>
+      </div>
+    </div>
+
+    <!-- PROMINENT ACTION BUTTONS -->
+    <div class="action-buttons">
+      <button class="btn" id="removeBtn"><i class="fa-solid fa-trash"></i> Remove Duplicates</button>
+      <button class="btn secondary" id="highlightBtn"><i class="fa-solid fa-highlighter"></i> Highlight Duplicates</button>
+      <button class="btn secondary" id="sortAZBtn"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A‑Z + Remove</button>
+      <button class="btn secondary" id="sortZABtn"><i class="fa-solid fa-arrow-up-z-a"></i> Sort Z‑A + Remove</button>
+      <button class="btn secondary" id="copyOutputBtn"><i class="fa-regular fa-copy"></i> Copy Clean</button>
+      <button class="btn secondary" id="exportBtn"><i class="fa-solid fa-download"></i> Export TXT</button>
+    </div>
+  </div>
+
+  <!-- removed lines & frequency panel -->
+  <div class="removed-panel">
+    <div style="display: flex; justify-content: space-between; align-items: center;">
+      <h3>🗑️ Removed Duplicates & Frequency</h3>
+      <span class="history-chip" id="toggleRemoved">Show/Hide</span>
+    </div>
+    <div id="removedContent" class="removed-content" style="display: block;">
+      <!-- filled dynamically -->
+    </div>
+    <div id="frequencyContent" style="margin-top:1rem; max-height:200px; overflow-y:auto;"></div>
+  </div>
+
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- CodeMirror and scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  // ---- CodeMirror editor ----
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  editor.setValue(''); // start blank
+
+  // ---- Undo stack ----
+  let undoStack = [];
+  let ignoreNextChange = false;
+
+  function pushUndo() {
+    undoStack.push(editor.getValue());
+    if (undoStack.length > 30) undoStack.shift();
+  }
+
+  function undo() {
+    if (undoStack.length > 0) {
+      const previous = undoStack.pop();
+      ignoreNextChange = true;
+      editor.setValue(previous);
+      ignoreNextChange = false;
+      // Also clear any highlights
+      clearHighlights();
+      // Update output if needed
+      removeDuplicates(true); // re-run to keep output in sync? Maybe not needed
+    } else {
+      alert('Nothing to undo');
+    }
+  }
+
+  // Helper to clear all highlights
+  function clearHighlights() {
+    editor.getAllMarks().forEach(mark => mark.clear());
+  }
+
+  // ---- Helper functions ----
+  function getText() { return editor.getValue(); }
+  function setText(t) { editor.setValue(t); }
+
+  // ---- Levenshtein similarity ----
+  function similarity(s1, s2) {
+    if (s1 === s2) return 100;
+    const longer = s1.length > s2.length ? s1 : s2;
+    const shorter = s1.length > s2.length ? s2 : s1;
+    if (longer.length === 0) return 100;
+    const editDist = levenshtein(longer, shorter);
+    return Math.round(( (longer.length - editDist) / longer.length ) * 100);
+  }
+
+  function levenshtein(a, b) {
+    if (a.length === 0) return b.length;
+    if (b.length === 0) return a.length;
+    const matrix = [];
+    for (let i = 0; i <= b.length; i++) matrix[i] = [i];
+    for (let j = 0; j <= a.length; j++) matrix[0][j] = j;
+    for (let i = 1; i <= b.length; i++) {
+      for (let j = 1; j <= a.length; j++) {
+        if (b.charAt(i-1) === a.charAt(j-1)) {
+          matrix[i][j] = matrix[i-1][j-1];
+        } else {
+          matrix[i][j] = Math.min(matrix[i-1][j-1] + 1, matrix[i][j-1] + 1, matrix[i-1][j] + 1);
+        }
+      }
+    }
+    return matrix[b.length][a.length];
+  }
+
+  // ---- Preprocess line based on options ----
+  function preprocessLine(line, ignoreCase, trimSpaces, ignoreWordOrder) {
+    if (trimSpaces) line = line.trim();
+    if (ignoreCase) line = line.toLowerCase();
+    if (ignoreWordOrder) {
+      line = line.split(/\s+/).sort().join(' ');
+    }
+    return line;
+  }
+
+  // ---- Core duplicate removal ----
+  function removeDuplicates(keepFirst = true) {
+    const text = getText();
+    let lines = text.split('\n');
+    const originalLines = lines.slice();
+    const options = {
+      ignoreCase: document.getElementById('ignoreCase').checked,
+      trimSpaces: document.getElementById('trimSpaces').checked,
+      removeEmptyLines: document.getElementById('removeEmptyLines').checked,
+      ignoreWordOrder: document.getElementById('ignoreWordOrder').checked,
+      fuzzy: document.getElementById('enableFuzzy').checked,
+      fuzzyThreshold: parseInt(document.getElementById('fuzzyThreshold').value)
+    };
+
+    // Remove empty lines if option set
+    if (options.removeEmptyLines) {
+      lines = lines.filter(l => l.trim() !== '');
+    }
+
+    // Preprocess for comparison
+    const processed = lines.map(l => preprocessLine(l, options.ignoreCase, options.trimSpaces, options.ignoreWordOrder));
+
+    // Fuzzy matching
+    if (options.fuzzy) {
+      const threshold = options.fuzzyThreshold;
+      const groups = [];
+      const used = new Array(lines.length).fill(false);
+      const removed = [];
+      for (let i = 0; i < lines.length; i++) {
+        if (used[i]) continue;
+        const group = [i];
+        used[i] = true;
+        for (let j = i+1; j < lines.length; j++) {
+          if (!used[j] && similarity(processed[i], processed[j]) >= threshold) {
+            group.push(j);
+            used[j] = true;
+          }
+        }
+        groups.push(group);
+      }
+      const uniqueLines = [];
+      const removedLines = [];
+      groups.forEach(group => {
+        if (keepFirst) {
+          uniqueLines.push(lines[group[0]]);
+          group.slice(1).forEach(idx => removedLines.push(lines[idx]));
+        } else {
+          uniqueLines.push(lines[group[group.length-1]]);
+          group.slice(0, -1).forEach(idx => removedLines.push(lines[idx]));
+        }
+      });
+      updateOutputAndStats(uniqueLines, removedLines, originalLines);
+      return;
+    }
+
+    // Standard duplicate removal (exact after preprocessing)
+    const seen = new Set();
+    const uniqueIndices = [];
+    const removed = [];
+    for (let i = 0; i < lines.length; i++) {
+      const p = processed[i];
+      if (!seen.has(p)) {
+        seen.add(p);
+        uniqueIndices.push(i);
+      } else {
+        removed.push(lines[i]);
+      }
+    }
+    if (!keepFirst) {
+      // keep last: collect last occurrence
+      const lastSeen = {};
+      for (let i = 0; i < lines.length; i++) {
+        lastSeen[processed[i]] = i;
+      }
+      const lastUniqueIndices = [];
+      const lastRemoved = [];
+      const seenLast = new Set();
+      for (let i = 0; i < lines.length; i++) {
+        const p = processed[i];
+        if (!seenLast.has(p)) {
+          if (lastSeen[p] === i) {
+            seenLast.add(p);
+            lastUniqueIndices.push(i);
+          } else {
+            lastRemoved.push(lines[i]);
+          }
+        } else {
+          lastRemoved.push(lines[i]);
+        }
+      }
+      const uniqueLines = lastUniqueIndices.map(i => lines[i]);
+      updateOutputAndStats(uniqueLines, lastRemoved, originalLines);
+      return;
+    }
+    const uniqueLines = uniqueIndices.map(i => lines[i]);
+    updateOutputAndStats(uniqueLines, removed, originalLines);
+  }
+
+  function updateOutputAndStats(uniqueLines, removedLines, originalLines) {
+    const output = uniqueLines.join('\n');
+    document.getElementById('outputArea').value = output;
+    document.getElementById('totalLines').innerText = originalLines.length;
+    document.getElementById('uniqueLines').innerText = uniqueLines.length;
+    document.getElementById('removedCount').innerText = removedLines.length;
+    // Show removed lines
+    document.getElementById('removedContent').innerText = removedLines.join('\n') || '(none)';
+    // Frequency counter
+    const freq = {};
+    originalLines.forEach(l => {
+      const key = l.trim() || '(empty)';
+      freq[key] = (freq[key] || 0) + 1;
+    });
+    const freqHtml = Object.entries(freq).map(([line, count]) => `<div>${line} → ${count} times</div>`).join('');
+    document.getElementById('frequencyContent').innerHTML = '<h4>Frequency</h4>' + freqHtml;
+  }
+
+  // ---- Highlight duplicates ----
+  function highlightDuplicates() {
+    // Clear previous highlights
+    clearHighlights();
+
+    const text = getText();
+    const lines = text.split('\n');
+    const options = {
+      ignoreCase: document.getElementById('ignoreCase').checked,
+      trimSpaces: document.getElementById('trimSpaces').checked,
+      ignoreWordOrder: document.getElementById('ignoreWordOrder').checked,
+      fuzzy: document.getElementById('enableFuzzy').checked,
+      fuzzyThreshold: parseInt(document.getElementById('fuzzyThreshold').value),
+    };
+
+    // Preprocess lines for comparison
+    const processed = lines.map(l => preprocessLine(l, options.ignoreCase, options.trimSpaces, options.ignoreWordOrder));
+
+    // Determine which indices are duplicates (appear more than once)
+    const indexGroups = [];
+    const used = new Array(lines.length).fill(false);
+    const counts = {};
+
+    if (options.fuzzy) {
+      // Fuzzy grouping
+      const threshold = options.fuzzyThreshold;
+      for (let i = 0; i < lines.length; i++) {
+        if (used[i]) continue;
+        const group = [i];
+        used[i] = true;
+        for (let j = i+1; j < lines.length; j++) {
+          if (!used[j] && similarity(processed[i], processed[j]) >= threshold) {
+            group.push(j);
+            used[j] = true;
+          }
+        }
+        if (group.length > 1) {
+          indexGroups.push(group);
+        }
+      }
+    } else {
+      // Exact matching (after preprocessing)
+      const seen = new Map(); // key -> first index
+      for (let i = 0; i < lines.length; i++) {
+        const key = processed[i];
+        if (seen.has(key)) {
+          // duplicate found
+          const firstIdx = seen.get(key);
+          // ensure group exists
+          let group = indexGroups.find(g => g.includes(firstIdx));
+          if (!group) {
+            group = [firstIdx];
+            indexGroups.push(group);
+          }
+          if (!group.includes(i)) group.push(i);
+        } else {
+          seen.set(key, i);
+        }
+      }
+    }
+
+    // Now mark all lines in any group with size > 1 as duplicates
+    indexGroups.forEach(group => {
+      group.forEach(lineIdx => {
+        // Get line start and end positions
+        const lineHandle = editor.getLineHandle(lineIdx);
+        const from = { line: lineIdx, ch: 0 };
+        const to = { line: lineIdx, ch: lineHandle.text.length };
+        editor.markText(from, to, { className: 'duplicate-line-highlight' });
+      });
+    });
+
+    // Also update removed panel to show duplicate lines (all occurrences)
+    const duplicateLinesSet = new Set();
+    indexGroups.forEach(group => group.forEach(idx => duplicateLinesSet.add(lines[idx])));
+    const duplicateLines = Array.from(duplicateLinesSet);
+    document.getElementById('removedContent').innerText = duplicateLines.join('\n') || '(no duplicates)';
+
+    // Frequency counter (count occurrences of each line after preprocessing)
+    const freq = {};
+    lines.forEach((l, i) => {
+      const key = processed[i];
+      freq[key] = (freq[key] || 0) + 1;
+    });
+    // Show frequency for all lines (optional)
+    const freqHtml = Object.entries(freq).map(([key, cnt]) => `<div>${key} → ${cnt} times</div>`).join('');
+    document.getElementById('frequencyContent').innerHTML = '<h4>Frequency</h4>' + freqHtml;
+  }
+
+  // ---- Sort + remove ----
+  function sortAndRemove(ascending = true) {
+    const text = getText();
+    let lines = text.split('\n');
+    // Remove empty lines if option set
+    if (document.getElementById('removeEmptyLines').checked) {
+      lines = lines.filter(l => l.trim() !== '');
+    }
+    // Trim if option set
+    if (document.getElementById('trimSpaces').checked) {
+      lines = lines.map(l => l.trim());
+    }
+    lines.sort((a, b) => {
+      if (document.getElementById('ignoreCase').checked) {
+        a = a.toLowerCase();
+        b = b.toLowerCase();
+      }
+      if (ascending) return a.localeCompare(b);
+      else return b.localeCompare(a);
+    });
+    // Remove duplicates (based on options)
+    const unique = [];
+    const removed = [];
+    const processed = lines.map(l => preprocessLine(l, document.getElementById('ignoreCase').checked, document.getElementById('trimSpaces').checked, document.getElementById('ignoreWordOrder').checked));
+    const seen = new Set();
+    for (let i = 0; i < lines.length; i++) {
+      const p = processed[i];
+      if (!seen.has(p)) {
+        seen.add(p);
+        unique.push(lines[i]);
+      } else {
+        removed.push(lines[i]);
+      }
+    }
+    document.getElementById('outputArea').value = unique.join('\n');
+    document.getElementById('totalLines').innerText = lines.length;
+    document.getElementById('uniqueLines').innerText = unique.length;
+    document.getElementById('removedCount').innerText = removed.length;
+    document.getElementById('removedContent').innerText = removed.join('\n') || '(none)';
+    // frequency not updated for simplicity
+  }
+
+  // ---- Copy clean output ----
+  function copyClean() {
+    const output = document.getElementById('outputArea').value;
+    navigator.clipboard.writeText(output).then(() => alert('Copied!'));
+  }
+
+  // ---- Export as TXT ----
+  function exportTxt() {
+    const output = document.getElementById('outputArea').value;
+    const blob = new Blob([output], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'clean_lines.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---- Update output ----
+  function updateOutput() {
+    removeDuplicates(true);
+  }
+
+  // ---- Event listeners ----
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    pushUndo();
+    setText('');
+    clearHighlights();
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Input copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    pushUndo();
+    setText(txt);
+    clearHighlights();
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushUndo();
+        setText(ev.target.result);
+        clearHighlights();
+      };
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'input.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('undoBtn').addEventListener('click', undo);
+
+  // Main buttons
+  document.getElementById('removeBtn').addEventListener('click', () => {
+    pushUndo();
+    const keepFirst = document.querySelector('input[name="keepFirstLast"]:checked').value === 'first';
+    removeDuplicates(keepFirst);
+    clearHighlights(); // remove highlights after removal
+  });
+  document.getElementById('highlightBtn').addEventListener('click', () => {
+    highlightDuplicates();
+  });
+  document.getElementById('sortAZBtn').addEventListener('click', () => {
+    pushUndo();
+    sortAndRemove(true);
+    clearHighlights();
+  });
+  document.getElementById('sortZABtn').addEventListener('click', () => {
+    pushUndo();
+    sortAndRemove(false);
+    clearHighlights();
+  });
+  document.getElementById('copyOutputBtn').addEventListener('click', copyClean);
+  document.getElementById('exportBtn').addEventListener('click', exportTxt);
+
+  // Toggle removed panel
+  document.getElementById('toggleRemoved').addEventListener('click', () => {
+    const content = document.getElementById('removedContent');
+    content.style.display = content.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // Fuzzy slider
+  document.getElementById('fuzzyThreshold').addEventListener('input', (e) => {
+    document.getElementById('fuzzyValue').innerText = e.target.value + '%';
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy toggle
+  document.getElementById('privacyToggle').addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // Initial update (blank)
+})();
+</script>
+<!-- ========== FREE DUPLICATE LINE REMOVER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --dup-bg: #f0f4fa;
+        --dup-card-bg: #ffffff;
+        --dup-text: #1f3a6b;
+        --dup-text-secondary: #475569;
+        --dup-primary: #3f6ac0;
+        --dup-primary-dark: #2b4d9e;
+        --dup-border: #d0def5;
+        --dup-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --dup-radius: 1.2rem;
+        --dup-radius-lg: 1.8rem;
+        --dup-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .dup-content-section {
+        font-family: var(--dup-font);
+        background: var(--dup-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .dup-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--dup-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--dup-shadow);
+        border: 1px solid var(--dup-border);
+        color: var(--dup-text);
+        line-height: 1.7;
+    }
+
+    .dup-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--dup-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .dup-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .dup-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .dup-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--dup-text);
+        border-left: 5px solid var(--dup-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .dup-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--dup-primary-dark);
+    }
+    .dup-content-section .content-card p {
+        color: var(--dup-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .dup-content-section .content-card ul,
+    .dup-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--dup-text-secondary);
+    }
+    .dup-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .dup-content-section .content-card strong {
+        color: var(--dup-text);
+        font-weight: 600;
+    }
+
+    .dup-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .dup-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--dup-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .dup-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .dup-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .dup-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .dup-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--dup-border);
+        border-radius: var(--dup-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .dup-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .dup-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--dup-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .dup-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .dup-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--dup-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .dup-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--dup-primary);
+        color: white;
+    }
+    .dup-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--dup-border);
+        color: var(--dup-text-secondary);
+        font-size: 0.96rem;
+    }
+    .dup-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .dup-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--dup-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--dup-border);
+        text-align: center;
+    }
+    .dup-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .dup-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .dup-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .dup-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="dup-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🧹 Free Duplicate Line Remover</h2>
+            <p>Remove repeated lines instantly – clean text, code, and datasets for better clarity and efficiency.</p>
+        </div>
+
+        <p>In digital work, repetition can quickly turn clean content into clutter. Whether you're handling code, datasets, SEO content, or simple text files, duplicate lines reduce quality and increase confusion. The <strong>Free Duplicate Line Remover</strong> from OrkaTool solves this problem instantly by cleaning repeated lines and keeping only unique content.</p>
+        <p>This powerful <strong>duplicate line remover</strong> helps you <strong>remove duplicate lines online</strong>, organize text efficiently, and improve overall readability in just a few clicks.</p>
+
+        <h2>What Is a Free Duplicate Line Remover?</h2>
+        <p>A <strong>Free Duplicate Line Remover</strong> is an online tool designed to automatically detect and delete repeated or identical lines from any text, code, or structured data. Instead of manually searching and removing duplicates, the tool processes everything instantly and returns a clean version of your content.</p>
+        <p>A modern <strong>text duplicate remover tool</strong> is widely used in programming, data processing, and content writing where clean and unique data is essential.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Cleaning large text datasets</li>
+            <li>Removing repeated code lines</li>
+            <li>Optimizing SEO content</li>
+            <li>Preparing structured data files</li>
+            <li>Editing blog or article content</li>
+            <li>Improving readability of text files</li>
+        </ul>
+        <p>With OrkaTool, you can easily use an <strong>online duplicate line remover</strong> to clean text quickly and accurately.</p>
+
+        <h2>How to Use the Free Duplicate Line Remover</h2>
+        <p>The OrkaTool <strong>line deduplication tool</strong> is simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste your text or data into the tool.</li>
+            <li>The system automatically scans for duplicate lines.</li>
+            <li>Click the remove duplicates button.</li>
+            <li>Instantly view cleaned output.</li>
+            <li>Copy or download the final result.</li>
+        </ol>
+        <p>There is no manual effort required—the tool handles everything automatically.</p>
+
+        <h2>Why Remove Duplicate Lines?</h2>
+        <p>Using a <strong>clean text tool</strong> offers several important benefits:</p>
+        <ul>
+            <li><strong>Cleaner and Organized Content</strong> – Removing repetition makes your text structured and readable.</li>
+            <li><strong>Improves Data Quality</strong> – Essential for accurate datasets and analysis.</li>
+            <li><strong>Helps in Coding and Debugging</strong> – Duplicate code lines can cause confusion and errors.</li>
+            <li><strong>Removes Unnecessary Repetition</strong> – Keeps content concise and meaningful.</li>
+            <li><strong>Better SEO Content Structure</strong> – Search engines prefer clean and unique content.</li>
+            <li><strong>Saves Time</strong> – No need to manually scan large files.</li>
+            <li><strong>Enhances Readability</strong> – Clean text is easier to understand and use.</li>
+        </ul>
+
+        <h2>Features of Our Free Duplicate Line Remover</h2>
+        <p>The OrkaTool <strong>remove repeated lines online</strong> tool is built for speed and efficiency.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ Instant duplicate detection</li>
+            <li>✅ No installation required</li>
+            <li>✅ Browser-based tool</li>
+            <li>✅ Works with text and code</li>
+            <li>✅ Fast processing speed</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data stored or tracked</li>
+            <li>✅ Simple copy-paste functionality</li>
+            <li>✅ Lightweight and responsive design</li>
+            <li>✅ Works on all devices</li>
+        </ul>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>remove duplicate rows in text</strong> tool is useful in many fields:</p>
+        <ul>
+            <li><strong>Cleaning CSV or Text Datasets</strong> – Remove repeated entries in structured data.</li>
+            <li><strong>Code Optimization</strong> – Eliminate duplicate lines in programming scripts.</li>
+            <li><strong>SEO Content Cleaning</strong> – Ensure uniqueness in articles and web content.</li>
+            <li><strong>Data Preprocessing</strong> – Prepare clean data for analysis or machine learning.</li>
+            <li><strong>Email List Cleaning (Text-Based)</strong> – Remove duplicate entries in email lists.</li>
+            <li><strong>Blog Content Editing</strong> – Improve clarity and originality of content.</li>
+            <li><strong>Programming and Scripting</strong> – Keep code clean and efficient.</li>
+        </ul>
+
+        <h2>Duplicate Lines vs Unique Lines</h2>
+        <p>Understanding the difference is important for proper data handling.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Duplicate Lines</th><th>Unique Lines</th></tr></thead>
+            <tbody>
+                <tr><td>Definition</td><td>Repeated identical lines</td><td>Single occurrence only</td></tr>
+                <tr><td>Impact</td><td>Add unnecessary bulk, reduce clarity</td><td>Clean and structured</td></tr>
+                <tr><td>Best For</td><td>Nothing (usually undesirable)</td><td>Data processing, coding, content</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Why Uniqueness Matters:</strong> It ensures accuracy in datasets, improves readability, enhances SEO performance, and reduces processing errors. Unique lines are preferred in most professional use cases.</p>
+
+        <h2>Benefits of Using a Duplicate Line Remover Tool</h2>
+        <p>Using a <strong>text cleaner tool</strong> provides multiple advantages:</p>
+        <ul>
+            <li>Improved data quality</li>
+            <li>Saves manual effort</li>
+            <li>Speeds up workflow</li>
+            <li>Helps in coding and analysis</li>
+            <li>Enhances content clarity</li>
+            <li>Reduces errors in datasets</li>
+            <li>Ensures clean structured output</li>
+            <li>Improves productivity</li>
+        </ul>
+        <p>It is an essential tool for anyone working with text or data.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>remove duplicate lines online</strong> tool:</p>
+        <ul>
+            <li>Always keep a backup of original data</li>
+            <li>Review output after cleaning</li>
+            <li>Use case sensitivity carefully</li>
+            <li>Remove blank lines before processing if needed</li>
+            <li>Organize data before using the tool</li>
+            <li>Verify results for accuracy</li>
+        </ul>
+        <p>Following these practices ensures reliable output.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools require proper usage:</p>
+        <ul>
+            <li>Accidentally removing required repeated values</li>
+            <li>Ignoring case sensitivity differences</li>
+            <li>Not keeping backup files</li>
+            <li>Cleaning without reviewing output</li>
+            <li>Using poorly formatted input data</li>
+            <li>Overlooking important duplicates in structured files</li>
+        </ul>
+        <p>Avoiding these mistakes ensures clean and accurate results.</p>
+
+        <h2>Who Can Use a Free Duplicate Line Remover?</h2>
+        <p>The OrkaTool <strong>duplicate line remover</strong> is useful for many professionals:</p>
+        <ul>
+            <li><strong>Developers</strong> – For cleaning and optimizing code.</li>
+            <li><strong>Data Analysts</strong> – For preparing accurate datasets.</li>
+            <li><strong>SEO Specialists</strong> – For ensuring unique content structure.</li>
+            <li><strong>Students</strong> – For assignments and data organization.</li>
+            <li><strong>Writers</strong> – For editing and improving text quality.</li>
+            <li><strong>Bloggers</strong> – For creating clean and readable posts.</li>
+            <li><strong>Researchers</strong> – For handling large text datasets.</li>
+            <li><strong>Office Workers</strong> – For reports and structured documents.</li>
+            <li><strong>Content Creators</strong> – For maintaining originality in content.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Duplicate Line Remover? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that removes repeated lines from text, code, or data.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool duplicate line remover is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Does it remove duplicate text lines? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it automatically detects and removes duplicates.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Can it handle large text files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it can process large datasets efficiently.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it safe to use online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works securely in the browser without uploading data.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Does it work on code? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is widely used for programming and script cleaning.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is fully mobile-friendly.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Does it store my data? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. What is a duplicate line? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A line that appears more than once in a text or dataset.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Why remove duplicate lines? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>To improve data quality, readability, and efficiency.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Clean your content with one click</h2>
+            <p>Clean and structured data is essential for accuracy, productivity, and performance. With OrkaTool's <strong>Free Duplicate Line Remover</strong>, you can <strong>remove duplicate lines online</strong>, clean large files, and improve workflow without manual effort. Try it today for smarter, cleaner, and more efficient text processing.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.dup-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE DUPLICATE LINE REMOVER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

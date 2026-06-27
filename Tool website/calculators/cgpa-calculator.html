@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>CGPA Calculator – Calculate Semester GPA & Cumulative GPA</title>
+<meta name="description" content="Free CGPA calculator for students. Enter your semester GPAs and get your cumulative GPA instantly. Simple, fast and accurate.">
+<meta name="keywords" content="CGPA calculator, semester GPA calculator, cumulative GPA, GPA calculator for students, calculate CGPA online">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkatool.com/calculators/cgpa-calculator">
+
+<!-- Chart.js & Font Awesome -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CGPA Calculator",
+  "url": "https://orkatool.com/calculators/cgpa-calculator",
+  "description": "Calculate your cumulative GPA by entering semester GPAs. Free tool for students.",
+  "applicationCategory": "EducationApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background 0.3s;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+    }
+
+    .container {
+      max-width: 800px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2.2rem 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .container {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin-bottom: 2rem;
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    button {
+      background: white;
+      border: 2px solid #3f6ac0;
+      color: #1f3a6b;
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s;
+      font-size: 0.9rem;
+    }
+
+    body.dark button {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    button.primary {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    button.primary:hover {
+      background: #2b4d9e;
+    }
+
+    button.reset-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+    }
+
+    button:hover {
+      background: #eef2f6;
+      transform: scale(1.02);
+    }
+
+    body.dark button:hover {
+      background: #2d3648;
+    }
+
+    /* input row */
+    .input-row {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.5rem;
+      margin-bottom: 2rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .input-row {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .input-group {
+      flex: 2;
+      min-width: 160px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 700;
+      color: #1f3a6b;
+      margin-bottom: 0.3rem;
+    }
+
+    body.dark .input-group label {
+      color: #b6caf0;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 0.9rem 1.2rem;
+      border: 2px solid #d0def5;
+      border-radius: 1.5rem;
+      background: white;
+      color: #1f3a6b;
+      font-size: 1.1rem;
+      font-weight: 500;
+      outline: none;
+    }
+
+    body.dark .input-group input {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .input-group input:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* semester list */
+    .semester-list {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .semester-list {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .semester-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 1.2rem;
+      border-bottom: 1px solid #d0def5;
+      transition: background 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .semester-item {
+      border-bottom-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .semester-item:last-child {
+      border-bottom: none;
+    }
+
+    .semester-info {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .semester-name {
+      font-weight: 700;
+      font-size: 1.1rem;
+      min-width: 110px;
+    }
+
+    .semester-gpa {
+      font-family: monospace;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: #3f6ac0;
+    }
+
+    .semester-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .semester-actions i {
+      cursor: pointer;
+      font-size: 1.2rem;
+      transition: 0.1s;
+    }
+
+    .edit-icon { color: #3f6ac0; }
+    .delete-icon { color: #ef4444; }
+
+    /* result card */
+    .result-card {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      text-align: center;
+      border: 1px solid #d0def5;
+      border-left: 6px solid #3f6ac0;
+    }
+
+    body.dark .result-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+      border-left-color: #6f95e5;
+    }
+
+    .cgpa-number {
+      font-size: 4rem;
+      font-weight: 800;
+      color: #3f6ac0;
+      line-height: 1;
+    }
+
+    .semester-count {
+      font-size: 1.2rem;
+      margin-top: 0.5rem;
+      color: #1f3a6b;
+      opacity: 0.8;
+    }
+
+    body.dark .semester-count {
+      color: #b6caf0;
+    }
+
+    .performance-badge {
+      display: inline-block;
+      padding: 0.5rem 1.5rem;
+      border-radius: 3rem;
+      margin-top: 1rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .excellent { background: #10b981; color: white; }
+    .good { background: #f59e0b; color: white; }
+    .needs-improvement { background: #ef4444; color: white; }
+
+    /* progress bar toward 4.0 */
+    .progress-container {
+      margin-top: 1.5rem;
+    }
+
+    .progress-bar {
+      background: #d0def5;
+      height: 10px;
+      border-radius: 5px;
+      overflow: hidden;
+    }
+
+    body.dark .progress-bar {
+      background: #4c6390;
+    }
+
+    .progress-fill {
+      background: #3f6ac0;
+      width: 0%;
+      height: 100%;
+      transition: width 0.3s;
+    }
+
+    /* target & insights */
+    .target-card, .insight-card {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .target-card,
+    body.dark .insight-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .target-card span, .insight-card span {
+      font-weight: 600;
+      font-size: 1.1rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .target-card span,
+    body.dark .insight-card span {
+      color: #b6caf0;
+    }
+
+    .target-input {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+    }
+
+    .target-input input {
+      width: 100px;
+      padding: 0.6rem;
+      border-radius: 2rem;
+      border: 2px solid #d0def5;
+      background: white;
+      font-size: 1rem;
+      font-weight: 600;
+      text-align: center;
+      color: #1f3a6b;
+    }
+
+    body.dark .target-input input {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    #requiredMsg {
+      font-weight: 700;
+      color: #3f6ac0;
+    }
+
+    /* timeline */
+    .timeline {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      justify-content: center;
+      align-items: flex-end;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .timeline {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .timeline-dot {
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 500;
+      min-width: 45px;
+      color: #1f3a6b;
+    }
+
+    body.dark .timeline-dot {
+      color: #b6caf0;
+    }
+
+    .timeline-dot .dot {
+      width: 10px;
+      height: 10px;
+      background: #3f6ac0;
+      border-radius: 50%;
+      margin: 0 auto 5px;
+    }
+
+    /* chart container */
+    .chart-card {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .chart-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .chart-card h3 {
+      margin-bottom: 1rem;
+      font-size: 1.2rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .chart-card h3 {
+      color: #b6caf0;
+    }
+
+    canvas {
+      max-height: 200px;
+      width: 100%;
+      background: white;
+      border-radius: 1rem;
+    }
+
+    body.dark canvas {
+      background: #253247;
+    }
+
+    .footer {
+      text-align: center;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+      color: #5e729e;
+      border-top: 1px dashed #d0def5;
+      padding-top: 1.2rem;
+    }
+
+    body.dark .footer {
+      color: #b6caf0;
+      border-top-color: #4c6390;
+    }
+
+    @media (max-width: 550px) {
+      .container {
+        padding: 1.5rem;
+      }
+      .semester-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      .semester-actions {
+        align-self: flex-end;
+      }
+      .target-card, .insight-card {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+</style>
+</head>
+<body>
+    <script src="../header.js"></script>
+<div class="container">
+  <div class="header">
+    <h1><i class="fas fa-calculator"></i> CGPA Calculator</h1>
+    <div class="controls">
+      <button id="darkModeToggle"><i class="fas fa-moon"></i> Dark</button>
+      <button id="demoBtn"><i class="fas fa-bolt"></i> Demo</button>
+      <button id="resetBtn" class="reset-btn"><i class="fas fa-trash-alt"></i> Reset</button>
+      <button id="exportImageBtn"><i class="fas fa-camera"></i> Export</button>
+    </div>
+  </div>
+
+  <div class="input-row">
+    <div class="input-group">
+      <label>SEMESTER GPA (0–4)</label>
+      <input type="number" id="gpaInput" step="0.01" min="0" max="4" placeholder="Enter GPA for new semester">
+    </div>
+    <button id="addBtn" class="primary"><i class="fas fa-plus"></i> Add Semester</button>
+  </div>
+
+  <div class="semester-list" id="semesterList"></div>
+
+  <div class="result-card" id="resultCard">
+    <div class="cgpa-number" id="cgpaValue">0.00</div>
+    <div class="semester-count" id="semesterCount">Semesters: 0</div>
+    <div class="performance-badge" id="performanceBadge">—</div>
+    <div class="progress-container">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+      <div style="font-size:0.8rem; margin-top:6px;">Progress to 4.0 CGPA</div>
+    </div>
+  </div>
+
+  <div class="target-card">
+    <span><i class="fas fa-bullseye"></i> Target CGPA:</span>
+    <div class="target-input">
+      <input type="number" id="targetInput" step="0.1" min="0" max="4" value="3.5">
+      <span id="requiredMsg">—</span>
+    </div>
+  </div>
+
+  <div class="insight-card" id="insightCard">
+    <span><i class="fas fa-chart-line"></i> Smart Insight</span>
+    <span id="insightText">Add semesters to see insights</span>
+  </div>
+
+  <div class="timeline" id="timelineView"></div>
+
+  <div class="chart-card" id="chartCard">
+    <h3><i class="fas fa-chart-line"></i> GPA Trend</h3>
+    <canvas id="gpaTrendChart"></canvas>
+  </div>
+
+  <div class="footer">
+    <i class="fas fa-save"></i> Auto-saved • <i class="fas fa-chart-simple"></i> Updates instantly
+  </div>
+</div>
+
+<script>
+  // GPA list
+  let gpas = [];
+
+  // DOM elements
+  const gpaInput = document.getElementById('gpaInput');
+  const addBtn = document.getElementById('addBtn');
+  const semesterListDiv = document.getElementById('semesterList');
+  const cgpaValueSpan = document.getElementById('cgpaValue');
+  const semesterCountSpan = document.getElementById('semesterCount');
+  const performanceBadge = document.getElementById('performanceBadge');
+  const progressFill = document.getElementById('progressFill');
+  const targetInput = document.getElementById('targetInput');
+  const requiredMsg = document.getElementById('requiredMsg');
+  const insightText = document.getElementById('insightText');
+  const timelineView = document.getElementById('timelineView');
+  let chart;
+
+  // helper: compute CGPA (average)
+  function computeCGPA() {
+    if (gpas.length === 0) return 0;
+    const sum = gpas.reduce((a,b) => a + b, 0);
+    return sum / gpas.length;
+  }
+
+  // update chart
+  function updateChart() {
+    const ctx = document.getElementById('gpaTrendChart').getContext('2d');
+    if (chart) chart.destroy();
+    if (gpas.length === 0) return;
+    chart = new Chart(ctx, {
+      type: 'line',
+      data: {
+        labels: gpas.map((_, i) => `Sem ${i+1}`),
+        datasets: [{
+          label: 'GPA',
+          data: gpas,
+          borderColor: '#4F46E5',
+          backgroundColor: 'rgba(79,70,229,0.1)',
+          fill: true,
+          tension: 0.2,
+          pointBackgroundColor: '#4F46E5',
+          pointRadius: 5,
+          pointHoverRadius: 7
+        }]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: true,
+        plugins: { legend: { display: false }, tooltip: { callbacks: { label: (ctx) => `GPA: ${ctx.raw.toFixed(2)}` } } },
+        scales: { y: { min: 0, max: 4, title: { display: true, text: 'GPA' } } }
+      }
+    });
+  }
+
+  // update all UI
+  function updateUI() {
+    // result
+    const cgpa = computeCGPA();
+    cgpaValueSpan.innerText = cgpa.toFixed(2);
+    semesterCountSpan.innerText = `Semesters: ${gpas.length}`;
+    const percentTo4 = (cgpa / 4) * 100;
+    progressFill.style.width = `${Math.min(100, percentTo4)}%`;
+
+    // performance label
+    let label = '', labelClass = '';
+    if (cgpa >= 3.7) { label = 'Excellent 🟢'; labelClass = 'excellent'; }
+    else if (cgpa >= 3.0) { label = 'Good 🟡'; labelClass = 'good'; }
+    else { label = 'Needs Improvement 🔴'; labelClass = 'needs-improvement'; }
+    performanceBadge.innerText = label;
+    performanceBadge.className = `performance-badge ${labelClass}`;
+
+    // target planner
+    const target = parseFloat(targetInput.value);
+    if (gpas.length > 0 && !isNaN(target)) {
+      const currentTotal = gpas.reduce((a,b) => a + b, 0);
+      const currentCount = gpas.length;
+      const neededAvg = (target * (currentCount + 1) - currentTotal);
+      if (neededAvg > 4) {
+        requiredMsg.innerText = `Need >4.0 in next semester (impossible)`;
+      } else if (neededAvg <= 0) {
+        requiredMsg.innerText = `Already above target 🎉`;
+      } else {
+        requiredMsg.innerText = `Need ${neededAvg.toFixed(2)} GPA in next semester`;
+      }
+    } else {
+      requiredMsg.innerText = `Add semesters`;
+    }
+
+    // insights
+    if (gpas.length === 0) {
+      insightText.innerText = 'Add semesters to see insights';
+    } else {
+      const maxGPA = Math.max(...gpas);
+      const minGPA = Math.min(...gpas);
+      const last = gpas[gpas.length-1];
+      let trend = '';
+      if (gpas.length > 1) {
+        const prev = gpas[gpas.length-2];
+        if (last > prev) trend = '📈 improving';
+        else if (last < prev) trend = '📉 declining';
+        else trend = '➡️ stable';
+      } else {
+        trend = 'new semester';
+      }
+      const bestIdx = gpas.indexOf(maxGPA) + 1;
+      insightText.innerHTML = `Best: ${maxGPA.toFixed(2)} (Sem ${bestIdx}) • ${trend} ${last >= 3.5 ? '🔥' : (last < 2.5 ? '⚠️' : '💪')}`;
+    }
+
+    // timeline view
+    renderTimeline();
+
+    // semester list
+    renderSemesterList();
+
+    // update chart
+    updateChart();
+
+    // auto-save
+    localStorage.setItem('cgpa_simple_gpas', JSON.stringify(gpas));
+  }
+
+  function renderSemesterList() {
+    if (gpas.length === 0) {
+      semesterListDiv.innerHTML = `<div style="text-align:center; padding:2rem; opacity:0.6;">No semesters added yet. Add your first GPA above.</div>`;
+      return;
+    }
+    semesterListDiv.innerHTML = '';
+    gpas.forEach((gpa, idx) => {
+      const div = document.createElement('div');
+      div.className = 'semester-item';
+      div.dataset.idx = idx;
+      div.innerHTML = `
+        <div class="semester-info">
+          <span class="semester-name">Semester ${idx+1}</span>
+          <span class="semester-gpa">${gpa.toFixed(2)}</span>
+        </div>
+        <div class="semester-actions">
+          <i class="fas fa-edit edit-icon" data-idx="${idx}"></i>
+          <i class="fas fa-trash-alt delete-icon" data-idx="${idx}"></i>
+        </div>
+      `;
+      semesterListDiv.appendChild(div);
+    });
+
+    // attach edit/delete events
+    document.querySelectorAll('.edit-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const idx = parseInt(e.currentTarget.dataset.idx);
+        editGPA(idx);
+      });
+    });
+    document.querySelectorAll('.delete-icon').forEach(icon => {
+      icon.addEventListener('click', (e) => {
+        const idx = parseInt(e.currentTarget.dataset.idx);
+        deleteGPA(idx);
+      });
+    });
+  }
+
+  function editGPA(idx) {
+    const newGPA = prompt('Enter new GPA for Semester ' + (idx+1), gpas[idx]);
+    if (newGPA !== null && !isNaN(parseFloat(newGPA))) {
+      let val = parseFloat(newGPA);
+      if (val >= 0 && val <= 4) {
+        gpas[idx] = val;
+        updateUI();
+      } else alert('GPA must be between 0 and 4');
+    }
+  }
+
+  function deleteGPA(idx) {
+    gpas.splice(idx, 1);
+    updateUI();
+  }
+
+  function renderTimeline() {
+    if (gpas.length === 0) {
+      timelineView.innerHTML = '<div style="text-align:center; opacity:0.6;">No semesters yet</div>';
+      return;
+    }
+    timelineView.innerHTML = '';
+    gpas.forEach((gpa, i) => {
+      const dotDiv = document.createElement('div');
+      dotDiv.className = 'timeline-dot';
+      dotDiv.innerHTML = `<div class="dot"></div><div style="font-weight:600;">${gpa.toFixed(1)}</div><div style="font-size:0.7rem;">S${i+1}</div>`;
+      timelineView.appendChild(dotDiv);
+    });
+  }
+
+  // add semester
+  function addSemester() {
+    let val = parseFloat(gpaInput.value);
+    if (isNaN(val)) {
+      alert('Please enter a valid GPA (0-4)');
+      return;
+    }
+    if (val < 0 || val > 4) {
+      alert('GPA must be between 0 and 4');
+      return;
+    }
+    gpas.push(val);
+    gpaInput.value = '';
+    updateUI();
+  }
+
+  // demo data (quick fill)
+  function demoFill() {
+    gpas = [3.2, 3.6, 3.8, 3.5, 3.9];
+    updateUI();
+  }
+
+  // reset all data
+  function resetAll() {
+    if (confirm('Are you sure you want to delete all semesters? This cannot be undone.')) {
+      gpas = [];
+      updateUI();
+    }
+  }
+
+  // export as image (using html2canvas)
+  async function exportImage() {
+    const element = document.querySelector('.container');
+    try {
+      const html2canvas = window.html2canvas;
+      if (!html2canvas) {
+        alert('Loading library... please try again.');
+        return;
+      }
+      const canvas = await html2canvas(element, { scale: 2 });
+      const link = document.createElement('a');
+      link.download = 'cgpa_report.png';
+      link.href = canvas.toDataURL();
+      link.click();
+    } catch(e) {
+      alert('Export failed: ' + e.message);
+    }
+  }
+
+  // dark mode
+  function toggleDarkMode() {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+  }
+
+  // load from localStorage
+  function loadFromStorage() {
+    const saved = localStorage.getItem('cgpa_simple_gpas');
+    if (saved) {
+      gpas = JSON.parse(saved);
+    } else {
+      gpas = []; // start empty
+    }
+    const darkPref = localStorage.getItem('darkMode') === 'true';
+    if (darkPref) document.body.classList.add('dark');
+    updateUI();
+  }
+
+  // event listeners
+  addBtn.addEventListener('click', addSemester);
+  document.getElementById('demoBtn').addEventListener('click', demoFill);
+  document.getElementById('resetBtn').addEventListener('click', resetAll);
+  document.getElementById('exportImageBtn').addEventListener('click', exportImage);
+  document.getElementById('darkModeToggle').addEventListener('click', toggleDarkMode);
+  targetInput.addEventListener('input', () => updateUI());
+  gpaInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') addSemester(); });
+
+  // load html2canvas if needed
+  if (!window.html2canvas) {
+    const script = document.createElement('script');
+    script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+    document.head.appendChild(script);
+  }
+
+  loadFromStorage();
+</script>
+
+<!-- ========== CGPA CALCULATOR CONTENT SECTION (START) ========== -->
+<style>
+    .cgpa-content-section {
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        background: #f5f3ff;
+        padding: 2rem 1.5rem 3rem;
+    }
+    .cgpa-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: #ffffff;
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: 0 12px 30px rgba(109, 40, 217, 0.08);
+        border: 1px solid #e9d5ff;
+        color: #1e1b4b;
+        line-height: 1.7;
+    }
+    .cgpa-content-section .content-hero {
+        background: linear-gradient(135deg, #7c3aed, #a855f7);
+        border-radius: 1.8rem;
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(124, 58, 237, 0.35);
+    }
+    .cgpa-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .cgpa-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+    .cgpa-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: #1e1b4b;
+        border-left: 5px solid #7c3aed;
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f3ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .cgpa-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: #7c3aed;
+    }
+    .cgpa-content-section .content-card p {
+        color: #334155;
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .cgpa-content-section .content-card ul,
+    .cgpa-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: #334155;
+    }
+    .cgpa-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .cgpa-content-section .content-card strong {
+        color: #1e1b4b;
+        font-weight: 600;
+    }
+    .cgpa-content-section .example-table,
+    .cgpa-content-section .diff-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .cgpa-content-section .example-table th,
+    .cgpa-content-section .diff-table th {
+        background: #f5f3ff;
+        color: #7c3aed;
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .cgpa-content-section .example-table td,
+    .cgpa-content-section .diff-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #1e1b4b;
+    }
+    .cgpa-content-section .example-table tr:last-child td,
+    .cgpa-content-section .diff-table tr:last-child td {
+        border-bottom: none;
+    }
+    .cgpa-content-section .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+    }
+    .cgpa-content-section .feature-item {
+        background: #f8faff;
+        border-radius: 1.2rem;
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e9d5ff;
+        transition: all 0.2s;
+    }
+    .cgpa-content-section .feature-item:hover {
+        border-color: #7c3aed;
+        box-shadow: 0 6px 15px rgba(124, 58, 237, 0.08);
+    }
+    .cgpa-content-section .feature-item .icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+    .cgpa-content-section .feature-item h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: #1e1b4b;
+    }
+    .cgpa-content-section .feature-item p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+    .cgpa-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .cgpa-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid #e9d5ff;
+        border-radius: 1.2rem;
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .cgpa-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.1);
+    }
+    .cgpa-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1e1b4b;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .cgpa-content-section .faq-question:hover {
+        background: #f5f3ff;
+    }
+    .cgpa-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #f5f3ff;
+        border-radius: 50%;
+        color: #7c3aed;
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .cgpa-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: #7c3aed;
+        color: white;
+    }
+    .cgpa-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid #e9d5ff;
+        color: #475569;
+        font-size: 0.96rem;
+    }
+    .cgpa-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+    .cgpa-content-section .conclusion-box {
+        background: linear-gradient(120deg, #f5f3ff, #ffffff);
+        border-radius: 1.8rem;
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid #e9d5ff;
+        text-align: center;
+    }
+    .cgpa-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+    @media (max-width: 600px) {
+        .cgpa-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .cgpa-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .cgpa-content-section .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .cgpa-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="cgpa-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🎓 CGPA Calculator</h2>
+            <p>Calculate your Cumulative Grade Point Average effortlessly and track your academic progress.</p>
+        </div>
+
+        <h2>What Is a CGPA Calculator?</h2>
+        <p>A <strong>CGPA Calculator</strong> is a practical academic tool that helps students determine their <strong>Cumulative Grade Point Average (CGPA)</strong> based on grades earned across multiple courses or semesters. Instead of calculating results manually, students can enter their grades and credit hours to receive an accurate cumulative score within seconds.</p>
+        <p>CGPA, or <strong>Cumulative Grade Point Average</strong>, represents your overall academic performance over a period of study. Many schools, colleges, and universities use it to evaluate student progress, scholarship eligibility, graduation requirements, and academic standing.</p>
+        <p>Whether you are trying to <strong>calculate CGPA</strong> for your latest semester, estimate your final graduation result, or compare your performance over time, an online calculator simplifies the process and reduces the chance of mistakes.</p>
+        <p>Our <strong>CGPA Calculator Online</strong> is designed to be simple, fast, and suitable for students around the world.</p>
+
+        <h2>How to Use the CGPA Calculator</h2>
+        <p>Using the calculator is straightforward and requires only a few steps:</p>
+        <ol>
+            <li>Enter the GPA or grade points for each subject or semester.</li>
+            <li>Add the corresponding credit hours if required.</li>
+            <li>Include all completed courses you want to count toward your cumulative result.</li>
+            <li>Click the calculate button.</li>
+            <li>Review your calculated CGPA instantly.</li>
+        </ol>
+
+        <h3>Example</h3>
+        <table class="example-table">
+            <thead>
+                <tr><th>Semester</th><th>GPA</th><th>Credit Hours</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Semester 1</td><td>3.60</td><td>15</td></tr>
+                <tr><td>Semester 2</td><td>3.80</td><td>18</td></tr>
+                <tr><td>Semester 3</td><td>3.70</td><td>16</td></tr>
+            </tbody>
+        </table>
+        <p>After entering the information, the calculator combines the results to determine your overall cumulative performance.</p>
+
+        <h2>How CGPA Is Calculated</h2>
+        <p>The <strong>cumulative grade point average</strong> is generally calculated by dividing the total weighted grade points earned by the total credit hours completed.</p>
+        <h3>Basic Formula</h3>
+        <p><strong>CGPA = Total Grade Points Earned ÷ Total Credit Hours</strong></p>
+        <h3>Practical Example</h3>
+        <p>Suppose a student completes three semesters:</p>
+        <ul>
+            <li>Semester 1: 54 grade points over 15 credit hours</li>
+            <li>Semester 2: 64.8 grade points over 18 credit hours</li>
+            <li>Semester 3: 59.2 grade points over 16 credit hours</li>
+        </ul>
+        <p>Total Grade Points = 178<br>Total Credit Hours = 49<br>CGPA = 178 ÷ 49 ≈ <strong>3.63</strong></p>
+        <p>Different institutions may use different grading scales or weighting systems, so students should always verify their university's official policies.</p>
+
+        <h2>Benefits of Using Our CGPA Calculator</h2>
+        <p>Using an online calculator offers several advantages:</p>
+        <ul>
+            <li>Fast and accurate calculations</li>
+            <li>Eliminates manual arithmetic errors</li>
+            <li>Saves valuable study time</li>
+            <li>Works for multiple semesters</li>
+            <li>Helps track academic progress</li>
+            <li>Useful for scholarship planning</li>
+            <li>Supports graduation planning</li>
+            <li>Easy to use on desktop and mobile devices</li>
+            <li>Suitable for students in different educational systems</li>
+            <li>Provides instant results without complicated formulas</li>
+        </ul>
+
+        <h2>Difference Between GPA and CGPA</h2>
+        <p>Although the terms are related, they are not identical.</p>
+        <table class="diff-table">
+            <thead>
+                <tr><th>Feature</th><th>GPA</th><th>CGPA</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>Full Form</td><td>Grade Point Average</td><td>Cumulative Grade Point Average</td></tr>
+                <tr><td>Covers</td><td>One semester or term</td><td>Multiple semesters or entire program</td></tr>
+                <tr><td>Purpose</td><td>Measures short-term performance</td><td>Measures overall academic performance</td></tr>
+                <tr><td>Updates</td><td>Changes every term</td><td>Updates as additional semesters are completed</td></tr>
+                <tr><td>Common Use</td><td>Semester evaluation</td><td>Graduation, scholarships, transcripts</td></tr>
+            </tbody>
+        </table>
+        <p>A <strong>GPA to CGPA calculator</strong> may help estimate cumulative performance when combining results from multiple academic periods, depending on institutional rules.</p>
+
+        <h2>Where CGPA Is Commonly Used</h2>
+        <p>CGPA plays an important role in many educational and professional situations.</p>
+        <h3>Schools and Colleges</h3>
+        <p>Many institutions use cumulative grades to monitor student progress and identify academic excellence.</p>
+        <h3>Universities</h3>
+        <p>A <strong>university CGPA calculator</strong> helps students estimate graduation requirements and maintain minimum academic standards.</p>
+        <h3>Scholarships</h3>
+        <p>Scholarship providers often require applicants to meet minimum CGPA thresholds before becoming eligible.</p>
+        <h3>Exchange Programs</h3>
+        <p>International universities frequently review cumulative academic performance during admissions.</p>
+        <h3>Graduate Admissions</h3>
+        <p>Master's and doctoral programs commonly evaluate applicants using their cumulative records.</p>
+        <h3>Internship Applications</h3>
+        <p>Companies may request transcripts or minimum CGPA requirements for internship opportunities.</p>
+        <h3>Employment</h3>
+        <p>Some employers consider academic achievement as one factor during hiring, particularly for entry-level positions.</p>
+
+        <h2>Tips to Improve Your CGPA</h2>
+        <p>Improving your CGPA requires consistent effort rather than last-minute preparation.</p>
+        <ul>
+            <li><strong>Attend Classes Regularly</strong> – Regular attendance helps reinforce concepts taught during lectures.</li>
+            <li><strong>Stay Organized</strong> – Maintain a study schedule and keep track of assignments and deadlines.</li>
+            <li><strong>Focus on High-Credit Courses</strong> – Subjects carrying more credit hours often have a larger impact on cumulative results.</li>
+            <li><strong>Review Material Frequently</strong> – Short daily review sessions are generally more effective than cramming before exams.</li>
+            <li><strong>Ask for Help</strong> – Consult instructors, tutors, or classmates whenever you struggle with difficult topics.</li>
+            <li><strong>Practice Time Management</strong> – Balancing coursework, extracurricular activities, and personal responsibilities helps reduce stress.</li>
+            <li><strong>Prepare for Exams Early</strong> – Starting revision weeks before exams can significantly improve performance.</li>
+            <li><strong>Learn From Feedback</strong> – Review graded assignments to understand mistakes and avoid repeating them.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is CGPA? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>CGPA stands for Cumulative Grade Point Average. It measures a student's overall academic performance across multiple courses or semesters.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate CGPA? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>You calculate it by dividing the total weighted grade points earned by the total credit hours completed, according to your institution's grading policy.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is CGPA different from GPA? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. GPA usually refers to performance during a single semester, while CGPA reflects cumulative performance across multiple semesters.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I convert CGPA to percentage? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Many institutions provide official conversion formulas, but there is no universal standard. Always use your school's approved conversion method.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this calculator free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. The calculator is available for students to use without cost.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does every university use the same CGPA scale? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. Universities may use 4-point, 5-point, 10-point, or other grading systems depending on their academic policies.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How accurate is the calculator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The calculator provides accurate results when correct grades and credit hours are entered. Final official results should always be verified with your institution.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I calculate CGPA for multiple semesters? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. The calculator is designed to combine grades from several semesters to estimate your cumulative performance.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Why is CGPA important? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>CGPA may influence scholarships, admissions, internships, graduation eligibility, and employment opportunities depending on institutional or employer requirements.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is a good CGPA? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The definition varies by institution and program. In many systems, maintaining a CGPA above the average requirements for your academic goals is considered beneficial.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use this as a student CGPA calculator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. It is suitable for students who want to monitor academic performance throughout their educational journey.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can a CGPA converter replace official university calculations? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. A <strong>CGPA converter</strong> is helpful for estimates and planning, but official transcripts issued by educational institutions remain authoritative.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Stay on top of your academic journey</h2>
+            <p>Tracking your academic progress is essential for making informed educational decisions, and a reliable <strong>CGPA Calculator</strong> makes that process easier. Use it to <strong>calculate CGPA</strong>, compare semester performance, or better understand your <strong>cumulative grade point average</strong>. With clear insights, you can set realistic goals and work toward long-term success with confidence.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.cgpa-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== CGPA CALCULATOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

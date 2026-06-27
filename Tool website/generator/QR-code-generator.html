@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free QR Code Generator | Create Custom QR Codes Online | OrkaTool</title>
+
+<meta name="description" content="Generate custom QR codes online for free with OrkaTool. Create QR codes for URLs, Wi-Fi, text, email, phone numbers, WhatsApp, vCards, and more.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/generator/qr-code-generator">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free QR Code Generator | OrkaTool">
+<meta property="og:description" content="Create and download custom QR codes for websites, Wi-Fi, contacts, text, and more with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/generator/qr-code-generator">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free QR Code Generator | OrkaTool">
+<meta name="twitter:description" content="Generate QR codes online for free with support for URLs, Wi-Fi, text, email, phone numbers, and more.">
+
+<!-- Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- QR Code Styling Library -->
+<script src="https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js"></script>
+
+<!-- HTML2Canvas -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "QR Code Generator",
+  "url": "https://orkatool.com/generator/qr-code-generator",
+  "description": "Generate custom QR codes online for free for URLs, Wi-Fi, text, email, contacts, and more.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --surface-color: rgba(30, 41, 59, 0.7);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --primary-color: #6366f1;
+            --primary-hover: #4f46e5;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --glass-bg: rgba(15, 23, 42, 0.6);
+            --glass-border: rgba(255, 255, 255, 0.05);
+            --shadow-soft: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Orbs */
+        .bg-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            animation: float 20s infinite ease-in-out alternate;
+        }
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: rgba(99, 102, 241, 0.3);
+            top: -100px;
+            left: -100px;
+        }
+        .orb-2 {
+            width: 500px;
+            height: 500px;
+            background: rgba(168, 85, 247, 0.2);
+            bottom: -200px;
+            right: -100px;
+            animation-delay: -10s;
+        }
+        .orb-3 {
+            width: 300px;
+            height: 300px;
+            background: rgba(56, 189, 248, 0.2);
+            top: 40%;
+            left: 30%;
+            animation-duration: 25s;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(50px, 50px) scale(1.1); }
+        }
+
+        /* Header */
+        header {
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Main Container */
+        .container {
+            flex: 1;
+            padding: 2rem 3rem;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 2rem;
+            max-width: 1600px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism Panels */
+        .glass-panel {
+            background: var(--surface-color);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-soft);
+        }
+
+        /* Section Titles */
+        .section-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* QR Type Selector */
+        .type-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-height: 250px;
+            overflow-y: auto;
+            padding-right: 0.5rem;
+        }
+
+        .type-grid::-webkit-scrollbar {
+            width: 6px;
+        }
+        .type-grid::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+
+        .type-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            align-items: center;
+        }
+
+        .type-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .type-card.active {
+            background: rgba(99, 102, 241, 0.15);
+            border-color: var(--primary-color);
+            color: #fff;
+        }
+
+        .type-card i {
+            font-size: 1.5rem;
+            color: var(--text-muted);
+            transition: color 0.3s ease;
+        }
+
+        .type-card.active i {
+            color: var(--primary-color);
+        }
+
+        .type-card span {
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Input Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 0.875rem 1rem;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        /* Right Panel - Preview & Customization */
+        .right-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        /* QR Preview Area */
+        .qr-preview-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 16px;
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            min-height: 350px;
+            position: relative;
+        }
+
+        #qr-frame-wrapper {
+            background: #ffffff;
+            padding: 1rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            border: 0 solid #000;
+            transition: all 0.3s ease;
+        }
+
+        #qr-frame-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            text-align: center;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            width: 100%;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 0.5rem;
+            display: none;
+        }
+
+        #qr-canvas {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .preview-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .btn:hover {
+            background: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Customization Accordions */
+        .accordion {
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .accordion-header {
+            padding: 1rem 1.25rem;
+            background: rgba(255, 255, 255, 0.03);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            user-select: none;
+        }
+
+        .accordion-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .accordion-content {
+            padding: 0;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .accordion.open .accordion-content {
+            padding: 1.25rem;
+            max-height: 500px;
+        }
+
+        .accordion.open .accordion-header i {
+            transform: rotate(180deg);
+        }
+
+        .accordion-header i {
+            transition: transform 0.3s ease;
+        }
+
+        /* Customization Controls */
+        .color-picker-group {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        input[type="color"] {
+            -webkit-appearance: none;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            cursor: pointer;
+            padding: 0;
+            background: transparent;
+        }
+        input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+        input[type="color"]::-webkit-color-swatch { border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; }
+
+        .select-control {
+            width: 100%;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 0.75rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            outline: none;
+        }
+
+        .file-upload {
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        .file-upload input[type="file"] {
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        .file-upload-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 1rem;
+            border: 1px dashed var(--border-color);
+            border-radius: 8px;
+            text-align: center;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+            background: rgba(0,0,0,0.1);
+        }
+
+        .file-upload:hover .file-upload-btn {
+            border-color: var(--primary-color);
+            color: var(--text-main);
+            background: rgba(99, 102, 241, 0.05);
+        }
+        
+        .download-options {
+            display: flex;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Toast Notification */
+        #toast {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--primary-color);
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            z-index: 1000;
+        }
+        #toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+     <script src="../header.js"></script>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+
+    <header>
+        <div class="logo">
+            <i class="fas fa-qrcode"></i> QR Code Generator
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-muted);">
+            Production-Ready QR Generator
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Left Panel: Content -->
+        <div class="glass-panel">
+            <h2 class="section-title"><i class="fas fa-list-ul"></i> Select Content Type</h2>
+            
+            <div class="type-grid" id="typeGrid">
+                <!-- Dynamically populated via JS -->
+            </div>
+
+            <h2 class="section-title" style="margin-top: 2rem;"><i class="fas fa-keyboard"></i> Enter Details</h2>
+            <div id="dynamicFormContainer">
+                <!-- Form fields injected here -->
+            </div>
+        </div>
+
+        <!-- Right Panel: Preview & Customize -->
+        <div class="right-panel">
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h2 class="section-title" style="margin-bottom: 1rem;"><i class="fas fa-eye"></i> Live Preview</h2>
+                
+                <div class="qr-preview-container">
+                    <div id="qr-frame-wrapper">
+                        <div id="qr-frame-text">SCAN ME</div>
+                        <div id="qr-canvas"></div>
+                    </div>
+                </div>
+                
+                <div class="download-options">
+                    <select id="downloadExt" class="select-control" style="margin-bottom: 0; width: 30%;">
+                        <option value="png">PNG</option>
+                        <option value="jpeg">JPG</option>
+                        <option value="svg">SVG</option>
+                        <option value="webp">WEBP</option>
+                    </select>
+                    <button class="btn" style="flex: 1; justify-content: center;" onclick="downloadQR()">
+                        <i class="fas fa-download"></i> Download QR
+                    </button>
+                </div>
+            </div>
+
+            <div class="glass-panel" style="padding: 1.5rem;">
+                <h2 class="section-title"><i class="fas fa-palette"></i> Customize Design</h2>
+                
+                <!-- Colors -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-fill-drip"></i> Colors</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="color-picker-group">
+                            <input type="color" id="qrColor" value="#000000" onchange="updateQRStyle()">
+                            <label for="qrColor">Foreground Color</label>
+                        </div>
+                        <div class="color-picker-group">
+                            <input type="color" id="bgColor" value="#ffffff" onchange="updateQRStyle()">
+                            <label for="bgColor">Background Color</label>
+                        </div>
+                        <div class="color-picker-group">
+                            <input type="checkbox" id="transparentBg" onchange="updateQRStyle()" style="width:18px; height:18px; cursor:pointer;">
+                            <label for="transparentBg" style="cursor:pointer; margin:0;">Transparent Background</label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Shapes -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-shapes"></i> Shapes & Styles</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <label style="font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Dot Style</label>
+                        <select id="dotStyle" class="select-control" onchange="updateQRStyle()">
+                            <option value="square">Square</option>
+                            <option value="dots">Dots</option>
+                            <option value="rounded">Rounded</option>
+                            <option value="classy">Classy</option>
+                            <option value="classy-rounded">Classy Rounded</option>
+                            <option value="extra-rounded">Extra Rounded</option>
+                        </select>
+
+                        <label style="font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Corner Square Style</label>
+                        <select id="cornerSquareStyle" class="select-control" onchange="updateQRStyle()">
+                            <option value="square">Square</option>
+                            <option value="dot">Dot</option>
+                            <option value="extra-rounded">Extra Rounded</option>
+                        </select>
+                        
+                        <label style="font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Corner Dot Style</label>
+                        <select id="cornerDotStyle" class="select-control" onchange="updateQRStyle()">
+                            <option value="square">Square</option>
+                            <option value="dot">Dot</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Logo -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-image"></i> Add Logo</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="file-upload">
+                            <input type="file" id="logoInput" accept="image/*" onchange="handleLogoUpload(event)">
+                            <div class="file-upload-btn">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <span id="logoFileName">Click or drag image to upload</span>
+                            </div>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; margin-top: 1rem;">
+                            <button class="btn btn-outline" style="padding: 0.5rem 1rem; font-size: 0.8rem;" onclick="removeLogo()">Remove Logo</button>
+                            <div class="color-picker-group" style="margin:0;">
+                                <input type="checkbox" id="hideBgBehindLogo" onchange="updateQRStyle()" checked style="width:16px; height:16px;">
+                                <label for="hideBgBehindLogo" style="font-size: 0.8rem; margin:0;">Clear space behind</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Frames -->
+                <div class="accordion">
+                    <div class="accordion-header" onclick="toggleAccordion(this)">
+                        <span><i class="fas fa-border-all"></i> Frames</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="accordion-content">
+                        <label style="font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Frame Style</label>
+                        <select id="frameStyle" class="select-control" onchange="updateQRFrame()">
+                            <option value="none">None</option>
+                            <option value="bottom">Text at Bottom</option>
+                            <option value="top">Text at Top</option>
+                            <option value="center">Text in Center (Like Logo)</option>
+                            <option value="border">Border Only</option>
+                        </select>
+                        
+                        <div id="frameTextGroup" style="display:none;">
+                            <label style="font-size: 0.9rem; margin-bottom: 0.5rem; display: block;">Frame Text</label>
+                            <input type="text" id="frameText" class="form-control" style="margin-bottom: 1rem;" value="SCAN ME" oninput="updateQRFrame()">
+                        </div>
+
+                        <div class="color-picker-group" id="frameColorGroup" style="display:none;">
+                            <input type="color" id="frameColor" value="#000000" onchange="updateQRFrame()">
+                            <label for="frameColor">Frame Color</label>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast">
+        <i class="fas fa-check-circle" style="color: #10b981;"></i>
+        <span id="toastMsg">QR Code generated successfully!</span>
+    </div>
+
+    <script>
+        // Data Types Configuration
+        const qrTypes = [
+            // 1
+            { id: 'url', icon: 'fa-link', label: 'URL', fields: [
+                { name: 'url', label: 'Website URL', type: 'url', placeholder: 'https://example.com' },
+                { name: 'title', label: 'Open label/title (optional)', type: 'text', placeholder: 'My Website' }
+            ]},
+            // 2
+            { id: 'text', icon: 'fa-align-left', label: 'Plain Text', fields: [
+                { name: 'text', label: 'Text Content', type: 'textarea', placeholder: 'Enter your message here...' }
+            ]},
+            // 3
+            { id: 'email', icon: 'fa-envelope', label: 'Email', fields: [
+                { name: 'email', label: 'Email Address', type: 'email', placeholder: 'hello@example.com' },
+                { name: 'subject', label: 'Subject', type: 'text', placeholder: 'Hello' },
+                { name: 'body', label: 'Message Body', type: 'textarea', placeholder: 'Your message...' }
+            ]},
+            // 4
+            { id: 'phone', icon: 'fa-phone', label: 'Phone', fields: [
+                { name: 'code', label: 'Country Code', type: 'text', placeholder: '+1' },
+                { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '234 567 8900' }
+            ]},
+            // 5
+            { id: 'sms', icon: 'fa-comment-sms', label: 'SMS', fields: [
+                { name: 'code', label: 'Country Code', type: 'text', placeholder: '+1' },
+                { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '234 567 8900' },
+                { name: 'msg', label: 'Message Text', type: 'textarea', placeholder: 'Your message...' }
+            ]},
+            // 6
+            { id: 'whatsapp', icon: 'fa-whatsapp', label: 'WhatsApp', fields: [
+                { name: 'code', label: 'Country Code', type: 'text', placeholder: '1' },
+                { name: 'phone', label: 'Phone Number', type: 'tel', placeholder: '2345678900' },
+                { name: 'text', label: 'Prefilled Message', type: 'textarea', placeholder: 'Hi there!' }
+            ]},
+            // 7
+            { id: 'wifi', icon: 'fa-wifi', label: 'WiFi', fields: [
+                { name: 'ssid', label: 'Network Name (SSID)', type: 'text', placeholder: 'MyWiFiNetwork' },
+                { name: 'password', label: 'Password', type: 'text', placeholder: 'secretpassword' },
+                { name: 'encryption', label: 'Encryption Type', type: 'select', options: ['WPA/WPA2', 'WEP', 'None'] },
+                { name: 'hidden', label: 'Hidden Network', type: 'checkbox' }
+            ]},
+            // 8
+            { id: 'vcard', icon: 'fa-id-card', label: 'vCard', fields: [
+                { name: 'fname', label: 'First Name', type: 'text', placeholder: 'John' },
+                { name: 'lname', label: 'Last Name', type: 'text', placeholder: 'Doe' },
+                { name: 'org', label: 'Company', type: 'text', placeholder: 'Acme Corp' },
+                { name: 'title', label: 'Job Title', type: 'text', placeholder: 'Software Engineer' },
+                { name: 'mobile', label: 'Mobile', type: 'tel', placeholder: '+1 234 567 8900' },
+                { name: 'telephone', label: 'Telephone', type: 'tel', placeholder: '+1 234 567 8900' },
+                { name: 'email', label: 'Email', type: 'email', placeholder: 'john@example.com' },
+                { name: 'url', label: 'Website', type: 'url', placeholder: 'https://example.com' },
+                { name: 'address', label: 'Address', type: 'text', placeholder: '123 Main St' },
+                { name: 'city', label: 'City', type: 'text', placeholder: 'New York' },
+                { name: 'state', label: 'State', type: 'text', placeholder: 'NY' },
+                { name: 'country', label: 'Country', type: 'text', placeholder: 'USA' },
+                { name: 'zip', label: 'ZIP Code', type: 'text', placeholder: '10001' }
+            ]},
+            // 9
+            { id: 'pdf', icon: 'fa-file-pdf', label: 'PDF Link', fields: [
+                { name: 'url', label: 'PDF URL', type: 'url', placeholder: 'https://example.com/file.pdf' },
+                { name: 'title', label: 'Display Name (optional)', type: 'text', placeholder: 'My Document' }
+            ]},
+            // 10
+            { id: 'image', icon: 'fa-image', label: 'Image Link', fields: [
+                { name: 'url', label: 'Image URL', type: 'url', placeholder: 'https://example.com/image.jpg' },
+                { name: 'title', label: 'Caption (optional)', type: 'text', placeholder: 'My Image' }
+            ]},
+            // 11
+            { id: 'video', icon: 'fa-video', label: 'Video Link', fields: [
+                { name: 'url', label: 'Video URL', type: 'url', placeholder: 'https://example.com/video.mp4' },
+                { name: 'title', label: 'Title (optional)', type: 'text', placeholder: 'My Video' }
+            ]},
+            // 12
+            { id: 'audio', icon: 'fa-music', label: 'Audio Link', fields: [
+                { name: 'url', label: 'Audio URL', type: 'url', placeholder: 'https://example.com/audio.mp3' },
+                { name: 'title', label: 'Title', type: 'text', placeholder: 'My Song' }
+            ]},
+            // 13
+            { id: 'app', icon: 'fa-google-play', label: 'App Link', fields: [
+                { name: 'android', label: 'Android URL', type: 'url', placeholder: 'https://play.google.com/...' },
+                { name: 'ios', label: 'iOS URL', type: 'url', placeholder: 'https://apps.apple.com/...' },
+                { name: 'fallback', label: 'Fallback Website URL', type: 'url', placeholder: 'https://example.com' }
+            ]},
+            // 14
+            { id: 'facebook', icon: 'fa-facebook', label: 'Facebook', fields: [
+                { name: 'url', label: 'Profile/Page URL', type: 'url', placeholder: 'https://facebook.com/user' }
+            ]},
+            // 15
+            { id: 'instagram', icon: 'fa-instagram', label: 'Instagram', fields: [
+                { name: 'url', label: 'Profile URL', type: 'url', placeholder: 'https://instagram.com/user' }
+            ]},
+            // 16
+            { id: 'twitter', icon: 'fa-twitter', label: 'X (Twitter)', fields: [
+                { name: 'url', label: 'Profile URL', type: 'url', placeholder: 'https://x.com/user' }
+            ]},
+            // 17
+            { id: 'linkedin', icon: 'fa-linkedin', label: 'LinkedIn', fields: [
+                { name: 'url', label: 'Profile URL', type: 'url', placeholder: 'https://linkedin.com/in/user' }
+            ]},
+            // 18
+            { id: 'tiktok', icon: 'fa-tiktok', label: 'TikTok', fields: [
+                { name: 'url', label: 'Profile URL', type: 'url', placeholder: 'https://tiktok.com/@user' }
+            ]},
+            // 19
+            { id: 'youtube', icon: 'fa-youtube', label: 'YouTube', fields: [
+                { name: 'url', label: 'Channel or Video URL', type: 'url', placeholder: 'https://youtube.com/...' }
+            ]},
+            // 20
+            { id: 'telegram', icon: 'fa-telegram', label: 'Telegram', fields: [
+                { name: 'url', label: 'Username or URL', type: 'text', placeholder: 'https://t.me/user' }
+            ]},
+            // 21
+            { id: 'discord', icon: 'fa-discord', label: 'Discord', fields: [
+                { name: 'url', label: 'Invite Link', type: 'url', placeholder: 'https://discord.gg/...' }
+            ]},
+            // 22
+            { id: 'spotify', icon: 'fa-spotify', label: 'Spotify', fields: [
+                { name: 'url', label: 'Playlist/Album/Profile URL', type: 'url', placeholder: 'https://open.spotify.com/...' }
+            ]},
+            // 23
+            { id: 'googlemaps', icon: 'fa-map-location-dot', label: 'Google Maps', fields: [
+                { name: 'url', label: 'Maps URL', type: 'url', placeholder: 'https://goo.gl/maps/...' },
+                { name: 'title', label: 'Place Name (optional)', type: 'text', placeholder: 'My Place' }
+            ]},
+            // 24
+            { id: 'gps', icon: 'fa-location-crosshairs', label: 'Coordinates', fields: [
+                { name: 'lat', label: 'Latitude', type: 'text', placeholder: '40.7128' },
+                { name: 'lng', label: 'Longitude', type: 'text', placeholder: '-74.0060' }
+            ]},
+            // 25
+            { id: 'event', icon: 'fa-calendar-check', label: 'Event', fields: [
+                { name: 'title', label: 'Event Name', type: 'text', placeholder: 'Birthday Party' },
+                { name: 'loc', label: 'Location', type: 'text', placeholder: 'Central Park' },
+                { name: 'sdate', label: 'Start Date (YYYYMMDD)', type: 'text', placeholder: '20251231' },
+                { name: 'stime', label: 'Start Time (HHMMSS)', type: 'text', placeholder: '180000' },
+                { name: 'edate', label: 'End Date (YYYYMMDD)', type: 'text', placeholder: '20251231' },
+                { name: 'etime', label: 'End Time (HHMMSS)', type: 'text', placeholder: '220000' },
+                { name: 'desc', label: 'Description', type: 'textarea', placeholder: 'Join us!' }
+            ]},
+            // 26
+            { id: 'calendar', icon: 'fa-calendar-days', label: 'Calendar', fields: [
+                { name: 'title', label: 'Title', type: 'text', placeholder: 'Meeting' },
+                { name: 'sdate', label: 'Start Date (YYYYMMDD)', type: 'text', placeholder: '20251231' },
+                { name: 'edate', label: 'End Date (YYYYMMDD)', type: 'text', placeholder: '20251231' },
+                { name: 'desc', label: 'Notes', type: 'textarea', placeholder: 'Discuss project' }
+            ]},
+            // 27
+            { id: 'bizcard', icon: 'fa-briefcase', label: 'Biz Card', fields: [
+                { name: 'biz', label: 'Business Name', type: 'text', placeholder: 'Acme Corp' },
+                { name: 'name', label: 'Owner Name', type: 'text', placeholder: 'John Doe' },
+                { name: 'phone', label: 'Phone', type: 'tel', placeholder: '+1 234 567 8900' },
+                { name: 'email', label: 'Email', type: 'email', placeholder: 'info@acme.com' },
+                { name: 'url', label: 'Website', type: 'url', placeholder: 'https://acme.com' },
+                { name: 'address', label: 'Address', type: 'text', placeholder: '123 Main St' }
+            ]},
+            // 28
+            { id: 'resume', icon: 'fa-file-lines', label: 'Resume', fields: [
+                { name: 'url', label: 'Resume URL', type: 'url', placeholder: 'https://example.com/resume.pdf' },
+                { name: 'name', label: 'Candidate Name', type: 'text', placeholder: 'John Doe' }
+            ]},
+            // 29
+            { id: 'portfolio', icon: 'fa-folder-open', label: 'Portfolio', fields: [
+                { name: 'url', label: 'Portfolio URL', type: 'url', placeholder: 'https://myportfolio.com' }
+            ]},
+            // 30
+            { id: 'github', icon: 'fa-github', label: 'GitHub', fields: [
+                { name: 'url', label: 'Profile URL', type: 'url', placeholder: 'https://github.com/user' }
+            ]},
+            // 31
+            { id: 'coupon', icon: 'fa-ticket', label: 'Coupon', fields: [
+                { name: 'code', label: 'Coupon Code', type: 'text', placeholder: 'SAVE20' },
+                { name: 'desc', label: 'Offer Description', type: 'textarea', placeholder: 'Get 20% off!' },
+                { name: 'url', label: 'Website URL', type: 'url', placeholder: 'https://store.com' }
+            ]},
+            // 32
+            { id: 'product', icon: 'fa-cart-shopping', label: 'Product', fields: [
+                { name: 'url', label: 'Product URL', type: 'url', placeholder: 'https://store.com/item' },
+                { name: 'name', label: 'Product Name', type: 'text', placeholder: 'Cool Widget' },
+                { name: 'price', label: 'Price (optional)', type: 'text', placeholder: '$19.99' }
+            ]},
+            // 33
+            { id: 'menu', icon: 'fa-utensils', label: 'Menu', fields: [
+                { name: 'url', label: 'Menu URL', type: 'url', placeholder: 'https://restaurant.com/menu' },
+                { name: 'name', label: 'Restaurant Name', type: 'text', placeholder: 'Bistro 42' }
+            ]},
+            // 34
+            { id: 'survey', icon: 'fa-square-poll-vertical', label: 'Survey', fields: [
+                { name: 'url', label: 'Survey URL', type: 'url', placeholder: 'https://survey.com/123' },
+                { name: 'title', label: 'Survey Title', type: 'text', placeholder: 'Customer Feedback' }
+            ]},
+            // 35
+            { id: 'feedback', icon: 'fa-comment-dots', label: 'Feedback', fields: [
+                { name: 'url', label: 'Form URL', type: 'url', placeholder: 'https://form.com/abc' },
+                { name: 'org', label: 'Organization', type: 'text', placeholder: 'Acme Corp' }
+            ]},
+            // 36
+            { id: 'multilink', icon: 'fa-link', label: 'Multi-Link', fields: [
+                { name: 'url', label: 'Linktree / Multi-Link URL', type: 'url', placeholder: 'https://linktr.ee/user' }
+            ]},
+            // 37
+            { id: 'custom', icon: 'fa-code', label: 'Custom Data', fields: [
+                { name: 'text', label: 'Custom Content', type: 'textarea', placeholder: 'Any string...' }
+            ]},
+            // 38
+            { id: 'json', icon: 'fa-brackets-curly', label: 'JSON Data', fields: [
+                { name: 'json', label: 'JSON String', type: 'textarea', placeholder: '{"key": "value"}' }
+            ]},
+            // 39
+            { id: 'crypto', icon: 'fa-bitcoin', label: 'Crypto', fields: [
+                { name: 'coin', label: 'Coin Type', type: 'select', options: ['bitcoin', 'ethereum', 'litecoin', 'solana', 'usdt', 'other'] },
+                { name: 'address', label: 'Wallet Address', type: 'text', placeholder: '1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa' },
+                { name: 'amount', label: 'Amount (optional)', type: 'number', placeholder: '0.01' },
+                { name: 'memo', label: 'Memo/Tag (optional)', type: 'text', placeholder: '123456' }
+            ]},
+            // 40
+            { id: 'paypal', icon: 'fa-paypal', label: 'PayPal', fields: [
+                { name: 'email', label: 'PayPal Email', type: 'email', placeholder: 'payment@example.com' },
+                { name: 'amount', label: 'Amount', type: 'number', placeholder: '10.00' },
+                { name: 'currency', label: 'Currency', type: 'select', options: ['USD', 'EUR', 'GBP', 'AUD', 'CAD'] }
+            ]}
+        ];
+
+        let currentType = 'url';
+        let currentLogo = null;
+        let qrCode = null;
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTypeGrid();
+            selectType('url');
+            initQRCode();
+            
+            // Re-render QR slightly delayed to ensure fonts/layout load
+            setTimeout(updateQRContent, 500);
+        });
+
+        function renderTypeGrid() {
+            const grid = document.getElementById('typeGrid');
+            grid.innerHTML = '';
+            
+            qrTypes.forEach(type => {
+                const card = document.createElement('div');
+                card.className = `type-card ${type.id === currentType ? 'active' : ''}`;
+                card.onclick = () => selectType(type.id);
+                card.innerHTML = `
+                    <i class="fa-brands ${type.icon.startsWith('fa-') ? 'fa-solid' : ''} ${type.icon}"></i>
+                    <span>${type.label}</span>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function selectType(typeId) {
+            currentType = typeId;
+            renderTypeGrid(); // update active state
+            
+            const typeConfig = qrTypes.find(t => t.id === typeId);
+            const container = document.getElementById('dynamicFormContainer');
+            container.innerHTML = '';
+
+            typeConfig.fields.forEach(field => {
+                const group = document.createElement('div');
+                group.className = 'form-group';
+                
+                let inputHtml = '';
+                
+                if (field.type === 'textarea') {
+                    inputHtml = `<textarea id="input_${field.name}" class="form-control" placeholder="${field.placeholder || ''}" oninput="updateQRContent()"></textarea>`;
+                } else if (field.type === 'select') {
+                    const options = field.options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+                    inputHtml = `<select id="input_${field.name}" class="form-control" onchange="updateQRContent()">${options}</select>`;
+                } else if (field.type === 'checkbox') {
+                    inputHtml = `<div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.5rem;">
+                        <input type="checkbox" id="input_${field.name}" onchange="updateQRContent()" style="width:18px; height:18px;">
+                        <label for="input_${field.name}" style="margin:0;">Yes</label>
+                    </div>`;
+                } else {
+                    inputHtml = `<input type="${field.type}" id="input_${field.name}" class="form-control" placeholder="${field.placeholder || ''}" oninput="updateQRContent()">`;
+                }
+
+                group.innerHTML = `
+                    <label>${field.label}</label>
+                    ${inputHtml}
+                `;
+                container.appendChild(group);
+            });
+
+            // Set default example values for smooth UX
+            setDefaultValues(typeId);
+            updateQRContent();
+        }
+
+        function setDefaultValues(typeId) {
+            const defaults = {
+                'url': { url: 'https://github.com' },
+                'text': { text: 'Hello, Premium QR Generator!' },
+                'wifi': { ssid: 'MyNetwork', password: 'pass', encryption: 'WPA/WPA2' },
+                'email': { email: 'test@example.com', subject: 'Hello' }
+            };
+            
+            if(defaults[typeId]) {
+                for(let key in defaults[typeId]) {
+                    const el = document.getElementById(`input_${key}`);
+                    if(el) el.value = defaults[typeId][key];
+                }
+            }
+        }
+
+        function initQRCode() {
+            qrCode = new QRCodeStyling({
+                width: 300,
+                height: 300,
+                type: "svg",
+                data: "https://example.com",
+                image: "",
+                dotsOptions: { color: "#000000", type: "square" },
+                backgroundOptions: { color: "#ffffff", transparent: false },
+                imageOptions: { crossOrigin: "anonymous", margin: 10, hideBackgroundDots: true },
+                cornersSquareOptions: { type: "square" },
+                cornersDotOptions: { type: "square" }
+            });
+            qrCode.append(document.getElementById("qr-canvas"));
+        }
+
+        function buildQRData() {
+            try {
+                if (['url', 'pdf', 'image', 'video', 'audio', 'facebook', 'instagram', 'twitter', 'linkedin', 'tiktok', 'youtube', 'telegram', 'discord', 'spotify', 'googlemaps', 'resume', 'portfolio', 'github', 'menu', 'survey', 'feedback', 'multilink'].includes(currentType)) {
+                    return document.getElementById('input_url').value || "https://example.com";
+                }
+                if (['app', 'product', 'coupon'].includes(currentType)) {
+                    return document.getElementById(currentType === 'app' ? 'input_fallback' : (currentType === 'product' ? 'input_url' : 'input_url')).value || "https://example.com";
+                }
+                if (['text', 'custom'].includes(currentType)) {
+                    return document.getElementById('input_text').value || " ";
+                }
+                if (currentType === 'json') {
+                    const j = document.getElementById('input_json').value;
+                    try { JSON.parse(j); return j; } catch(e) { return "Invalid JSON"; }
+                }
+                if (currentType === 'email') {
+                    const e = document.getElementById('input_email').value;
+                    const s = document.getElementById('input_subject').value;
+                    const b = document.getElementById('input_body').value;
+                    return `mailto:${e}?subject=${encodeURIComponent(s)}&body=${encodeURIComponent(b)}`;
+                }
+                if (currentType === 'phone') {
+                    return `tel:${document.getElementById('input_code').value}${document.getElementById('input_phone').value}`;
+                }
+                if (currentType === 'sms') {
+                    return `smsto:${document.getElementById('input_code').value}${document.getElementById('input_phone').value}:${document.getElementById('input_msg').value}`;
+                }
+                if (currentType === 'whatsapp') {
+                    const p = (document.getElementById('input_code').value + document.getElementById('input_phone').value).replace(/\D/g,'');
+                    const t = encodeURIComponent(document.getElementById('input_text').value);
+                    return `https://wa.me/${p}?text=${t}`;
+                }
+                if (currentType === 'wifi') {
+                    const s = document.getElementById('input_ssid').value;
+                    const p = document.getElementById('input_password').value;
+                    let e = document.getElementById('input_encryption').value;
+                    if(e === 'WPA/WPA2') e = 'WPA';
+                    if(e === 'None') e = 'nopass';
+                    const h = document.getElementById('input_hidden').checked ? 'true' : 'false';
+                    return `WIFI:T:${e};S:${s};P:${p};H:${h};;`;
+                }
+                if (currentType === 'vcard') {
+                    const fn = document.getElementById('input_fname').value;
+                    const ln = document.getElementById('input_lname').value;
+                    const org = document.getElementById('input_org').value;
+                    const title = document.getElementById('input_title').value;
+                    const mob = document.getElementById('input_mobile').value;
+                    const tel = document.getElementById('input_telephone').value;
+                    const email = document.getElementById('input_email').value;
+                    const url = document.getElementById('input_url').value;
+                    const adr = document.getElementById('input_address').value;
+                    const city = document.getElementById('input_city').value;
+                    const st = document.getElementById('input_state').value;
+                    const co = document.getElementById('input_country').value;
+                    const zip = document.getElementById('input_zip').value;
+                    return `BEGIN:VCARD\nVERSION:3.0\nN:${ln};${fn}\nFN:${fn} ${ln}\nORG:${org}\nTITLE:${title}\nTEL;TYPE=CELL:${mob}\nTEL;TYPE=WORK,VOICE:${tel}\nEMAIL:${email}\nURL:${url}\nADR:;;${adr};${city};${st};${zip};${co}\nEND:VCARD`;
+                }
+                if (currentType === 'bizcard') {
+                    const biz = document.getElementById('input_biz').value;
+                    const name = document.getElementById('input_name').value;
+                    const phone = document.getElementById('input_phone').value;
+                    const email = document.getElementById('input_email').value;
+                    const url = document.getElementById('input_url').value;
+                    const adr = document.getElementById('input_address').value;
+                    return `BEGIN:VCARD\nVERSION:3.0\nFN:${name}\nORG:${biz}\nTEL;TYPE=WORK,VOICE:${phone}\nEMAIL:${email}\nURL:${url}\nADR:;;${adr};;;;\nEND:VCARD`;
+                }
+                if (currentType === 'event') {
+                    const title = document.getElementById('input_title').value;
+                    const loc = document.getElementById('input_loc').value;
+                    const sd = document.getElementById('input_sdate').value;
+                    const st = document.getElementById('input_stime').value;
+                    const ed = document.getElementById('input_edate').value;
+                    const et = document.getElementById('input_etime').value;
+                    const desc = document.getElementById('input_desc').value;
+                    return `BEGIN:VEVENT\nSUMMARY:${title}\nLOCATION:${loc}\nDTSTART:${sd}T${st}Z\nDTEND:${ed}T${et}Z\nDESCRIPTION:${desc}\nEND:VEVENT`;
+                }
+                if (currentType === 'calendar') {
+                    const title = document.getElementById('input_title').value;
+                    const sd = document.getElementById('input_sdate').value;
+                    const ed = document.getElementById('input_edate').value;
+                    const desc = document.getElementById('input_desc').value;
+                    return `BEGIN:VEVENT\nSUMMARY:${title}\nDTSTART;VALUE=DATE:${sd}\nDTEND;VALUE=DATE:${ed}\nDESCRIPTION:${desc}\nEND:VEVENT`;
+                }
+                if (currentType === 'crypto') {
+                    const c = document.getElementById('input_coin').value;
+                    const a = document.getElementById('input_address').value;
+                    const amt = document.getElementById('input_amount').value;
+                    const memo = document.getElementById('input_memo').value;
+                    let str = `${c}:${a}`;
+                    let params = [];
+                    if(amt) params.push(`amount=${amt}`);
+                    if(memo) params.push(`message=${memo}`);
+                    if(params.length > 0) str += `?${params.join('&')}`;
+                    return str;
+                }
+                if (currentType === 'gps') {
+                    const lat = document.getElementById('input_lat').value;
+                    const lng = document.getElementById('input_lng').value;
+                    return `geo:${lat},${lng}`;
+                }
+                if (currentType === 'paypal') {
+                    const e = document.getElementById('input_email').value;
+                    const a = document.getElementById('input_amount').value;
+                    const c = document.getElementById('input_currency').value;
+                    return `https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&business=${e}&amount=${a}&currency_code=${c}`;
+                }
+            } catch(e) {
+                console.error("Error building data", e);
+                return " ";
+            }
+            return " ";
+        }
+
+        function updateQRContent() {
+            if (!qrCode) return;
+            const data = buildQRData();
+            qrCode.update({ data: data });
+        }
+
+        function updateQRStyle() {
+            if (!qrCode) return;
+            
+            const qrColor = document.getElementById('qrColor').value;
+            const bgColor = document.getElementById('bgColor').value;
+            const isTransparent = document.getElementById('transparentBg').checked;
+            
+            const dotStyle = document.getElementById('dotStyle').value;
+            const cornerSquareStyle = document.getElementById('cornerSquareStyle').value;
+            const cornerDotStyle = document.getElementById('cornerDotStyle').value;
+            const hideBgBehindLogo = document.getElementById('hideBgBehindLogo').checked;
+
+            const options = {
+                dotsOptions: { color: qrColor, type: dotStyle },
+                backgroundOptions: { color: bgColor, transparent: isTransparent },
+                cornersSquareOptions: { type: cornerSquareStyle, color: qrColor },
+                cornersDotOptions: { type: cornerDotStyle, color: qrColor },
+                imageOptions: { crossOrigin: "anonymous", margin: 10, hideBackgroundDots: hideBgBehindLogo }
+            };
+
+            qrCode.update(options);
+        }
+
+        function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            
+            document.getElementById('logoFileName').innerText = file.name;
+            
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                currentLogo = event.target.result;
+                qrCode.update({ image: currentLogo });
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeLogo() {
+            currentLogo = null;
+            document.getElementById('logoInput').value = '';
+            document.getElementById('logoFileName').innerText = 'Click or drag image to upload';
+            qrCode.update({ image: "" });
+        }
+
+        function updateQRFrame() {
+            const style = document.getElementById('frameStyle').value;
+            const text = document.getElementById('frameText').value;
+            const color = document.getElementById('frameColor').value;
+            
+            const wrapper = document.getElementById('qr-frame-wrapper');
+            const textEl = document.getElementById('qr-frame-text');
+            const textGroup = document.getElementById('frameTextGroup');
+            const colorGroup = document.getElementById('frameColorGroup');
+
+            if (style === 'none') {
+                wrapper.style.border = '0 solid transparent';
+                wrapper.style.padding = '1rem';
+                wrapper.style.backgroundColor = '#ffffff';
+                wrapper.style.flexDirection = 'column';
+                wrapper.style.position = 'relative';
+                textEl.style.display = 'none';
+                textGroup.style.display = 'none';
+                colorGroup.style.display = 'none';
+                textEl.style.position = 'static';
+                textEl.style.transform = 'none';
+            } else if (style === 'center') {
+                colorGroup.style.display = 'flex';
+                textGroup.style.display = 'block';
+                wrapper.style.border = '0 solid transparent';
+                wrapper.style.padding = '1rem';
+                wrapper.style.backgroundColor = '#ffffff';
+                wrapper.style.flexDirection = 'column';
+                wrapper.style.position = 'relative';
+                
+                textEl.style.display = 'block';
+                textEl.innerText = text;
+                textEl.style.backgroundColor = color;
+                textEl.style.color = '#ffffff';
+                textEl.style.position = 'absolute';
+                textEl.style.top = '50%';
+                textEl.style.left = '50%';
+                textEl.style.transform = 'translate(-50%, -50%)';
+                textEl.style.width = 'auto';
+                textEl.style.borderRadius = '8px';
+                textEl.style.padding = '0.5rem 1rem';
+                textEl.style.zIndex = '10';
+                textEl.style.fontSize = '1.2rem';
+            } else {
+                colorGroup.style.display = 'flex';
+                wrapper.style.border = `12px solid ${color}`;
+                wrapper.style.padding = '0';
+                wrapper.style.backgroundColor = color;
+                wrapper.style.position = 'relative';
+                textEl.style.position = 'static';
+                textEl.style.transform = 'none';
+                textEl.style.width = '100%';
+                textEl.style.fontSize = '1.25rem';
+                textEl.style.padding = '0.5rem 1rem';
+                
+                if (style === 'border') {
+                    textGroup.style.display = 'none';
+                    textEl.style.display = 'none';
+                } else {
+                    textGroup.style.display = 'block';
+                    textEl.style.display = 'block';
+                    textEl.innerText = text;
+                    textEl.style.backgroundColor = color;
+                    textEl.style.color = '#ffffff';
+                    
+                    if (style === 'top') {
+                        wrapper.style.flexDirection = 'column';
+                        textEl.style.borderRadius = '8px 8px 0 0';
+                    } else if (style === 'bottom') {
+                        wrapper.style.flexDirection = 'column-reverse';
+                        textEl.style.borderRadius = '0 0 8px 8px';
+                    }
+                }
+            }
+        }
+
+        function downloadQR() {
+            const ext = document.getElementById('downloadExt').value;
+            const frameStyle = document.getElementById('frameStyle').value;
+            
+            if (ext === 'svg' && frameStyle === 'none') {
+                if(qrCode) {
+                    qrCode.download({ name: "premium-qr", extension: "svg" });
+                    showToast(`Downloaded as SVG`);
+                }
+                return;
+            }
+
+            const wrapper = document.getElementById('qr-frame-wrapper');
+            const oldRadius = wrapper.style.borderRadius;
+            wrapper.style.borderRadius = '0'; // Fix corner artifacts in canvas
+
+            html2canvas(wrapper, { backgroundColor: null, scale: 3 }).then(canvas => {
+                wrapper.style.borderRadius = oldRadius;
+                const link = document.createElement('a');
+                link.download = `premium-qr.${ext === 'svg' ? 'png' : ext}`;
+                link.href = canvas.toDataURL(`image/${ext === 'jpeg' ? 'jpeg' : (ext === 'webp' ? 'webp' : 'png')}`);
+                link.click();
+                showToast(`Downloaded as ${ext === 'svg' ? 'PNG (Frames limit SVG)' : ext.toUpperCase()}`);
+            });
+        }
+
+        // UI Interactions
+        function toggleAccordion(el) {
+            const accordion = el.parentElement;
+            accordion.classList.toggle('open');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').innerText = msg;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+    </script>
+    <!-- ========== QR CODE GENERATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --qr-bg: #f0f4fa;
+        --qr-card-bg: #ffffff;
+        --qr-text: #1f3a6b;
+        --qr-text-secondary: #475569;
+        --qr-primary: #3f6ac0;
+        --qr-primary-dark: #2b4d9e;
+        --qr-border: #d0def5;
+        --qr-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --qr-radius: 1.2rem;
+        --qr-radius-lg: 1.8rem;
+        --qr-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .qr-content-section {
+        font-family: var(--qr-font);
+        background: var(--qr-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .qr-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--qr-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--qr-shadow);
+        border: 1px solid var(--qr-border);
+        color: var(--qr-text);
+        line-height: 1.7;
+    }
+
+    .qr-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--qr-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .qr-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .qr-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .qr-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--qr-text);
+        border-left: 5px solid var(--qr-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .qr-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--qr-primary-dark);
+    }
+    .qr-content-section .content-card p {
+        color: var(--qr-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .qr-content-section .content-card ul,
+    .qr-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--qr-text-secondary);
+    }
+    .qr-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .qr-content-section .content-card strong {
+        color: var(--qr-text);
+        font-weight: 600;
+    }
+
+    .qr-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .qr-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--qr-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .qr-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .qr-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .qr-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .qr-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--qr-border);
+        border-radius: var(--qr-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .qr-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .qr-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--qr-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .qr-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .qr-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--qr-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .qr-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--qr-primary);
+        color: white;
+    }
+    .qr-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--qr-border);
+        color: var(--qr-text-secondary);
+        font-size: 0.96rem;
+    }
+    .qr-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .qr-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--qr-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--qr-border);
+        text-align: center;
+    }
+    .qr-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .qr-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .qr-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .qr-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="qr-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📱 QR Code Generator</h2>
+            <p>Create high-quality QR codes instantly – share URLs, WiFi, contacts, and more with a simple scan.</p>
+        </div>
+
+        <p>QR codes have become an essential part of modern communication, making it easy to share information with a simple scan. Whether you want to direct users to a website, connect them to WiFi, share contact details, or promote your business, a <strong>QR Code Generator</strong> provides a fast and convenient solution.</p>
+        <p>The free <strong>QR Code Generator</strong> on OrkaTool lets you create high-quality QR codes in seconds without installing any software. Simply enter your information, generate the code, and download it for digital or print use.</p>
+
+        <h2>What Is a QR Code Generator?</h2>
+        <p>A <strong>QR Code Generator</strong> is a tool that converts information into a machine-readable QR (Quick Response) code. Smartphones and other compatible devices can scan the code to instantly access the embedded data.</p>
+        <p>You can use a QR Code Generator to create codes for:</p>
+        <ul>
+            <li>Website URLs</li>
+            <li>Plain text</li>
+            <li>Email addresses</li>
+            <li>Phone numbers</li>
+            <li>SMS messages</li>
+            <li>WiFi credentials</li>
+            <li>Contact cards (vCards)</li>
+            <li>Social media profiles</li>
+            <li>Payment links</li>
+            <li>Documents and media files</li>
+        </ul>
+        <p>Instead of typing long URLs or passwords manually, users simply scan the QR code for instant access.</p>
+
+        <h2>How to Use the QR Code Generator</h2>
+        <p>Creating a QR code with OrkaTool is simple:</p>
+        <ol>
+            <li>Choose the type of QR code you want to create.</li>
+            <li>Enter the required information such as a URL, text, email, phone number, or WiFi details.</li>
+            <li>Customize the QR code if customization options are available.</li>
+            <li>Click the <strong>Generate</strong> button.</li>
+            <li>Download the finished QR code and use it online or print it on physical materials.</li>
+        </ol>
+        <p>Always scan the generated code before publishing to verify that it works correctly.</p>
+
+        <h2>What Can You Create with a QR Code?</h2>
+        <p>QR codes support many types of information and can be adapted for personal or professional use.</p>
+        <h3>Website URLs</h3>
+        <p>Direct users to your homepage, landing page, blog, or online store without requiring manual typing.</p>
+        <h3>Plain Text</h3>
+        <p>Share messages, instructions, notes, or product information.</p>
+        <h3>Email Addresses</h3>
+        <p>Create a QR code that opens the user's email client with the recipient already filled in.</p>
+        <h3>Phone Numbers</h3>
+        <p>Allow users to start a phone call instantly by scanning the code.</p>
+        <h3>SMS Messages</h3>
+        <p>Generate QR codes that prepare text messages with predefined recipients or content.</p>
+        <h3>WiFi Credentials</h3>
+        <p>Share network names and passwords so guests can connect quickly without entering credentials manually.</p>
+        <h3>vCard Contacts</h3>
+        <p>Distribute business contact information that users can save directly to their devices.</p>
+        <h3>PDF Documents</h3>
+        <p>Provide instant access to brochures, manuals, menus, or reports.</p>
+        <h3>Images and Videos</h3>
+        <p>Share multimedia content with customers, students, or event attendees.</p>
+        <h3>Audio Links</h3>
+        <p>Link podcasts, music, or recorded announcements.</p>
+        <h3>App Downloads</h3>
+        <p>Guide users to install mobile applications from official app stores.</p>
+        <h3>Social Media Profiles</h3>
+        <p>Promote your Instagram, Facebook, LinkedIn, YouTube, TikTok, or other profiles.</p>
+        <h3>Payment Links</h3>
+        <p>Simplify digital payments by directing users to payment pages.</p>
+        <h3>Business Information</h3>
+        <p>Display company websites, locations, operating hours, or promotional offers.</p>
+
+        <h2>Static vs Dynamic QR Codes</h2>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Static QR Code</th><th>Dynamic QR Code</th></tr></thead>
+            <tbody>
+                <tr><td>Editable after creation</td><td>No</td><td>Yes</td></tr>
+                <tr><td>Data stored directly</td><td>Yes</td><td>Usually references a redirect</td></tr>
+                <tr><td>Analytics</td><td>Typically unavailable</td><td>Often supported</td></tr>
+                <tr><td>Flexibility</td><td>Limited</td><td>High</td></tr>
+                <tr><td>Typical use</td><td>Permanent information</td><td>Marketing campaigns and changing content</td></tr>
+                <tr><td>Cost</td><td>Often free</td><td>May require additional services</td></tr>
+            </tbody>
+        </table>
+        <p>A <strong>static QR code</strong> is ideal for information that will never change, while a <strong>dynamic QR code</strong> is better when you may need to update the destination or monitor usage over time.</p>
+
+        <h2>Benefits of Using Our QR Code Generator</h2>
+        <p>Using OrkaTool offers several advantages:</p>
+        <ul>
+            <li>✅ Free to use</li>
+            <li>✅ Instant QR code creation</li>
+            <li>✅ Browser-based operation</li>
+            <li>✅ No software installation required</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ High-quality downloadable output</li>
+            <li>✅ Supports multiple QR code types</li>
+            <li>✅ Fast and easy to use</li>
+            <li>✅ Suitable for personal, educational, and business applications</li>
+        </ul>
+        <p>These benefits make it easy for beginners and professionals alike to create reliable QR codes.</p>
+
+        <h2>Popular Uses of QR Codes</h2>
+        <p>QR codes are widely used across industries.</p>
+        <h3>Business Cards</h3>
+        <p>Replace printed contact information with a scannable digital profile.</p>
+        <h3>Restaurant Menus</h3>
+        <p>Allow customers to access menus using their phones.</p>
+        <h3>Marketing Campaigns</h3>
+        <p>Direct potential customers to promotions, landing pages, or product catalogs.</p>
+        <h3>Product Packaging</h3>
+        <p>Provide setup guides, warranty information, or instructional videos.</p>
+        <h3>Event Tickets</h3>
+        <p>Enable quick digital check-ins and verification.</p>
+        <h3>Educational Materials</h3>
+        <p>Link students to assignments, reading materials, or online resources.</p>
+        <h3>Retail Stores</h3>
+        <p>Share product details, discounts, or loyalty programs.</p>
+        <h3>Websites and Blogs</h3>
+        <p>Increase traffic by making URLs easy to access.</p>
+        <h3>Digital Payments</h3>
+        <p>Allow customers to pay through supported payment platforms.</p>
+        <h3>WiFi Sharing</h3>
+        <p>Help guests join networks quickly without typing passwords.</p>
+        <h3>Social Media Promotion</h3>
+        <p>Encourage visitors to follow your accounts with a simple scan.</p>
+
+        <h2>Best Practices for Creating QR Codes</h2>
+        <ul>
+            <li>Double-check all information before generating the code.</li>
+            <li>Test the QR code using multiple devices.</li>
+            <li>Print it at an appropriate size.</li>
+            <li>Maintain strong contrast between foreground and background.</li>
+            <li>Avoid excessive visual clutter.</li>
+            <li>Keep linked content current and accessible.</li>
+            <li>Place QR codes where users can easily scan them.</li>
+            <li>Use high-resolution downloads for printed materials.</li>
+        </ul>
+        <p>Following these practices helps ensure a positive user experience.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <ul>
+            <li>Linking to broken or incorrect URLs</li>
+            <li>Using blurry or low-resolution images</li>
+            <li>Printing QR codes too small to scan</li>
+            <li>Choosing poor color combinations</li>
+            <li>Skipping testing before distribution</li>
+            <li>Providing outdated contact information</li>
+            <li>Covering parts of the QR code with logos or graphics</li>
+            <li>Using temporary links that may expire unexpectedly</li>
+        </ul>
+        <p>Preventing these mistakes improves reliability and user satisfaction.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is a QR Code Generator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A QR Code Generator is a tool that converts information into a scannable QR code for quick digital access.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do QR codes work? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>QR codes store encoded information that compatible devices read using cameras or scanning software to retrieve the embedded content.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Are QR codes free to create? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Many QR codes, especially static ones, can be created for free using online tools such as OrkaTool.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I create QR codes for websites? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Website URLs are among the most common uses for QR codes.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I generate QR codes for WiFi passwords? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. WiFi QR codes allow users to join networks by scanning instead of entering credentials manually.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Do QR codes expire? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Static QR codes generally do not expire as long as the linked content remains available. Dynamic QR codes depend on the service managing them.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can smartphones scan QR codes without extra apps? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Most modern smartphones include built-in QR code scanning through the camera application.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this QR Code Generator free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool's QR Code Generator is available free for creating a wide variety of QR code types.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can businesses use QR codes for marketing? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. QR codes are widely used in advertising, packaging, printed materials, and promotional campaigns.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Are QR codes secure to use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>QR codes themselves are simply containers for data. Users should scan codes from trusted sources and verify destinations before sharing sensitive information.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Start creating QR codes today</h2>
+            <p>QR codes offer one of the fastest and most convenient ways to share digital information. With OrkaTool's free <strong>QR Code Generator</strong>, you can create high-quality, scannable QR codes in just a few clicks. Generate your QR code today and make sharing information easier, faster, and more accessible.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.qr-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== QR CODE GENERATOR CONTENT SECTION (END) ========== -->
+ <script src="../footer.js"></script>
+</body>
+</html>

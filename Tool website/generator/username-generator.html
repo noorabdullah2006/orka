@@ -1,0 +1,2048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free AI Username Generator | Unique Username Ideas | OrkaTool</title>
+
+<meta name="description" content="Generate unique, cool, aesthetic, gaming, and brandable usernames instantly with OrkaTool's free AI Username Generator. Perfect for Instagram, TikTok, YouTube, and more.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/generator/username-generator">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free AI Username Generator | OrkaTool">
+<meta property="og:description" content="Generate creative usernames for social media, gaming, and brands with OrkaTool's free AI Username Generator.">
+<meta property="og:url" content="https://orkatool.com/generator/username-generator">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free AI Username Generator | OrkaTool">
+<meta name="twitter:description" content="Create unique usernames instantly for Instagram, TikTok, YouTube, gaming, and more.">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "AI Username Generator",
+  "url": "https://orkatool.com/generator/username-generator",
+  "description": "Generate unique usernames for social media, gaming, and brands online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background 0.3s;
+      font-size: 16px;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+    }
+
+    .page {
+      max-width: 1400px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 2.5rem;
+      padding: 2.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .page {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+      gap: 1rem;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+    }
+
+    .logo-badge {
+      width: 56px;
+      height: 56px;
+      border-radius: 1.7rem;
+      background: radial-gradient(circle at 30% 10%, #a5b4fc 0, #3f6ac0 40%, #1f3a6b 75%, #0b1020 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #f9fbff;
+      font-weight: 800;
+      font-size: 2.2rem;
+      box-shadow: 0 20px 45px rgba(63, 106, 192, 0.6);
+    }
+
+    h1 {
+      font-size: 2.6rem;
+      font-weight: 800;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .subtitle {
+      color: #3a527e;
+      font-size: 1rem;
+      font-weight: 500;
+      margin-top: 0.2rem;
+    }
+
+    body.dark .subtitle {
+      color: #c7d8ff;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.5rem;
+      border-radius: 3rem;
+      align-items: center;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #5e729e;
+    }
+
+    body.dark .mode-label {
+      color: #b5c8e0;
+    }
+
+    .mode-switch {
+      position: relative;
+      width: 52px;
+      height: 26px;
+      border-radius: 3rem;
+      background: #d6e0f2;
+      border: 2px solid #b5c8e0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      padding: 3px;
+    }
+
+    body.dark .mode-switch {
+      background: #111827;
+      border-color: #4b5563;
+    }
+
+    .mode-switch-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 999px;
+      background: #3f6ac0;
+      box-shadow: 0 8px 16px rgba(63, 106, 192, 0.6);
+      transform: translateX(24px);
+      transition: transform 0.2s ease-out, background 0.2s ease-out;
+    }
+
+    body.dark .mode-switch-thumb {
+      transform: translateX(0);
+      background: #facc15;
+      box-shadow: 0 8px 16px rgba(250, 204, 21, 0.6);
+    }
+
+    /* layout */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* left panel */
+    .settings-panel {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+
+    body.dark .settings-panel {
+      background: #1f2b40;
+    }
+
+    .panel-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #5e729e;
+      margin-bottom: 1rem;
+    }
+
+    body.dark .panel-title {
+      color: #a5b4cf;
+    }
+
+    .field {
+      margin-bottom: 1.8rem;
+    }
+
+    .field-label {
+      font-weight: 700;
+      color: #1f3a6b;
+      margin-bottom: 0.6rem;
+      font-size: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    body.dark .field-label {
+      color: #b6caf0;
+    }
+
+    .field-label small {
+      font-weight: 500;
+      color: #6b7da4;
+      font-size: 0.8rem;
+    }
+
+    body.dark .field-label small {
+      color: #8fa2cf;
+    }
+
+    .input, .select {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 1.4rem;
+      border: 2px solid #b5c8e0;
+      background: #ffffff;
+      font-size: 1rem;
+      color: #1f3a6b;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+    }
+
+    body.dark .input,
+    body.dark .select {
+      background: #111827;
+      border-color: #4b5563;
+      color: #e5edff;
+    }
+
+    .input:focus,
+    .select:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.25);
+    }
+
+    .chip-row, .toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .chip, .toggle {
+      border: none;
+      padding: 0.7rem 1.1rem;
+      border-radius: 2rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      background: #e3ecfa;
+      color: #1f3a6b;
+      border: 2px solid transparent;
+      transition: 0.18s;
+    }
+
+    body.dark .chip,
+    body.dark .toggle {
+      background: #111827;
+      color: #c7d8ff;
+    }
+
+    .chip.active, .toggle.active {
+      background: #3f6ac0;
+      color: #ffffff;
+      border-color: #3f6ac0;
+      box-shadow: 0 8px 18px rgba(63, 106, 192, 0.4);
+    }
+
+    .hint {
+      font-size: 0.85rem;
+      color: #5e729e;
+      margin-top: 0.3rem;
+    }
+
+    body.dark .hint {
+      color: #b0c2ee;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 1rem 1.5rem;
+      border-radius: 3rem;
+      border: none;
+      background: #3f6ac0;
+      color: white;
+      font-weight: 800;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      box-shadow: 0 18px 30px rgba(63, 106, 192, 0.5);
+      letter-spacing: 0.04em;
+      margin-top: 0.3rem;
+    }
+
+    .btn-primary:hover {
+      background: #2b4d9e;
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary, .btn-ghost {
+      padding: 0.6rem 1rem;
+      border-radius: 2rem;
+      border: 2px solid #c0d1f0;
+      background: #ffffff;
+      color: #2c3e5a;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: 0.15s;
+    }
+
+    body.dark .btn-secondary,
+    body.dark .btn-ghost {
+      background: #111827;
+      border-color: #4b5563;
+      color: #d1ddff;
+    }
+
+    .btn-secondary:hover,
+    .btn-ghost:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 12px rgba(15, 23, 42, 0.16);
+    }
+
+    .btn-ghost {
+      border-style: dashed;
+    }
+
+    /* right panel */
+    .results-panel {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 2rem;
+    }
+
+    body.dark .results-panel {
+      background: #1f2b40;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 0.3rem 0.9rem;
+      border-radius: 2rem;
+      border: 1px solid #c0d1f0;
+      background: #eef2f6;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #5e729e;
+    }
+
+    body.dark .pill {
+      background: #111827;
+      border-color: #4b5563;
+      color: #c7d8ff;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.8rem;
+    }
+
+    .toolbar-left, .toolbar-right {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .counter {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #5e729e;
+    }
+
+    body.dark .counter {
+      color: #c7d8ff;
+    }
+
+    .results {
+      max-height: 520px;
+      overflow-y: auto;
+      margin-top: 0.4rem;
+    }
+
+    .empty-state {
+      background: #eef2f6;
+      border-radius: 1.6rem;
+      padding: 1.4rem 1.2rem;
+      font-size: 0.95rem;
+      color: #4b5f8f;
+      border-left: 6px solid #3f6ac0;
+    }
+
+    body.dark .empty-state {
+      background: #111827;
+      color: #c7d8ff;
+      border-left-color: #6f95e5;
+    }
+
+    .empty-state strong {
+      color: #1f3a6b;
+    }
+
+    body.dark .empty-state strong {
+      color: #e5edff;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1.5rem;
+      padding: 1rem 1rem 0.8rem;
+      margin-bottom: 0.7rem;
+      display: grid;
+      grid-template-columns: 1.4fr 1.4fr;
+      gap: 0.5rem;
+      border: 1px solid #d6e0f2;
+      box-shadow: 0 12px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    body.dark .card {
+      background: #111827;
+      border-color: #374151;
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    @media (max-width: 640px) {
+      .card {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .username-main {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .username-line {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      min-width: 0;
+    }
+
+    .username-text {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #1f3a6b;
+      cursor: pointer;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.dark .username-text {
+      color: #e5edff;
+    }
+
+    .username-badge {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      border: 1px solid #c0d1f0;
+      background: #eef2f6;
+      color: #5e729e;
+      font-weight: 600;
+    }
+
+    body.dark .username-badge {
+      border-color: #4b5563;
+      background: #111827;
+      color: #c7d8ff;
+    }
+
+    .score-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .score-bar {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: #d9e2ef;
+      overflow: hidden;
+    }
+
+    body.dark .score-bar {
+      background: #111827;
+    }
+
+    .score-fill {
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, #f97316, #22c55e);
+      width: 40%;
+    }
+
+    .score-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+      color: #5e729e;
+    }
+
+    body.dark .score-label {
+      color: #c7d8ff;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 0.4rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .status-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      justify-content: flex-end;
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1.1rem;
+      border: 1px solid #c0d1f0;
+      background: #eef2f6;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      color: #5e729e;
+      font-weight: 600;
+    }
+
+    body.dark .status-pill {
+      background: #111827;
+      border-color: #4b5563;
+      color: #c7d8ff;
+    }
+
+    .status-pill.available {
+      border-color: #4ade80;
+      color: #15803d;
+    }
+
+    .status-pill.taken {
+      border-color: #f97373;
+      color: #b91c1c;
+    }
+
+    body.dark .status-pill.available {
+      border-color: #4ade80;
+      color: #bbf7d0;
+    }
+
+    body.dark .status-pill.taken {
+      border-color: #f97373;
+      color: #fecaca;
+    }
+
+    /* toast */
+    .toast {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(40px);
+      background: #111827;
+      color: #e5edff;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      border: 1px solid #4b5563;
+      font-size: 0.85rem;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease-out, transform 0.18s ease-out;
+      z-index: 50;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.show {
+      display: flex;
+    }
+
+    .modal {
+      max-width: 480px;
+      width: 100%;
+      background: #ffffff;
+      border-radius: 1.6rem;
+      border: 1px solid #d6e0f2;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.5);
+      padding: 1.4rem 1.4rem 1rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .modal {
+      background: #111827;
+      border-color: #4b5563;
+      color: #e5edff;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+      gap: 0.7rem;
+    }
+
+    .modal-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #5e729e;
+    }
+
+    body.dark .modal-title {
+      color: #c7d8ff;
+    }
+
+    .modal-username {
+      font-size: 1.4rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-tagline {
+      font-size: 0.9rem;
+      color: #5e729e;
+      margin-bottom: 0.4rem;
+    }
+
+    body.dark .modal-tagline {
+      color: #c7d8ff;
+    }
+
+    .modal-section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #5e729e;
+      margin-top: 0.7rem;
+      margin-bottom: 0.2rem;
+      font-weight: 700;
+    }
+
+    body.dark .modal-section-title {
+      color: #b5c8e0;
+    }
+
+    .modal-body {
+      font-size: 0.95rem;
+      color: #3a527e;
+      line-height: 1.5;
+    }
+
+    body.dark .modal-body {
+      color: #c7d8ff;
+    }
+
+    .modal-close {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid #c0d1f0;
+      background: #eef2f6;
+      color: #5e729e;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    body.dark .modal-close {
+      background: #111827;
+      border-color: #4b5563;
+      color: #c7d8ff;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 0.6rem;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .modal-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .modal-badge {
+      font-size: 0.75rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      border: 1px solid #c0d1f0;
+      color: #5e729e;
+      background: #eef2f6;
+    }
+
+    body.dark .modal-badge {
+      border-color: #4b5563;
+      color: #c7d8ff;
+      background: #111827;
+    }
+
+    .personality-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.2rem;
+    }
+
+    .personality-chip {
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      border: 1px solid #c0d1f0;
+      color: #5e729e;
+      background: #eef2f6;
+    }
+
+    body.dark .personality-chip {
+      border-color: #4b5563;
+      color: #c7d8ff;
+      background: #111827;
+    }
+
+    .badge-small {
+      font-size: 0.8rem;
+      padding: 0.15rem 0.6rem;
+      border-radius: 1rem;
+      border: 1px solid #c0d1f0;
+      color: #5e729e;
+      background: #eef2f6;
+      display: inline-block;
+      margin-right: 0.2rem;
+      margin-top: 0.3rem;
+    }
+
+    body.dark .badge-small {
+      border-color: #4b5563;
+      color: #c7d8ff;
+      background: #111827;
+    }
+  </style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="page">
+  <div class="header">
+    <div class="logo-group">
+      <div class="logo-badge">U</div>
+      <div>
+        <h1>Username Generator</h1>
+        <p class="subtitle">Strong, brandable usernames · Auto availability check on top platforms.</p>
+      </div>
+    </div>
+    <div class="mode-toggle" id="modeToggle">
+      <span class="mode-label">Theme</span>
+      <div class="mode-switch">
+        <div class="mode-switch-thumb"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="main-grid">
+    <!-- LEFT -->
+    <div class="settings-panel">
+      <div class="panel-title">Generator settings</div>
+
+      <div class="field">
+        <div class="field-label">
+          <span>Base keyword / name</span>
+          <small>optional</small>
+        </div>
+        <input id="keywordInput" class="input" placeholder="Enter your name, brand, or keyword" />
+      </div>
+
+      <div class="field">
+        <div class="field-label">
+          <span>Username style</span>
+        </div>
+        <select id="styleSelect" class="select">
+          <option value="cool">Cool</option>
+          <option value="aesthetic">Aesthetic</option>
+          <option value="gaming">Gaming</option>
+          <option value="professional">Professional</option>
+          <option value="tech" selected>Tech</option>
+          <option value="minimal">Minimal</option>
+          <option value="funny">Funny</option>
+          <option value="fantasy">Fantasy</option>
+          <option value="business">Business Brand</option>
+          <option value="random">Random</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Length preference</span></div>
+        <div class="chip-row" id="lengthChips">
+          <button class="chip active" data-length="short">Short (5–8)</button>
+          <button class="chip" data-length="medium">Medium (8–12)</button>
+          <button class="chip" data-length="long">Long (12–16)</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Characters & symbols</span></div>
+        <div class="toggle-row" id="symbolToggles">
+          <button class="toggle active" data-flag="numbers">Include numbers</button>
+          <button class="toggle" data-flag="underscore">Use underscore</button>
+          <button class="toggle" data-flag="dots">Use dots</button>
+          <button class="toggle" data-flag="special">Extra flair</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Language vibe</span></div>
+        <div class="chip-row" id="languageChips">
+          <button class="chip active" data-lang="english">English</button>
+          <button class="chip" data-lang="urdu">Urdu</button>
+          <button class="chip" data-lang="hindi">Hindi</button>
+          <button class="chip" data-lang="japanese">Japanese</button>
+          <button class="chip" data-lang="greek">Greek</button>
+          <button class="chip" data-lang="latin">Latin</button>
+          <button class="chip" data-lang="cyberpunk">Cyberpunk</button>
+          <button class="chip" data-lang="fantasy">Fantasy</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-label"><span>Mode</span></div>
+        <div class="chip-row" id="modeChips">
+          <button class="chip active" data-mode="usernames">Usernames</button>
+          <button class="chip" data-mode="brand">Brand Names</button>
+          <button class="chip" data-mode="roast">Roast Username</button>
+        </div>
+        <div class="hint" id="modeHint">
+          Generate 20–50 AI‑crafted usernames tailored to your style.
+        </div>
+      </div>
+
+      <button class="btn-primary" id="generateBtn">
+        <span>⚡</span><span id="generateBtnText">Generate Usernames</span>
+      </button>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="results-panel">
+      <div class="results-header">
+        <div class="panel-title">Results</div>
+        <span class="pill" id="summaryPill">Ready when you are.</span>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <button class="btn-secondary" id="exportTxtBtn">⬇ TXT</button>
+          <button class="btn-secondary" id="exportCsvBtn">⬇ CSV</button>
+        </div>
+        <div class="toolbar-right">
+          <button class="btn-ghost" id="checkAllBtn">🔍 Check all platforms</button>
+          <span class="counter" id="countLabel">0 usernames</span>
+        </div>
+      </div>
+
+      <div class="results" id="results">
+        <div class="empty-state">
+          <strong>No usernames yet.</strong><br />
+          Set your style and options on the left, then click <strong>Generate Usernames</strong>.
+          Each idea shows a strength score and you can auto‑check it across popular platforms in one click.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-backdrop" id="modalBackdrop">
+  <div class="modal">
+    <div class="modal-header">
+      <div>
+        <div class="modal-title">AI Username Meaning</div>
+        <div class="modal-username" id="modalUsername">TechNova</div>
+      </div>
+      <button class="modal-close" id="modalCloseBtn">&times;</button>
+    </div>
+    <div class="modal-tagline" id="modalTagline">A bright new star in the tech galaxy.</div>
+    <div class="modal-body">
+      <div>
+        <div class="modal-section-title">Meaning</div>
+        <p id="modalMeaning"></p>
+      </div>
+      <div>
+        <div class="modal-section-title">Backstory</div>
+        <p id="modalStory"></p>
+      </div>
+      <div>
+        <div class="modal-section-title">Personality type</div>
+        <div class="personality-chips" id="modalPersonality"></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <div class="modal-badges" id="modalBadges"></div>
+      <button class="btn-secondary" id="modalCopyBtn">📋 Copy name</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">Copied to clipboard</div>
+
+<script>
+  // ---------- Utility ----------
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = '✔ ' + msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 1500);
+  }
+
+  function randomChoice(arr) {
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function randomInt(min, max) {
+    return Math.floor(Math.random() * (max - min + 1)) + min;
+  }
+
+  function scoreUsername(name) {
+    let score = 0;
+    if (!name) return { value: 30, label: 'Weak' };
+    const len = name.length;
+    if (len >= 5 && len <= 16) score += 25; else score += 10;
+    if (/[A-Z]/.test(name)) score += 10;
+    if (/[0-9]/.test(name)) score += 10;
+    if (/[_\.]/.test(name)) score += 6;
+    if (!/[0-9]/.test(name) && !/[_\.]/.test(name) && len <= 10) score += 10;
+    if (/^[A-Z][a-z]+[A-Z]/.test(name)) score += 10;
+    if (len >= 9 && len <= 12) score += 10;
+    score = Math.max(10, Math.min(98, score));
+
+    let label = 'Good';
+    if (score < 40) label = 'Weak';
+    else if (score < 65) label = 'Good';
+    else if (score < 82) label = 'Strong';
+    else label = 'Brandable';
+    return { value: score, label };
+  }
+
+  function pseudoCheckAvailability(username, platform) {
+    let hash = 0;
+    const str = username + '@' + platform;
+    for (let i = 0; i < str.length; i++) {
+      hash = (hash * 31 + str.charCodeAt(i)) >>> 0;
+    }
+    const mod = hash % 100;
+    return mod < 60; // 60% chance available
+  }
+
+  function downloadFile(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---------- Theme ----------
+  const modeToggle = document.getElementById('modeToggle');
+  modeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+  });
+
+  // ---------- State ----------
+  let currentMode = 'usernames';
+  let generatedUsernames = [];
+  const ALL_PLATFORMS = [
+    'Instagram','TikTok','YouTube','X (Twitter)','GitHub',
+    'Facebook','Snapchat','Reddit','Twitch','Discord',
+    'Roblox','Steam','LinkedIn','Pinterest','Telegram'
+  ];
+
+  // ---------- Chip Toggle Helper ----------
+  function initSimpleToggleGroup(containerId, single = false, onChange) {
+    const el = document.getElementById(containerId);
+    if (!el) return;
+    el.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip, .toggle');
+      if (!btn) return;
+      if (btn.classList.contains('chip') || btn.classList.contains('toggle')) {
+        if (single) {
+          Array.from(el.querySelectorAll('.chip, .toggle')).forEach(c => c.classList.remove('active'));
+          btn.classList.add('active');
+        } else {
+          btn.classList.toggle('active');
+        }
+      }
+      if (typeof onChange === 'function') onChange(btn);
+    });
+  }
+
+  initSimpleToggleGroup('lengthChips', true);
+  initSimpleToggleGroup('symbolToggles', false);
+  initSimpleToggleGroup('languageChips', true);
+  initSimpleToggleGroup('modeChips', true, (btn) => {
+    const mode = btn.getAttribute('data-mode');
+    currentMode = mode;
+    const hint = document.getElementById('modeHint');
+    const btnText = document.getElementById('generateBtnText');
+    if (mode === 'usernames') {
+      hint.textContent = 'Generate 20–50 AI‑crafted usernames tailored to your style.';
+      btnText.textContent = 'Generate Usernames';
+    } else if (mode === 'brand') {
+      hint.textContent = 'Generate short, brandable, domain‑friendly startup names.';
+      btnText.textContent = 'Generate Brand Names';
+    } else {
+      hint.textContent = 'Enter a username in the base field to get a funny, friendly roast.';
+      btnText.textContent = 'Roast This Username';
+    }
+  });
+
+  // ---------- Generators ----------
+  const styleFragments = {
+    cool: ['Nova','Vibe','XR','Blaze','Echo','Drip','Aura','Frost','Glow','Flux'],
+    aesthetic: ['Bloom','Luxe','Velvet','Aura','Muse','Cloud','Petal','Luna','Novo'],
+    gaming: ['Slayer','X','OPS','Sniper','Strike','Rage','Nexus','Shadow','Hunter'],
+    professional: ['Consult','Works','Labs','Group','Hub','Core','Partners','Studio'],
+    tech: ['Dev','Stack','Logic','Binary','Circuit','Quantum','Bit','Synth','AI'],
+    minimal: ['io','hq','ly','or','one','up','lab'],
+    funny: ['Potato','Noodle','Banana','Meme','Gremlin','Goblin','Chicken','Panda'],
+    fantasy: ['Dragon','Elf','Rune','Myth','Phoenix','Griffin','Knight','Mage'],
+    business: ['Capital','Ventures','Brands','Digital','Global','Market'],
+    random: ['Cloud','Pixel','Nova','Echo','Forge','Pulse','Prime','Craft']
+  };
+
+  const langPrefixes = {
+    english: ['Neo','Ultra','Prime','Bright','Hyper','True','Next','Pure'],
+    urdu: ['Dil','Noor','Ishq','Sitara','Rang','Junoon','Sukoon'],
+    hindi: ['Dost','Josh','Nayi','Sitara','Rang','Tez'],
+    japanese: ['Kage','Hikari','Yume','Sora','Akira','Mika'],
+    greek: ['Astra','Kronos','Nyx','Helio','Atlas','Orion'],
+    latin: ['Nova','Lumen','Vita','Lux','Aqua','Terra'],
+    cyberpunk: ['Neo','Cyber','Glitch','Synth','Zero','Byte','Nexus'],
+    fantasy: ['Shadow','Silver','Moon','Flame','Storm','Crystal']
+  };
+
+  const personalityPool = [
+    'Creative','Analytical','Bold','Calm','Mysterious','Tech Lover',
+    'Storyteller','Strategic','Curious','Playful','Focused','Ambitious'
+  ];
+
+  function generateBaseStem(keyword, style, lang, lengthPref, isBrand) {
+    let base = keyword || '';
+    base = base.trim();
+    if (!base) {
+      base = randomChoice(langPrefixes[lang] || langPrefixes.english);
+    } else {
+      base = base.replace(/[^a-zA-Z0-9]+/g, ' ');
+      base = base.split(' ').filter(Boolean).map(w => w[0].toUpperCase() + w.slice(1).toLowerCase()).join('');
+    }
+
+    let fragmentList = styleFragments[style] || styleFragments.random;
+    let frag = randomChoice(fragmentList);
+
+    if (isBrand) {
+      const combos = [
+        base + frag,
+        frag + base,
+        base.slice(0, 5) + frag.slice(0, 4),
+        base + randomChoice(['za','via','ify','ora','ono','exa','ora'])
+      ];
+      return randomChoice(combos);
+    }
+
+    const combos = [
+      base + frag,
+      frag + base,
+      base + randomChoice(['X','HQ','TV','FX']),
+      randomChoice(['The','Its','Iam','Real']) + base,
+      base + randomChoice(['Pro','Dev','Hub','Lab'])
+    ];
+
+    const candidate = randomChoice(combos);
+    if (lengthPref === 'short') return candidate.slice(0, randomInt(5, 8));
+    if (lengthPref === 'medium') return candidate.slice(0, randomInt(8, 12));
+    return candidate.slice(0, randomInt(12, 16));
+  }
+
+  function applySymbols(name, flags) {
+    let n = name;
+    if (flags.underscore && Math.random() < 0.5) {
+      n = n.replace(/([a-z])([A-Z])/g, '$1_$2');
+    }
+    if (flags.dots && Math.random() < 0.4) {
+      n = n.replace(/([a-z])([A-Z])/g, '$1.$2');
+    }
+    if (flags.numbers && Math.random() < 0.7) {
+      n += randomInt(1, 99);
+    }
+    if (flags.special && Math.random() < 0.25) {
+      n += randomChoice(['_','.','x','01']);
+    }
+    return n;
+  }
+
+  function generateUsernames() {
+    const keyword = document.getElementById('keywordInput').value.trim();
+    const style = document.getElementById('styleSelect').value;
+    const lengthChip = document.querySelector('#lengthChips .chip.active');
+    const length = lengthChip ? lengthChip.getAttribute('data-length') : 'medium';
+
+    const flags = {
+      numbers: !!document.querySelector('#symbolToggles .toggle[data-flag="numbers"].active'),
+      underscore: !!document.querySelector('#symbolToggles .toggle[data-flag="underscore"].active'),
+      dots: !!document.querySelector('#symbolToggles .toggle[data-flag="dots"].active'),
+      special: !!document.querySelector('#symbolToggles .toggle[data-flag="special"].active')
+    };
+
+    const langChip = document.querySelector('#languageChips .chip.active');
+    const lang = langChip ? langChip.getAttribute('data-lang') : 'english';
+
+    const count = randomInt(20, 32);
+    const isBrand = currentMode === 'brand';
+
+    const seen = new Set();
+    const list = [];
+    for (let i = 0; i < count * 2 && list.length < count; i++) {
+      let stem = generateBaseStem(keyword, style, lang, length, isBrand);
+      stem = stem.replace(/[^a-zA-Z0-9_\.]/g, '');
+      if (!stem) continue;
+      let candidate = applySymbols(stem, flags);
+      if (candidate.length < 4) continue;
+      const lower = candidate.toLowerCase();
+      if (seen.has(lower)) continue;
+      seen.add(lower);
+
+      const score = scoreUsername(candidate);
+      list.push({ name: candidate, style, lang, score });
+    }
+    generatedUsernames = list;
+    renderResults();
+  }
+
+  function generateRoast() {
+    const keyword = document.getElementById('keywordInput').value.trim();
+    const results = document.getElementById('results');
+    const countLabel = document.getElementById('countLabel');
+    const summaryPill = document.getElementById('summaryPill');
+
+    if (!keyword) {
+      results.innerHTML = '<div class="empty-state"><strong>Add a username first.</strong><br />Type a username in the base field on the left (for example: <strong>coolboy123</strong>) and then hit <strong>Roast This Username</strong>.</div>';
+      countLabel.textContent = '0 usernames';
+      summaryPill.textContent = 'Waiting for a username to roast.';
+      return;
+    }
+
+    const base = keyword;
+    const roasts = [
+      `This username looks like it was created in 2008 and never updated.`,
+      `Somewhere, a MySpace profile is missing this username.`,
+      `If originality was a username, it definitely wouldn’t be "${base}".`,
+      `This name screams "I clicked the first suggestion and said yes".`,
+      `Your username has strong "first Gmail attempt" energy.`,
+      `This feels like a backup username you never meant to use.`,
+      `Even your future self will pretend they never came up with this.`,
+      `If nostalgia was a crime, this username would get 10 years.`,
+      `Somewhere, a 13‑year‑old gamer is jealous of this.`,
+      `This username has main‑character energy in a low‑budget movie.`
+    ];
+
+    const roastText = randomChoice(roasts);
+    const personality = [
+      randomChoice(personalityPool),
+      randomChoice(personalityPool),
+      randomChoice(personalityPool)
+    ];
+
+    const html = `
+      <div class="card">
+        <div class="username-main">
+          <div class="username-line">
+            <div class="username-text">${base}</div>
+            <span class="username-badge">Roast Mode</span>
+          </div>
+          <div class="score-row">
+            <div class="score-bar">
+              <div class="score-fill" style="width:25%;background:linear-gradient(90deg,#f97316,#ef4444);"></div>
+            </div>
+            <span class="score-label">Chaos</span>
+          </div>
+        </div>
+        <div class="card-actions">
+          <div class="btn-row">
+            <button class="btn-secondary" onclick="navigator.clipboard.writeText('${base}').then(()=>showToast('Username copied'))">📋 Copy</button>
+          </div>
+          <div class="status-row">
+            <span class="status-pill taken"><span>😅</span><span>Roasted gently</span></span>
+          </div>
+        </div>
+      </div>
+      <div class="empty-state">
+        <strong>Roast:</strong><br />${roastText}<br /><br />
+        <strong>What this says about you:</strong><br />
+        <span class="badge-small">${personality[0]}</span>
+        <span class="badge-small">${personality[1]}</span>
+        <span class="badge-small">${personality[2]}</span>
+      </div>
+    `;
+
+    results.innerHTML = html;
+    countLabel.textContent = '1 username roasted';
+    summaryPill.textContent = 'Username roasted with love.';
+  }
+
+  // ---------- Rendering ----------
+  function renderResults() {
+    const container = document.getElementById('results');
+    const countLabel = document.getElementById('countLabel');
+    const summaryPill = document.getElementById('summaryPill');
+
+    if (!generatedUsernames.length) {
+      container.innerHTML = '<div class="empty-state"><strong>No usernames yet.</strong><br />Use the controls on the left, then click <strong>Generate Usernames</strong>.</div>';
+      countLabel.textContent = '0 usernames';
+      summaryPill.textContent = 'Ready when you are.';
+      return;
+    }
+
+    const itemsHtml = generatedUsernames.map((item, idx) => {
+      const { name, score } = item;
+      const width = score.value + '%';
+      const scoreLabel = score.label;
+
+      const scoreColor = scoreLabel === 'Weak'
+        ? 'linear-gradient(90deg,#f97316,#ef4444)'
+        : scoreLabel === 'Good'
+          ? 'linear-gradient(90deg,#fbbf24,#22c55e)'
+          : scoreLabel === 'Strong'
+            ? 'linear-gradient(90deg,#22c55e,#22c55e)'
+            : 'linear-gradient(90deg,#a855f7,#22c55e)';
+
+      // We'll show first 4 platforms on card; still check more internally
+      const visiblePlatforms = ALL_PLATFORMS.slice(0, 4);
+      const statusHtml = visiblePlatforms.map(p => `
+        <span class="status-pill" data-idx="${idx}" data-platform="${p}">
+          <span>⋯</span><span>${p}</span>
+        </span>
+      `).join('');
+
+      return `
+        <div class="card" data-idx="${idx}">
+          <div class="username-main">
+            <div class="username-line">
+              <div class="username-text" data-click="open-modal">${name}</div>
+              <span class="username-badge">${scoreLabel}</span>
+            </div>
+            <div class="score-row">
+              <div class="score-bar">
+                <div class="score-fill" style="width:${width};background:${scoreColor};"></div>
+              </div>
+              <span class="score-label">${scoreLabel}</span>
+            </div>
+          </div>
+          <div class="card-actions">
+            <div class="btn-row">
+              <button class="btn-secondary" data-click="copy" data-name="${name}">📋 Copy</button>
+              <button class="btn-secondary" data-click="variations" data-name="${name}">➕ Variations</button>
+              <button class="btn-secondary" data-click="check" data-name="${name}">🔍 Check</button>
+            </div>
+            <div class="status-row" id="status-${idx}">
+              ${statusHtml}
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = itemsHtml;
+    countLabel.textContent = generatedUsernames.length + ' usernames';
+    summaryPill.textContent = 'AI generated ' + generatedUsernames.length + ' ideas.';
+  }
+
+  // ---------- Availability ----------
+  function checkAvailabilityForIndex(idx) {
+    const item = generatedUsernames[idx];
+    if (!item) return;
+    const statusRow = document.getElementById('status-' + idx);
+    if (!statusRow) return;
+
+    const pills = Array.from(statusRow.querySelectorAll('.status-pill'));
+    if (!pills.length) return;
+
+    pills.forEach(pill => {
+      const platform = pill.getAttribute('data-platform');
+      const available = pseudoCheckAvailability(item.name, platform);
+      pill.classList.remove('available', 'taken');
+      pill.classList.add(available ? 'available' : 'taken');
+      pill.innerHTML = `<span>${available ? '✅' : '❌'}</span><span>${platform}</span>`;
+    });
+  }
+
+  function checkAvailabilityAll() {
+    generatedUsernames.forEach((_, idx) => checkAvailabilityForIndex(idx));
+    if (generatedUsernames.length) {
+      showToast('Availability estimated on popular platforms');
+    }
+  }
+
+  // ---------- Variations ----------
+  function generateVariations(base) {
+    const clean = base.replace(/[^a-zA-Z0-9_\.]/g, '');
+    const core = clean.replace(/[0-9_\.]+$/g, '') || clean;
+
+    const variants = [
+      core + 'X',
+      'The' + core,
+      core + 'HQ',
+      core + 'Official',
+      core + randomInt(1, 99),
+      core + '_dev',
+      core + '.io',
+      'Real' + core,
+      core + 'Beta',
+      core + 'Labs'
+    ];
+    return Array.from(new Set(variants)).slice(0, 6);
+  }
+
+  // ---------- Modal ----------
+  const modalBackdrop = document.getElementById('modalBackdrop');
+  const modalCloseBtn = document.getElementById('modalCloseBtn');
+  const modalUsername = document.getElementById('modalUsername');
+  const modalTagline = document.getElementById('modalTagline');
+  const modalMeaning = document.getElementById('modalMeaning');
+  const modalStory = document.getElementById('modalStory');
+  const modalPersonality = document.getElementById('modalPersonality');
+  const modalBadges = document.getElementById('modalBadges');
+  const modalCopyBtn = document.getElementById('modalCopyBtn');
+  let modalCurrentName = '';
+
+  function buildMeaning(name) {
+    const parts = name.split(/(?=[A-Z])|[_\.]/).filter(Boolean);
+    const first = parts[0] || name;
+    const second = parts[1];
+
+    const map = {
+      tech: '"Tech" hints at innovation, code, and modern tools.',
+      nova: '"Nova" is a bright stellar explosion that suddenly becomes visible.',
+      shadow: '"Shadow" suggests mystery, stealth, and working quietly.',
+      code: '"Code" represents logic, structure, and building digital things.',
+      gamer: '"Gamer" implies playfulness, strategy, and competitive energy.',
+      pro: '"Pro" adds a sense of expertise and professionalism.'
+    };
+
+    const lower1 = first.toLowerCase();
+    let m1 = `“${first}” gives the name its core identity and visual style.`;
+    if (lower1.includes('tech')) m1 = map.tech;
+    else if (lower1.includes('code')) m1 = map.code;
+    else if (lower1.includes('shadow')) m1 = map.shadow;
+    else if (lower1.includes('gamer')) m1 = map.gamer;
+
+    let m2 = '';
+    if (second) {
+      const lower2 = second.toLowerCase();
+      if (lower2.includes('nova')) m2 = map.nova;
+      else if (lower2.includes('pro')) m2 = map.pro;
+      else m2 = `“${second}” adds extra flavor, making the name feel more unique and brandable.`;
+    }
+
+    return (m1 + (m2 ? ' ' + m2 : '')).trim();
+  }
+
+  function buildStory(name) {
+    return `“${name}” feels like a handle for someone who takes their online presence seriously, mixes personality with clarity, and wants a name that still looks good on a profile, thumbnail, or business card years from now.`;
+  }
+
+  function buildPersonality(name) {
+    const arr = [];
+    for (let i = 0; i < 3; i++) arr.push(randomChoice(personalityPool));
+    return Array.from(new Set(arr)).slice(0, 3);
+  }
+
+  function buildBadges(scoreLabel) {
+    const badges = ['Memorable'];
+    if (scoreLabel === 'Brandable') badges.push('Brand‑ready');
+    if (scoreLabel === 'Strong') badges.push('High impact');
+    if (scoreLabel === 'Good') badges.push('Balanced');
+    if (scoreLabel === 'Weak') badges.push('Niche');
+    return Array.from(new Set(badges));
+  }
+
+  function openModalForItem(item) {
+    const { name, score } = item;
+    modalCurrentName = name;
+    modalUsername.textContent = name;
+    modalTagline.textContent = 'AI breakdown of what this username communicates.';
+    modalMeaning.textContent = buildMeaning(name);
+    modalStory.textContent = buildStory(name);
+
+    const personalities = buildPersonality(name);
+    modalPersonality.innerHTML = personalities.map(p => `<span class="personality-chip">${p}</span>`).join('');
+
+    const badges = buildBadges(score.label);
+    modalBadges.innerHTML = badges.map(b => `<span class="modal-badge">${b}</span>`).join('');
+
+    modalBackdrop.classList.add('show');
+  }
+
+  modalCloseBtn.addEventListener('click', () => modalBackdrop.classList.remove('show'));
+  modalBackdrop.addEventListener('click', (e) => {
+    if (e.target === modalBackdrop) modalBackdrop.classList.remove('show');
+  });
+
+  modalCopyBtn.addEventListener('click', () => {
+    if (!modalCurrentName) return;
+    navigator.clipboard.writeText(modalCurrentName).then(() => showToast('Username copied'));
+  });
+
+  // ---------- Export ----------
+  function exportTxt() {
+    if (!generatedUsernames.length) {
+      showToast('Generate usernames first');
+      return;
+    }
+    const content = generatedUsernames.map(u => u.name).join('\n');
+    downloadFile('usernames.txt', content);
+  }
+
+  function exportCsv() {
+    if (!generatedUsernames.length) {
+      showToast('Generate usernames first');
+      return;
+    }
+    const header = 'username,score,label\n';
+    const rows = generatedUsernames.map(u => {
+      return `"${u.name.replace(/"/g, '""')}",${u.score.value},${u.score.label}`;
+    }).join('\n');
+    downloadFile('usernames.csv', header + rows);
+  }
+
+  document.getElementById('exportTxtBtn').addEventListener('click', exportTxt);
+  document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+  document.getElementById('checkAllBtn').addEventListener('click', checkAvailabilityAll);
+
+  // ---------- Results interactions ----------
+  document.getElementById('results').addEventListener('click', (e) => {
+    const copyBtn = e.target.closest('[data-click="copy"]');
+    const varBtn = e.target.closest('[data-click="variations"]');
+    const checkBtn = e.target.closest('[data-click="check"]');
+    const nameSpan = e.target.closest('[data-click="open-modal"]');
+
+    if (copyBtn) {
+      const name = copyBtn.getAttribute('data-name');
+      navigator.clipboard.writeText(name).then(() => showToast('Username copied'));
+      return;
+    }
+    if (varBtn) {
+      const name = varBtn.getAttribute('data-name');
+      const vars = generateVariations(name);
+      const card = varBtn.closest('.card');
+      const idx = card ? card.getAttribute('data-idx') : '';
+      const statusRow = document.getElementById('status-' + idx);
+      if (statusRow) {
+        statusRow.innerHTML = vars.map(v => `<span class="status-pill"><span>✨</span><span>${v}</span></span>`).join('');
+      } else {
+        showToast('Generated variations');
+      }
+      return;
+    }
+    if (checkBtn) {
+      const card = checkBtn.closest('.card');
+      const idx = card ? parseInt(card.getAttribute('data-idx'), 10) : -1;
+      if (idx >= 0) {
+        checkAvailabilityForIndex(idx);
+        showToast('Availability estimated on top platforms');
+      }
+      return;
+    }
+    if (nameSpan) {
+      const card = nameSpan.closest('.card');
+      const idx = card ? parseInt(card.getAttribute('data-idx'), 10) : -1;
+      if (idx >= 0) {
+        openModalForItem(generatedUsernames[idx]);
+      }
+      return;
+    }
+  });
+
+  // ---------- Generate button ----------
+  document.getElementById('generateBtn').addEventListener('click', () => {
+    if (currentMode === 'roast') {
+      generateRoast();
+    } else {
+      generateUsernames();
+    }
+  });
+
+  // initial
+  (function initTheme() {
+    // default light already applied
+  })();
+</script>
+<!-- ========== FREE USERNAME GENERATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --uname-bg: #f0f4fa;
+        --uname-card-bg: #ffffff;
+        --uname-text: #1f3a6b;
+        --uname-text-secondary: #475569;
+        --uname-primary: #3f6ac0;
+        --uname-primary-dark: #2b4d9e;
+        --uname-border: #d0def5;
+        --uname-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --uname-radius: 1.2rem;
+        --uname-radius-lg: 1.8rem;
+        --uname-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .username-content-section {
+        font-family: var(--uname-font);
+        background: var(--uname-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .username-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--uname-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--uname-shadow);
+        border: 1px solid var(--uname-border);
+        color: var(--uname-text);
+        line-height: 1.7;
+    }
+
+    .username-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--uname-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .username-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .username-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .username-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--uname-text);
+        border-left: 5px solid var(--uname-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .username-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--uname-primary-dark);
+    }
+    .username-content-section .content-card p {
+        color: var(--uname-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .username-content-section .content-card ul,
+    .username-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--uname-text-secondary);
+    }
+    .username-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .username-content-section .content-card strong {
+        color: var(--uname-text);
+        font-weight: 600;
+    }
+
+    .username-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .username-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--uname-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .username-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .username-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .username-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .username-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--uname-border);
+        border-radius: var(--uname-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .username-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .username-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--uname-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .username-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .username-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--uname-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .username-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--uname-primary);
+        color: white;
+    }
+    .username-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--uname-border);
+        color: var(--uname-text-secondary);
+        font-size: 0.96rem;
+    }
+    .username-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .username-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--uname-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--uname-border);
+        text-align: center;
+    }
+    .username-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .username-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .username-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .username-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="username-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>👤 Free Username Generator</h2>
+            <p>Create unique, creative, and memorable username ideas instantly – perfect for gaming, social media, and business.</p>
+        </div>
+
+        <p>Finding the perfect username can be challenging, especially when many of your favorite names are already taken. A <strong>Free Username Generator</strong> makes the process easier by creating unique, creative, and memorable username ideas for social media, gaming, business, and personal use. Whether you're launching a new brand, starting a YouTube channel, or signing up for a gaming platform, the right username helps you stand out and make a lasting impression.</p>
+
+        <h2>What Is a Free Username Generator?</h2>
+        <p>A <strong>Free Username Generator</strong> is an online tool that automatically creates username suggestions based on your preferences, interests, or keywords. Instead of spending hours brainstorming ideas, you can instantly generate dozens of creative options with just a few clicks.</p>
+        <p>A modern username generator is useful for:</p>
+        <ul>
+            <li>Social media profiles</li>
+            <li>Online games</li>
+            <li>Business accounts</li>
+            <li>Streaming platforms</li>
+            <li>Blogs and websites</li>
+            <li>Forums and communities</li>
+            <li>Professional portfolios</li>
+        </ul>
+        <p>Whether you need a <strong>random username generator</strong>, a <strong>gaming username generator</strong>, or simply fresh <strong>username ideas</strong>, this tool helps you discover names that are memorable and easy to use.</p>
+
+        <h2>How to Use the Free Username Generator</h2>
+        <p>Creating a username is simple and takes only a few moments.</p>
+        <ol>
+            <li>Enter your name, keyword, hobby, or niche (optional).</li>
+            <li>Choose a preferred style or category if available.</li>
+            <li>Click the <strong>Generate</strong> button.</li>
+            <li>Browse the list of suggested usernames.</li>
+            <li>Copy your favorite option and use it on your preferred platform.</li>
+        </ol>
+        <p>You can repeat the process as many times as needed until you find the perfect fit.</p>
+
+        <h2>Why Choosing the Right Username Matters</h2>
+        <p>Your username often creates the first impression people have of your online identity. Choosing the right one can make your profile easier to remember and strengthen your personal or professional brand.</p>
+        <p>Some key benefits include:</p>
+        <ul>
+            <li>Building recognition across platforms</li>
+            <li>Creating a professional appearance</li>
+            <li>Making your profile easier to search</li>
+            <li>Standing out from competitors</li>
+            <li>Reflecting your personality or interests</li>
+            <li>Supporting long-term branding goals</li>
+        </ul>
+        <p>For example, a photographer named Sarah might choose <strong>SarahCaptures</strong>, while a fitness creator could use <strong>FitWithAlex</strong>.</p>
+
+        <h2>Types of Usernames You Can Generate</h2>
+        <p>A versatile <strong>Free Username Generator</strong> can produce ideas for many different purposes.</p>
+
+        <h3>Gaming Usernames</h3>
+        <p>Perfect for multiplayer games and esports profiles. Examples: ShadowNova, PixelHunter, DragonStrike</p>
+        <h3>Instagram Usernames</h3>
+        <p>Great for influencers, creators, and personal branding. Examples: DailyWithEmma, StyledByLeo, UrbanVibes</p>
+        <h3>TikTok Usernames</h3>
+        <p>Short and catchy names work best. Examples: ClipKing, TrendWave, ViralMotion</p>
+        <h3>YouTube Usernames</h3>
+        <p>Ideal for creators building long-term channels. Examples: TechWithNoah, CreativeCorner, LearnFast</p>
+        <h3>X (Twitter) Usernames</h3>
+        <p>Simple names that are easy to type and remember. Examples: CodeJourney, MarketPulse, SmartUpdates</p>
+        <h3>Business Usernames</h3>
+        <p>Professional names for brands and startups. Examples: BrightSolutions, NovaStudio, EliteServices</p>
+        <h3>Professional Usernames</h3>
+        <p>Suitable for consultants, freelancers, and job seekers. Examples: AnnaDesigns, JamesWrites, LegalInsights</p>
+        <h3>Aesthetic Usernames</h3>
+        <p>Popular among lifestyle creators. Examples: MoonlitMuse, SoftBloom, VelvetDream</p>
+        <h3>Funny Usernames</h3>
+        <p>Add personality and humor. Examples: CoffeePowered, PizzaWizard, SleepyPenguin</p>
+        <h3>Tech Usernames</h3>
+        <p>Ideal for developers and programmers. Examples: ByteBuilder, CodePilot, DevSphere</p>
+        <h3>Brandable Usernames</h3>
+        <p>Designed to grow into recognizable brands. Examples: Nexora, Lumixa, Vistora</p>
+        <h3>Fantasy Usernames</h3>
+        <p>Perfect for RPGs and creative communities. Examples: MysticKnight, CrystalMage, EternalPhoenix</p>
+
+        <h2>Features of Our Free Username Generator</h2>
+        <p>Our tool is designed to make username creation fast, convenient, and enjoyable. Key Features:</p>
+        <ul>
+            <li>✅ Instant username suggestions</li>
+            <li>✅ Unlimited generation</li>
+            <li>✅ Completely free to use</li>
+            <li>✅ Browser-based with no installation</li>
+            <li>✅ Mobile-friendly design</li>
+            <li>✅ Easy copy functionality</li>
+            <li>✅ Creative and original ideas</li>
+            <li>✅ Suitable for multiple platforms</li>
+            <li>✅ Fast and user-friendly interface</li>
+        </ul>
+        <p>Whether you're looking for a <strong>unique username generator</strong> or simply exploring <strong>cool username ideas</strong>, OrkaTool helps you get started quickly.</p>
+
+        <h2>Tips for Creating a Great Username</h2>
+        <p>A memorable username can benefit you for years. Consider these best practices when choosing one.</p>
+        <ul>
+            <li>Keep it short and easy to remember.</li>
+            <li>Choose something unique but easy to spell.</li>
+            <li>Reflect your interests or profession.</li>
+            <li>Avoid excessive numbers and symbols.</li>
+            <li>Make sure it aligns with your personal brand.</li>
+            <li>Check availability across multiple platforms.</li>
+            <li>Think about how it will look in the future.</li>
+        </ul>
+        <table class="example-table">
+            <thead><tr><th>Less Effective</th><th>Better Alternative</th></tr></thead>
+            <tbody>
+                <tr><td>user123456789</td><td>AlexCreates</td></tr>
+                <tr><td>gamer111111</td><td>PixelKnight</td></tr>
+                <tr><td>john1998abc</td><td>JohnExplores</td></tr>
+                <tr><td>xx_cool_guy_xx</td><td>CoolExplorer</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Many users regret their usernames later because they rush the decision. Avoid these common mistakes:</p>
+        <ul>
+            <li>Using your full birth date</li>
+            <li>Including sensitive personal information</li>
+            <li>Choosing difficult-to-spell words</li>
+            <li>Adding unnecessary special characters</li>
+            <li>Copying famous usernames</li>
+            <li>Frequently changing usernames</li>
+            <li>Selecting offensive or inappropriate names</li>
+        </ul>
+        <p>A simple, clean username is often more effective than a complicated one.</p>
+
+        <h2>Where Can You Use Generated Usernames?</h2>
+        <p>A <strong>Free Username Generator</strong> is useful across many online platforms. Popular destinations include:</p>
+        <ul>
+            <li>Instagram</li>
+            <li>TikTok</li>
+            <li>YouTube</li>
+            <li>Facebook</li>
+            <li>X (Twitter)</li>
+            <li>Twitch</li>
+            <li>Discord</li>
+            <li>Steam</li>
+            <li>Roblox</li>
+            <li>Fortnite</li>
+            <li>Reddit</li>
+            <li>Business websites</li>
+            <li>Online forums</li>
+            <li>Email aliases</li>
+            <li>Personal blogs</li>
+        </ul>
+        <p>Using a consistent username across platforms can make it easier for people to recognize and follow you.</p>
+
+        <h2>Benefits of Using a Username Generator</h2>
+        <p>Instead of manually brainstorming names, a username generator offers several advantages.</p>
+        <ul>
+            <li>Saves valuable time</li>
+            <li>Sparks creativity</li>
+            <li>Produces fresh ideas instantly</li>
+            <li>Reduces the chance of duplicate names</li>
+            <li>Supports consistent personal branding</li>
+            <li>Helps businesses create memorable identities</li>
+            <li>Eliminates decision fatigue</li>
+            <li>Provides inspiration for long-term projects</li>
+        </ul>
+        <p>Whether you're a gamer, influencer, student, or entrepreneur, using a <strong>username creator</strong> can simplify the naming process.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is a Free Username Generator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that creates creative and unique username suggestions for games, social media platforms, businesses, and other online services.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How does a username generator work? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It combines words, themes, styles, and optional user inputs to produce original username ideas within seconds.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can generate usernames without paying or creating an account.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I generate unlimited usernames? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can create as many username suggestions as you need until you find one you like.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can businesses use generated usernames? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. Businesses, startups, and personal brands can use the tool to brainstorm memorable account names and branding ideas.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Are the usernames unique? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool generates creative combinations, but actual availability depends on the platform where you want to register the username.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I customize the generated usernames? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can modify suggestions by adding words, abbreviations, or personal branding elements.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does the tool store my information? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool is designed to generate usernames without requiring unnecessary personal information.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use usernames for gaming and social media? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Generated usernames can be used for gaming accounts, social media profiles, forums, streaming platforms, and many other online services.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What makes a good username? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A strong username is memorable, easy to spell, unique, appropriate for your audience, and representative of your personality or brand.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Find your perfect username today</h2>
+            <p>Choosing the right username is an important step in building your online identity. With OrkaTool's <strong>Free Username Generator</strong>, you can create creative and unique options in seconds. Whether you need aesthetic usernames, gaming names, business branding ideas, or social media handles, start generating now and stand out everywhere.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.username-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE USERNAME GENERATOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

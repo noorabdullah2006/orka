@@ -1,0 +1,1602 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free PDF Splitter | Split PDF Pages Online | OrkaTool</title>
+
+<meta name="description" content="Split PDF files online for free with OrkaTool. Extract specific pages or divide large PDF documents quickly, securely, and without installation.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/pdf/split-pdf">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF Splitter | OrkaTool">
+<meta property="og:description" content="Split PDF documents into separate files online quickly and securely with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/pdf/split-pdf">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF Splitter | OrkaTool">
+<meta name="twitter:description" content="Split PDF pages online for free with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- SortableJS -->
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.10.377/pdf.min.js"></script>
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+        --bg: #f0f4fa;
+        --card-bg: #ffffff;
+        --sub-bg: #f5f9ff;
+        --pill-bg: #eef2f6;
+        --text: #1f3a6b;
+        --text-muted: #5e729e;
+        --border: #d0def5;
+        --accent: #3f6ac0;
+        --accent-dark: #2b4d9e;
+        --accent-light: #f5f9ff;
+        --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+        --badge-bg: #eef2f6;
+        --danger: #ef4444;
+        --success: #10b981;
+    }
+
+    body.dark {
+        --bg: #0a0e1a;
+        --card-bg: #1b2333;
+        --sub-bg: #1f2b40;
+        --pill-bg: #2d3648;
+        --text: #deeaff;
+        --text-muted: #b6caf0;
+        --border: #4c6390;
+        --accent: #3f6ac0;
+        --accent-dark: #2b4d9e;
+        --accent-light: #1f2b40;
+        --badge-bg: #2d3648;
+        --shadow: 0 30px 60px -15px #04070f;
+    }
+
+    * {
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+    }
+
+    .container { max-width: 1600px; margin: 0 auto; }
+
+    .glass-panel {
+        background: var(--card-bg);
+        border-radius: 2.5rem;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+    }
+
+    /* header & top bar */
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .logo-area h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .logo-area h1 {
+        background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+        -webkit-background-clip: text;
+    }
+
+    .trust-badge {
+        display: flex;
+        gap: 1rem;
+        margin-top: 6px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        background: var(--badge-bg);
+        padding: 0.3rem 0.8rem;
+        border-radius: 3rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* Dark mode pill toggle (resizer style) */
+    .mode-toggle {
+        display: flex;
+        gap: 0.5rem;
+        background: var(--pill-bg);
+        padding: 0.4rem;
+        border-radius: 3rem;
+        border: none;
+    }
+
+    .mode-btn {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 1.4rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    .mode-btn.active {
+        background: var(--accent);
+        color: white;
+    }
+
+    .mode-btn:hover {
+        background: var(--accent-dark);
+        color: white;
+    }
+
+    /* Buttons */
+    .btn {
+        background: var(--sub-bg);
+        border: 2px solid var(--border);
+        padding: 0.75rem 1.3rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        transition: 0.2s;
+    }
+
+    .btn-primary {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+        box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn-primary:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+        transform: translateY(-2px);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--accent);
+        background: transparent;
+        color: var(--text);
+    }
+
+    .btn-outline:hover {
+        background: var(--sub-bg);
+        border-color: var(--accent);
+    }
+
+    .btn-danger {
+        background: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+        border: 2px solid var(--danger);
+    }
+
+    .btn-danger:hover {
+        background: var(--danger);
+        color: white;
+    }
+
+    .btn-success {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+    }
+
+    .btn-success:hover {
+        background: #059669;
+        border-color: #059669;
+    }
+
+    /* Split Now button */
+    .btn-split {
+        background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+        color: white;
+        font-size: 1.1rem;
+        padding: 0.9rem 2rem;
+        border-radius: 3rem;
+        box-shadow: 0 8px 20px rgba(63, 106, 192, 0.5);
+        border: none;
+    }
+
+    .btn-split:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(63, 106, 192, 0.6);
+    }
+
+    /* upload zone */
+    .upload-zone {
+        border: 2px dashed var(--accent);
+        border-radius: 2rem;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: var(--sub-bg);
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .upload-zone i {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        color: var(--accent);
+    }
+
+    .upload-zone p {
+        color: var(--text-muted);
+    }
+
+    .upload-zone.drag-over {
+        border-color: var(--accent-dark);
+        background: rgba(63, 106, 192, 0.08);
+        transform: scale(1.01);
+    }
+
+    /* file tabs */
+    .file-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.5rem;
+    }
+
+    .file-tab {
+        background: var(--badge-bg);
+        border-radius: 3rem;
+        padding: 0.5rem 1rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+        border: 1px solid var(--border);
+        color: var(--text);
+    }
+
+    .file-tab.active {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+    }
+
+    .file-tab .close-tab {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: inherit;
+        margin-left: 0.3rem;
+    }
+
+    /* Page grid */
+    .page-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1.5rem;
+        margin: 1.5rem 0;
+        max-height: 70vh;
+        overflow-y: auto;
+        padding: 0.5rem;
+    }
+
+    .page-thumb {
+        background: var(--card-bg);
+        border-radius: 1.5rem;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        text-align: center;
+        padding: 0.8rem;
+        transition: 0.1s;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .page-thumb.selected {
+        border-color: var(--accent);
+        background: var(--sub-bg);
+        transform: scale(0.98);
+    }
+
+    .page-thumb img {
+        max-width: 100%;
+        border-radius: 0.5rem;
+        pointer-events: none;
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .page-number {
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin: 0.5rem 0 0.3rem;
+    }
+
+    .page-actions {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 0.3rem;
+    }
+
+    .page-actions button {
+        background: var(--badge-bg);
+        border: 1px solid var(--border);
+        border-radius: 1.5rem;
+        padding: 0.2rem 0.5rem;
+        cursor: pointer;
+        font-size: 0.7rem;
+        color: var(--text);
+    }
+
+    .page-actions button:hover {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+    }
+
+    /* Split controls */
+    .split-modes-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .split-mode-card {
+        flex: 1;
+        min-width: 150px;
+        background: var(--sub-bg);
+        border-radius: 1.5rem;
+        padding: 0.8rem;
+        text-align: center;
+        cursor: pointer;
+        border: 2px solid var(--border);
+        transition: 0.2s;
+    }
+
+    .split-mode-card.active {
+        border-color: var(--accent);
+        background: var(--sub-bg);
+        box-shadow: 0 4px 12px rgba(63, 106, 192, 0.2);
+    }
+
+    .split-mode-card i {
+        font-size: 1.5rem;
+        margin-bottom: 0.3rem;
+        display: block;
+        color: var(--accent);
+    }
+
+    .split-mode-card span {
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .split-mode-card small {
+        display: block;
+        font-size: 0.7rem;
+        color: var(--text-muted);
+    }
+
+    .split-input-area {
+        background: var(--sub-bg);
+        border-radius: 1.5rem;
+        padding: 1rem;
+        margin-top: 1rem;
+        border: 1px solid var(--border);
+    }
+
+    .range-list {
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+        margin-bottom: 1rem;
+    }
+
+    .range-item {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+    }
+
+    .range-item input {
+        background: var(--card-bg);
+        border: 2px solid var(--border);
+        border-radius: 2rem;
+        padding: 0.5rem 1rem;
+        width: 80px;
+        text-align: center;
+        color: var(--text);
+        outline: none;
+    }
+
+    .range-item input:focus {
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    .range-item button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 1rem;
+        color: var(--danger);
+    }
+
+    .add-range-btn {
+        margin-top: 0.5rem;
+    }
+
+    .output-preview {
+        background: var(--pill-bg);
+        border-radius: 1rem;
+        padding: 0.7rem 1rem;
+        font-size: 0.85rem;
+        margin-top: 0.5rem;
+        font-family: 'JetBrains Mono', monospace;
+        white-space: pre-wrap;
+        color: var(--text);
+    }
+
+    /* results */
+    .result-card {
+        background: var(--sub-bg);
+        border-radius: 1.5rem;
+        padding: 0.8rem;
+        margin-bottom: 0.5rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border: 1px solid var(--border);
+    }
+
+    @media (max-width: 768px) {
+        body { padding: 1rem; }
+        .page-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+        .split-mode-card { min-width: 120px; }
+    }
+
+    @media (max-width: 480px) {
+        .page-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+    <script src="../header.js"></script>
+<div class="container">
+    <div class="top-bar">
+        <div class="logo-area">
+            <h1><i class="fas fa-cut"></i> PDF Splitter</h1>
+            <div class="trust-badge">
+                <span class="badge"><i class="fas fa-lock"></i> Local only</span>
+                <span class="badge"><i class="fas fa-bolt"></i> Fast</span>
+                <span class="badge"><i class="fas fa-shield-alt"></i> Private</span>
+            </div>
+        </div>
+        <div class="quick-actions">
+            <button id="uploadBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Upload PDF(s)</button>
+            <button id="clearAllBtn" class="btn btn-outline"><i class="fas fa-trash"></i> Clear all</button>
+            <button id="undoBtn" class="btn btn-outline"><i class="fas fa-undo"></i> Undo</button>
+            <button id="themeToggle" class="btn btn-outline"><i class="fas fa-moon"></i> Dark</button>
+        </div>
+    </div>
+
+    <div id="dropzone" class="upload-zone">
+        <i class="fas fa-cloud-upload-alt fa-3x"></i>
+        <p style="font-size: 1.1rem; font-weight: 500;">Drag & Drop PDFs here or click to browse</p>
+        <small>Secure local processing · Split, combine, edit</small>
+        <input type="file" id="fileInput" multiple accept="application/pdf" style="display: none;">
+    </div>
+
+    <!-- file tabs + main workspace -->
+    <div id="fileTabs" class="file-tabs"></div>
+    <div id="workspace" class="glass-panel" style="min-height: 450px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
+            <div><strong id="currentFileName">No PDF loaded</strong> · <span id="totalPages">0</span> pages</div>
+            <div style="display: flex; gap: 0.5rem;">
+                <button id="selectAllBtn" class="btn btn-outline" style="padding: 0.4rem 0.8rem;">Select All</button>
+                <button id="deselectAllBtn" class="btn btn-outline" style="padding: 0.4rem 0.8rem;">Deselect All</button>
+                <button id="deleteSelectedBtn" class="btn btn-outline" style="padding: 0.4rem 0.8rem;"><i class="fas fa-trash"></i> Delete</button>
+            </div>
+        </div>
+        <div id="pageGrid" class="page-grid"></div>
+    </div>
+
+    <!-- split tools panel - Redesigned -->
+    <div class="glass-panel" style="margin: 1rem 0;">
+        <div class="split-modes-container" id="splitModesContainer">
+            <div class="split-mode-card" data-mode="range">
+                <i class="fas fa-arrows-alt-h"></i>
+                <span>Split by Range</span>
+                <small>Custom ranges</small>
+            </div>
+            <div class="split-mode-card" data-mode="everyX">
+                <i class="fas fa-layer-group"></i>
+                <span>Every X pages</span>
+                <small>Divide into groups</small>
+            </div>
+            <div class="split-mode-card" data-mode="extract">
+                <i class="fas fa-hand-pointer"></i>
+                <span>Extract selected</span>
+                <small>Use selected pages</small>
+            </div>
+            <div class="split-mode-card" data-mode="oddEven">
+                <i class="fas fa-sort-numeric-up"></i>
+                <span>Odd / Even</span>
+                <small>Separate parity</small>
+            </div>
+            <div class="split-mode-card" data-mode="smart">
+                <i class="fas fa-brain"></i>
+                <span>Auto Smart Split</span>
+                <small>Blank page detection</small>
+            </div>
+        </div>
+
+        <div id="splitInputArea" class="split-input-area">
+            <!-- Dynamic content based on selected mode -->
+        </div>
+
+        <div id="outputPreview" class="output-preview">Select a split mode and configure ranges to see preview</div>
+        
+        <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; justify-content: space-between;">
+            <button id="splitBtn" class="btn btn-split"><i class="fas fa-cut"></i> Split PDF Now</button>
+            <div style="display: flex; gap: 1rem;">
+                <button id="combineSelectedBtn" class="btn btn-outline"><i class="fas fa-layer-group"></i> Combine selected</button>
+                <button id="downloadZipBtn" class="btn btn-outline"><i class="fas fa-file-archive"></i> Download ZIP</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- results area -->
+    <div id="resultsArea" style="margin-top: 1rem;"></div>
+</div>
+
+<script>
+    // Global state
+    let pdfDocuments = [];       // { id, name, file, pageCount, pages: [{thumb, rotation, deleted, selected}] }
+    let activeDocId = null;
+    let undoStack = [];
+    let generatedOutputs = [];
+    let currentSplitMode = "range";   // range, everyX, extract, oddEven, smart
+    let rangeList = [{ from: 1, to: 1 }];  // for range mode
+
+    let nextDocId = 1;
+    let sortableInstance = null;
+
+    // Generate larger thumbnail for readability (scale 0.6)
+    async function generateThumbnail(pdfDoc, pageNum, scale = 0.6) {
+        const page = await pdfDoc.getPage(pageNum);
+        const viewport = page.getViewport({ scale });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        return canvas.toDataURL();
+    }
+
+    async function addPDF(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const pageCount = pdf.numPages;
+        const pages = [];
+        for (let i = 1; i <= pageCount; i++) {
+            const thumb = await generateThumbnail(pdf, i, 0.6);
+            pages.push({ thumb, rotation: 0, deleted: false, selected: false });
+        }
+        const newDoc = {
+            id: nextDocId++,
+            name: file.name,
+            file: file,
+            pageCount,
+            pages,
+            pdfDocument: pdf
+        };
+        pdfDocuments.push(newDoc);
+        if (!activeDocId) activeDocId = newDoc.id;
+        saveUndoState();
+        renderTabs();
+        renderPages();
+        updatePreview();
+    }
+
+    function saveUndoState() {
+        const doc = getActiveDoc();
+        if (!doc) return;
+        const copy = {
+            id: doc.id,
+            pages: doc.pages.map(p => ({ ...p, thumb: p.thumb }))
+        };
+        undoStack.push(copy);
+        if (undoStack.length > 20) undoStack.shift();
+    }
+
+    function undo() {
+        if (undoStack.length === 0) return;
+        const last = undoStack.pop();
+        const doc = getActiveDoc();
+        if (doc && doc.id === last.id) {
+            doc.pages = last.pages;
+            renderPages();
+            updatePreview();
+        }
+    }
+
+    function getActiveDoc() {
+        return pdfDocuments.find(d => d.id === activeDocId);
+    }
+
+    function renderTabs() {
+        const container = document.getElementById('fileTabs');
+        container.innerHTML = '';
+        pdfDocuments.forEach(doc => {
+            const tab = document.createElement('div');
+            tab.className = `file-tab ${activeDocId === doc.id ? 'active' : ''}`;
+            tab.innerHTML = `<i class="fas fa-file-pdf"></i> ${doc.name.length > 20 ? doc.name.slice(0,18)+'...' : doc.name} (${doc.pageCount})<button class="close-tab" data-id="${doc.id}">&times;</button>`;
+            tab.addEventListener('click', (e) => {
+                if (e.target.classList.contains('close-tab')) {
+                    e.stopPropagation();
+                    removeDoc(doc.id);
+                } else {
+                    activeDocId = doc.id;
+                    renderTabs();
+                    renderPages();
+                    updatePreview();
+                }
+            });
+            container.appendChild(tab);
+        });
+    }
+
+    function removeDoc(id) {
+        const idx = pdfDocuments.findIndex(d => d.id === id);
+        if (idx !== -1) pdfDocuments.splice(idx, 1);
+        if (pdfDocuments.length === 0) activeDocId = null;
+        else if (activeDocId === id) activeDocId = pdfDocuments[0].id;
+        renderTabs();
+        renderPages();
+        updatePreview();
+    }
+
+    function renderPages() {
+        const doc = getActiveDoc();
+        const grid = document.getElementById('pageGrid');
+        const fileNameSpan = document.getElementById('currentFileName');
+        const totalSpan = document.getElementById('totalPages');
+        if (!doc) {
+            fileNameSpan.innerText = 'No PDF loaded';
+            totalSpan.innerText = '0';
+            grid.innerHTML = '<div style="text-align:center; padding:2rem;">Upload a PDF to begin</div>';
+            if (sortableInstance) sortableInstance.destroy();
+            return;
+        }
+        fileNameSpan.innerText = doc.name;
+        totalSpan.innerText = doc.pageCount;
+        grid.innerHTML = '';
+        doc.pages.forEach((page, idx) => {
+            if (page.deleted) return;
+            const card = document.createElement('div');
+            card.className = `page-thumb ${page.selected ? 'selected' : ''}`;
+            card.setAttribute('data-page-idx', idx);
+            card.innerHTML = `
+                <img src="${page.thumb}" alt="page ${idx+1}">
+                <div class="page-number">Page ${idx+1} ${page.rotation !== 0 ? ` (${page.rotation}°)` : ''}</div>
+                <div class="page-actions">
+                    <button class="rotate-left" data-idx="${idx}"><i class="fas fa-undo-alt"></i></button>
+                    <button class="rotate-right" data-idx="${idx}"><i class="fas fa-redo-alt"></i></button>
+                    <button class="delete-page" data-idx="${idx}"><i class="fas fa-trash"></i></button>
+                </div>
+            `;
+            card.addEventListener('click', (e) => {
+                if (e.target.tagName === 'BUTTON' || e.target.closest('button')) return;
+                page.selected = !page.selected;
+                renderPages();
+                updatePreview();
+            });
+            grid.appendChild(card);
+        });
+        // attach rotation/delete events
+        document.querySelectorAll('.rotate-left').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                rotatePage(idx, -90);
+            });
+        });
+        document.querySelectorAll('.rotate-right').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                rotatePage(idx, 90);
+            });
+        });
+        document.querySelectorAll('.delete-page').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const idx = parseInt(btn.dataset.idx);
+                deletePage(idx);
+            });
+        });
+        // enable sortable
+        if (sortableInstance) sortableInstance.destroy();
+        sortableInstance = new Sortable(grid, {
+            animation: 200,
+            onEnd: (evt) => {
+                const doc = getActiveDoc();
+                if (!doc) return;
+                saveUndoState();
+                const oldIndex = evt.oldIndex;
+                const newIndex = evt.newIndex;
+                if (oldIndex !== newIndex) {
+                    const visiblePages = doc.pages.filter(p => !p.deleted);
+                    const moved = visiblePages[oldIndex];
+                    const fullIndices = doc.pages.reduce((acc, p, i) => { if (!p.deleted) acc.push(i); return acc; }, []);
+                    const fromFullIdx = fullIndices[oldIndex];
+                    const toFullIdx = fullIndices[newIndex];
+                    const temp = doc.pages[fromFullIdx];
+                    doc.pages.splice(fromFullIdx, 1);
+                    doc.pages.splice(toFullIdx, 0, temp);
+                    renderPages();
+                    updatePreview();
+                }
+            }
+        });
+    }
+
+    function rotatePage(idx, degrees) {
+        const doc = getActiveDoc();
+        if (!doc) return;
+        saveUndoState();
+        const page = doc.pages[idx];
+        page.rotation = (page.rotation + degrees) % 360;
+        const img = new Image();
+        img.src = page.thumb;
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.translate(canvas.width/2, canvas.height/2);
+            ctx.rotate(page.rotation * Math.PI / 180);
+            ctx.drawImage(img, -img.width/2, -img.height/2);
+            page.thumb = canvas.toDataURL();
+            renderPages();
+        };
+        img.onerror = () => renderPages();
+        renderPages();
+    }
+
+    function deletePage(idx) {
+        const doc = getActiveDoc();
+        if (!doc) return;
+        saveUndoState();
+        doc.pages[idx].deleted = true;
+        renderPages();
+        updatePreview();
+    }
+
+    // Selection helpers
+    document.getElementById('selectAllBtn').addEventListener('click', () => {
+        const doc = getActiveDoc();
+        if (doc) { doc.pages.forEach(p => { if (!p.deleted) p.selected = true; }); renderPages(); updatePreview(); }
+    });
+    document.getElementById('deselectAllBtn').addEventListener('click', () => {
+        const doc = getActiveDoc();
+        if (doc) { doc.pages.forEach(p => p.selected = false); renderPages(); updatePreview(); }
+    });
+    document.getElementById('deleteSelectedBtn').addEventListener('click', () => {
+        const doc = getActiveDoc();
+        if (doc) {
+            saveUndoState();
+            doc.pages.forEach(p => { if (p.selected) p.deleted = true; p.selected = false; });
+            renderPages();
+            updatePreview();
+        }
+    });
+
+    // Split mode UI and input rendering
+    function renderSplitInput() {
+        const container = document.getElementById('splitInputArea');
+        const doc = getActiveDoc();
+        const maxPage = doc ? doc.pages.filter(p => !p.deleted).length : 0;
+        
+        if (currentSplitMode === 'range') {
+            container.innerHTML = `
+                <div class="range-list" id="rangeList">
+                    ${rangeList.map((range, idx) => `
+                        <div class="range-item" data-idx="${idx}">
+                            <span>From</span>
+                            <input type="number" min="1" max="${maxPage || 1}" value="${range.from}" class="range-from" data-idx="${idx}">
+                            <span>to</span>
+                            <input type="number" min="1" max="${maxPage || 1}" value="${range.to}" class="range-to" data-idx="${idx}">
+                            ${idx > 0 ? '<button class="remove-range"><i class="fas fa-times-circle"></i></button>' : ''}
+                        </div>
+                    `).join('')}
+                </div>
+                <button id="addRangeBtn" class="btn btn-outline add-range-btn"><i class="fas fa-plus"></i> Add Range</button>
+                <div style="font-size:0.75rem; margin-top:0.5rem;">Example: Page 1-3, 5, 8-12</div>
+            `;
+            // Attach event handlers
+            document.querySelectorAll('.range-from, .range-to').forEach(input => {
+                input.addEventListener('change', () => {
+                    const idx = parseInt(input.dataset.idx);
+                    if (!isNaN(idx)) {
+                        rangeList[idx].from = parseInt(document.querySelector(`.range-from[data-idx="${idx}"]`).value) || 1;
+                        rangeList[idx].to = parseInt(document.querySelector(`.range-to[data-idx="${idx}"]`).value) || 1;
+                        if (rangeList[idx].from > rangeList[idx].to) [rangeList[idx].from, rangeList[idx].to] = [rangeList[idx].to, rangeList[idx].from];
+                        if (rangeList[idx].from < 1) rangeList[idx].from = 1;
+                        if (rangeList[idx].to > maxPage) rangeList[idx].to = maxPage;
+                        renderSplitInput(); // re-render to update values
+                        updatePreview();
+                    }
+                });
+            });
+            document.querySelectorAll('.remove-range').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const idx = parseInt(btn.closest('.range-item').dataset.idx);
+                    if (!isNaN(idx) && idx > 0) {
+                        rangeList.splice(idx, 1);
+                        renderSplitInput();
+                        updatePreview();
+                    }
+                });
+            });
+            document.getElementById('addRangeBtn')?.addEventListener('click', () => {
+                rangeList.push({ from: 1, to: maxPage });
+                renderSplitInput();
+                updatePreview();
+            });
+        } else if (currentSplitMode === 'everyX') {
+            container.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 1rem;">
+                    <span>Split every</span>
+                    <input type="number" id="everyXValue" min="1" max="${maxPage || 1}" value="2" class="split-input" style="width: 80px;">
+                    <span>pages</span>
+                    <button id="applyEveryXBtn" class="btn btn-outline">Apply</button>
+                </div>
+            `;
+            document.getElementById('everyXValue')?.addEventListener('change', updatePreview);
+            document.getElementById('applyEveryXBtn')?.addEventListener('click', updatePreview);
+        } else if (currentSplitMode === 'extract') {
+            container.innerHTML = `
+                <div>Extract only the pages you have selected in the grid above.</div>
+                <div style="margin-top: 0.5rem; font-size:0.8rem;">Click on page thumbnails to select/deselect.</div>
+            `;
+        } else if (currentSplitMode === 'oddEven') {
+            container.innerHTML = `<div>Split into two files: Odd-numbered pages and Even-numbered pages.</div>`;
+        } else if (currentSplitMode === 'smart') {
+            container.innerHTML = `<div>Automatically detect blank pages and split PDF into separate files based on content gaps.</div>`;
+        }
+    }
+
+    function updatePreview() {
+        const doc = getActiveDoc();
+        if (!doc) { document.getElementById('outputPreview').innerHTML = 'No PDF loaded'; return; }
+        const maxPage = doc.pages.filter(p => !p.deleted).length;
+        let groups = [];
+        if (currentSplitMode === 'range') {
+            groups = [];
+            for (let range of rangeList) {
+                let start = Math.max(1, range.from);
+                let end = Math.min(maxPage, range.to);
+                if (start <= end) {
+                    const pages = [];
+                    for (let i = start-1; i < end; i++) pages.push(i);
+                    groups.push(pages);
+                }
+            }
+        } else if (currentSplitMode === 'everyX') {
+            const x = parseInt(document.getElementById('everyXValue')?.value) || 2;
+            groups = splitEveryX(maxPage, x);
+        } else if (currentSplitMode === 'extract') {
+            const selectedIndices = doc.pages.reduce((arr, p, idx) => { if (p.selected && !p.deleted) arr.push(idx); return arr; }, []);
+            groups = selectedIndices.map(idx => [idx]);
+        } else if (currentSplitMode === 'oddEven') {
+            const visiblePages = doc.pages.filter(p => !p.deleted);
+            const odd = visiblePages.map((_, i) => i).filter(i => i % 2 === 0);
+            const even = visiblePages.map((_, i) => i).filter(i => i % 2 === 1);
+            groups = [odd, even];
+        } else if (currentSplitMode === 'smart') {
+            groups = autoSmartSplit(doc); // preview sync approximation
+        }
+        const preview = groups.map((g, i) => `File ${i+1}: Pages ${g.map(idx => idx+1).join(',')}`).join('<br>');
+        document.getElementById('outputPreview').innerHTML = preview || 'No pages selected.';
+    }
+
+    function splitEveryX(totalPages, x) {
+        const groups = [];
+        for (let i = 0; i < totalPages; i += x) {
+            const end = Math.min(i + x, totalPages);
+            groups.push(Array.from({ length: end - i }, (_, k) => i + k));
+        }
+        return groups;
+    }
+
+    function autoSmartSplit(doc) {
+        // simple sync version for preview
+        const groups = [];
+        let currentGroup = [];
+        for (let idx = 0; idx < doc.pages.length; idx++) {
+            const p = doc.pages[idx];
+            if (p.deleted) continue;
+            // approximate: every 3 pages as a section for preview (actual detection in split)
+            if (idx > 0 && idx % 3 === 0 && currentGroup.length > 0) {
+                groups.push([...currentGroup]);
+                currentGroup = [];
+            }
+            currentGroup.push(idx);
+        }
+        if (currentGroup.length) groups.push(currentGroup);
+        return groups;
+    }
+
+    async function performSplit() {
+        const doc = getActiveDoc();
+        if (!doc) { alert('No PDF loaded'); return; }
+        const maxPage = doc.pages.filter(p => !p.deleted).length;
+        let groups = [];
+        if (currentSplitMode === 'range') {
+            for (let range of rangeList) {
+                let start = Math.max(1, range.from);
+                let end = Math.min(maxPage, range.to);
+                if (start <= end) {
+                    const pages = [];
+                    for (let i = start-1; i < end; i++) pages.push(i);
+                    groups.push(pages);
+                }
+            }
+        } else if (currentSplitMode === 'everyX') {
+            const x = parseInt(document.getElementById('everyXValue')?.value) || 2;
+            groups = splitEveryX(maxPage, x);
+        } else if (currentSplitMode === 'extract') {
+            const selectedIndices = doc.pages.reduce((arr, p, idx) => { if (p.selected && !p.deleted) arr.push(idx); return arr; }, []);
+            groups = selectedIndices.map(idx => [idx]);
+        } else if (currentSplitMode === 'oddEven') {
+            const visiblePages = doc.pages.filter(p => !p.deleted);
+            const odd = visiblePages.map((_, i) => i).filter(i => i % 2 === 0);
+            const even = visiblePages.map((_, i) => i).filter(i => i % 2 === 1);
+            groups = [odd, even];
+        } else if (currentSplitMode === 'smart') {
+            groups = await smartSplitAsync(doc);
+        }
+        if (groups.length === 0) { alert('No pages to split'); return; }
+        const splitBtn = document.getElementById('splitBtn');
+        const originalText = splitBtn.innerHTML;
+        splitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Splitting...';
+        const originalPdfBytes = await doc.file.arrayBuffer();
+        const sourcePdf = await PDFLib.PDFDocument.load(originalPdfBytes);
+        generatedOutputs = [];
+        for (let i = 0; i < groups.length; i++) {
+            const pageIndices = groups[i];
+            const newPdf = await PDFLib.PDFDocument.create();
+            const pagesToCopy = await newPdf.copyPages(sourcePdf, pageIndices);
+            pagesToCopy.forEach(p => newPdf.addPage(p));
+            const bytes = await newPdf.save();
+            const blob = new Blob([bytes], { type: 'application/pdf' });
+            generatedOutputs.push({ name: `${doc.name.replace('.pdf', '')}_part${i+1}.pdf`, blob });
+        }
+        splitBtn.innerHTML = originalText;
+        displayResults();
+    }
+
+    async function smartSplitAsync(doc) {
+        const groups = [];
+        let currentGroup = [];
+        for (let idx = 0; idx < doc.pages.length; idx++) {
+            const p = doc.pages[idx];
+            if (p.deleted) continue;
+            const isBlank = await checkBlank(p.thumb);
+            if (isBlank && currentGroup.length > 0) {
+                groups.push([...currentGroup]);
+                currentGroup = [];
+            } else {
+                currentGroup.push(idx);
+            }
+        }
+        if (currentGroup.length) groups.push(currentGroup);
+        return groups;
+    }
+
+    function checkBlank(thumbDataURL) {
+        return new Promise(resolve => {
+            const img = new Image();
+            img.src = thumbDataURL;
+            img.onload = () => {
+                const canvas = document.createElement('canvas');
+                canvas.width = img.width;
+                canvas.height = img.height;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(img, 0, 0);
+                const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let nonWhite = 0;
+                for (let i = 0; i < data.length; i += 4) {
+                    const r = data[i], g = data[i+1], b = data[i+2];
+                    if (r < 250 || g < 250 || b < 250) nonWhite++;
+                }
+                resolve(nonWhite < (data.length/4) * 0.02);
+            };
+            img.onerror = () => resolve(false);
+        });
+    }
+
+    async function combineSelected() {
+        const doc = getActiveDoc();
+        if (!doc) return;
+        const selectedIndices = doc.pages.reduce((arr, p, idx) => { if (p.selected && !p.deleted) arr.push(idx); return arr; }, []);
+        if (selectedIndices.length === 0) { alert('No pages selected'); return; }
+        const originalPdfBytes = await doc.file.arrayBuffer();
+        const sourcePdf = await PDFLib.PDFDocument.load(originalPdfBytes);
+        const newPdf = await PDFLib.PDFDocument.create();
+        const pagesToCopy = await newPdf.copyPages(sourcePdf, selectedIndices);
+        pagesToCopy.forEach(p => newPdf.addPage(p));
+        const bytes = await newPdf.save();
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        generatedOutputs.push({ name: `${doc.name.replace('.pdf', '')}_combined.pdf`, blob });
+        displayResults();
+    }
+
+    function displayResults() {
+        const container = document.getElementById('resultsArea');
+        if (generatedOutputs.length === 0) { container.innerHTML = ''; return; }
+        container.innerHTML = '<div class="glass-panel"><h4><i class="fas fa-check-circle"></i> Generated Files</h4><div id="resultList"></div></div>';
+        const list = document.getElementById('resultList');
+        generatedOutputs.forEach((out) => {
+            const url = URL.createObjectURL(out.blob);
+            list.innerHTML += `
+                <div class="result-card">
+                    <div><i class="fas fa-file-pdf"></i> ${out.name}</div>
+                    <a href="${url}" download="${out.name}" class="btn btn-primary" style="padding:0.3rem 1rem;">Download</a>
+                </div>
+            `;
+        });
+    }
+
+    async function downloadZip() {
+        if (generatedOutputs.length === 0) { alert('No split files yet.'); return; }
+        const zip = new JSZip();
+        for (let out of generatedOutputs) {
+            zip.file(out.name, out.blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(zipBlob);
+        link.download = 'split_pdfs.zip';
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    // Mode selection
+    function initSplitModes() {
+        const cards = document.querySelectorAll('.split-mode-card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('active'));
+                card.classList.add('active');
+                currentSplitMode = card.dataset.mode;
+                renderSplitInput();
+                updatePreview();
+            });
+        });
+        // default activate range
+        document.querySelector('.split-mode-card[data-mode="range"]').classList.add('active');
+        renderSplitInput();
+    }
+
+    // Event listeners
+    document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+    document.getElementById('fileInput').addEventListener('change', async (e) => {
+        for (let file of Array.from(e.target.files)) await addPDF(file);
+        e.target.value = '';
+    });
+    document.getElementById('clearAllBtn').addEventListener('click', () => { pdfDocuments = []; activeDocId = null; renderTabs(); renderPages(); updatePreview(); });
+    document.getElementById('undoBtn').addEventListener('click', undo);
+    document.getElementById('splitBtn').addEventListener('click', performSplit);
+    document.getElementById('combineSelectedBtn').addEventListener('click', combineSelected);
+    document.getElementById('downloadZipBtn').addEventListener('click', downloadZip);
+    // drag drop
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', async (e) => {
+        e.preventDefault(); dropzone.classList.remove('drag-over');
+        const files = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf');
+        for (let f of files) await addPDF(f);
+    });
+    dropzone.addEventListener('click', () => document.getElementById('fileInput').click());
+    // theme
+    const themeToggle = document.getElementById('themeToggle');
+    if(localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        themeToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+    });
+    // keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.key === 'u') { e.preventDefault(); document.getElementById('fileInput').click(); }
+        if (e.ctrlKey && e.key === 's') { e.preventDefault(); performSplit(); }
+    });
+    // warn before leaving
+    window.addEventListener('beforeunload', (e) => {
+        if (pdfDocuments.length > 0) { e.preventDefault(); e.returnValue = ''; }
+    });
+    // initial render
+    initSplitModes();
+    renderTabs();
+    renderPages();
+    updatePreview();
+</script>
+<!-- ========== FREE PDF SPLITTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --pdfsplit-bg: #f0f4fa;
+        --pdfsplit-card-bg: #ffffff;
+        --pdfsplit-text: #1f3a6b;
+        --pdfsplit-text-secondary: #475569;
+        --pdfsplit-primary: #3f6ac0;
+        --pdfsplit-primary-dark: #2b4d9e;
+        --pdfsplit-border: #d0def5;
+        --pdfsplit-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --pdfsplit-radius: 1.2rem;
+        --pdfsplit-radius-lg: 1.8rem;
+        --pdfsplit-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .pdfsplit-content-section {
+        font-family: var(--pdfsplit-font);
+        background: var(--pdfsplit-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .pdfsplit-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--pdfsplit-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--pdfsplit-shadow);
+        border: 1px solid var(--pdfsplit-border);
+        color: var(--pdfsplit-text);
+        line-height: 1.7;
+    }
+
+    .pdfsplit-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--pdfsplit-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .pdfsplit-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .pdfsplit-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .pdfsplit-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--pdfsplit-text);
+        border-left: 5px solid var(--pdfsplit-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .pdfsplit-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--pdfsplit-primary-dark);
+    }
+    .pdfsplit-content-section .content-card p {
+        color: var(--pdfsplit-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .pdfsplit-content-section .content-card ul,
+    .pdfsplit-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--pdfsplit-text-secondary);
+    }
+    .pdfsplit-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .pdfsplit-content-section .content-card strong {
+        color: var(--pdfsplit-text);
+        font-weight: 600;
+    }
+
+    .pdfsplit-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .pdfsplit-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--pdfsplit-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .pdfsplit-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .pdfsplit-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pdfsplit-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .pdfsplit-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--pdfsplit-border);
+        border-radius: var(--pdfsplit-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .pdfsplit-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .pdfsplit-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--pdfsplit-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .pdfsplit-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .pdfsplit-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--pdfsplit-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .pdfsplit-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--pdfsplit-primary);
+        color: white;
+    }
+    .pdfsplit-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--pdfsplit-border);
+        color: var(--pdfsplit-text-secondary);
+        font-size: 0.96rem;
+    }
+    .pdfsplit-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .pdfsplit-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--pdfsplit-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--pdfsplit-border);
+        text-align: center;
+    }
+    .pdfsplit-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .pdfsplit-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .pdfsplit-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .pdfsplit-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="pdfsplit-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>✂️ Free PDF Splitter</h2>
+            <p>Divide, extract, or separate PDF pages instantly – keep only what you need without managing large files.</p>
+        </div>
+
+        <p>Managing large PDF files can be difficult when you only need specific pages or sections. Instead of sharing an entire document, a more efficient approach is to split it into smaller, focused files. The <strong>Free PDF Splitter</strong> from OrkaTool allows you to quickly divide, extract, or separate pages from any PDF with ease.</p>
+        <p>Whether you need to <strong>split PDF online</strong>, <strong>extract pages from PDF</strong>, or use a reliable <strong>PDF page splitter tool</strong>, this solution helps you manage documents more efficiently without installing any software.</p>
+
+        <h2>What Is a Free PDF Splitter?</h2>
+        <p>A <strong>Free PDF Splitter</strong> is an online tool that allows users to divide a single PDF file into multiple smaller PDFs or extract specific pages from it. Instead of handling one large document, you can <strong>separate PDF pages</strong> based on your needs.</p>
+        <p>A modern <strong>PDF splitter</strong> is commonly used in academic, professional, and personal workflows where document organization and selective sharing are important.</p>
+        <p>Typical use cases include:</p>
+        <ul>
+            <li>Extracting specific chapters from ebooks</li>
+            <li>Separating assignment pages for submission</li>
+            <li>Dividing large reports into sections</li>
+            <li>Pulling out important pages from legal documents</li>
+            <li>Sharing only relevant parts of a file</li>
+            <li>Organizing scanned documents into smaller files</li>
+        </ul>
+        <p>With OrkaTool, you can easily <strong>cut PDF files online</strong> in just a few clicks.</p>
+
+        <h2>How to Use the Free PDF Splitter</h2>
+        <p>The OrkaTool <strong>online PDF splitter</strong> is designed for simplicity, even for beginners.</p>
+        <ol>
+            <li>Upload your PDF file from your device.</li>
+            <li>Choose a splitting method (by pages, ranges, or extraction).</li>
+            <li>Select specific pages or page ranges you want to separate.</li>
+            <li>Click the split button to process the file.</li>
+            <li>Wait a few seconds while the tool divides the document.</li>
+            <li>Download your separated PDF files instantly.</li>
+        </ol>
+        <p>This makes it easy to <strong>split PDF free</strong> without installing any software.</p>
+
+        <h2>Why Split PDF Files?</h2>
+        <p>Splitting PDFs is essential for better document control and efficiency.</p>
+        <ul>
+            <li><strong>Extract Only Needed Pages</strong> – Instead of sharing full documents, send only relevant pages.</li>
+            <li><strong>Reduce File Size</strong> – Smaller files are easier to manage and share.</li>
+            <li><strong>Easy Document Sharing</strong> – Sending specific pages is faster and more convenient.</li>
+            <li><strong>Better Organization</strong> – Divide large documents into structured parts.</li>
+            <li><strong>Faster Workflow</strong> – Save time when working with large PDF files.</li>
+            <li><strong>Useful for Academic and Business Tasks</strong> – Perfect for assignments, reports, and official documents.</li>
+            <li><strong>Simplifies Large Documents</strong> – Break complex PDFs into manageable sections.</li>
+        </ul>
+
+        <h2>Features of Our Free PDF Splitter</h2>
+        <p>The OrkaTool <strong>PDF extractor tool</strong> is built for speed, reliability, and security.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ No installation required</li>
+            <li>✅ Fully browser-based tool</li>
+            <li>✅ Fast processing speed</li>
+            <li>✅ Supports large PDF files</li>
+            <li>✅ Page range selection available</li>
+            <li>✅ Extract single or multiple pages</li>
+            <li>✅ Secure file handling</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Privacy-focused (files are not stored)</li>
+            <li>✅ Simple and beginner-friendly design</li>
+            <li>✅ Works across all modern devices</li>
+        </ul>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>PDF page splitter tool</strong> is useful in many real-life situations:</p>
+        <ul>
+            <li><strong>Students</strong> – Extract chapters, notes, or assignment sections.</li>
+            <li><strong>Teachers</strong> – Separate exam papers or learning materials.</li>
+            <li><strong>Office Workers</strong> – Split reports and business documents for teams.</li>
+            <li><strong>Freelancers</strong> – Send only relevant work samples to clients.</li>
+            <li><strong>Legal Professionals</strong> – Separate case files and legal documents.</li>
+            <li><strong>Designers</strong> – Extract pages from portfolio PDFs.</li>
+            <li><strong>Businesses</strong> – Organize invoices, contracts, and reports.</li>
+            <li><strong>Content Creators</strong> – Break ebooks or guides into smaller parts.</li>
+            <li><strong>Developers</strong> – Extract documentation sections or references.</li>
+        </ul>
+
+        <h2>PDF Splitter vs PDF Merger</h2>
+        <p>Both tools serve different but complementary purposes.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>PDF Splitter</th><th>PDF Merger</th></tr></thead>
+            <tbody>
+                <tr><td>Function</td><td>Divides one PDF into multiple parts</td><td>Combines multiple PDFs into one</td></tr>
+                <tr><td>Purpose</td><td>Extract or separate pages</td><td>Join documents together</td></tr>
+                <tr><td>Use Case</td><td>Large files, selective sharing</td><td>Document consolidation</td></tr>
+                <tr><td>Output</td><td>Multiple smaller PDFs</td><td>Single combined PDF</td></tr>
+                <tr><td>Workflow</td><td>Break down documents</td><td>Build unified documents</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Simple Explanation:</strong> A <strong>PDF splitter</strong> breaks files apart, while a <strong>PDF merger</strong> combines files together. Both tools are essential for complete document management.</p>
+
+        <h2>Benefits of Using a PDF Splitter Tool</h2>
+        <p>Using a reliable <strong>split PDF online</strong> tool offers many advantages:</p>
+        <ul>
+            <li>Saves time when handling large files</li>
+            <li>Improves document control and flexibility</li>
+            <li>Reduces file size for easier sharing</li>
+            <li>Enhances organization of documents</li>
+            <li>Increases productivity in workflows</li>
+            <li>Allows selective sharing of information</li>
+            <li>Makes file handling more efficient</li>
+        </ul>
+        <p>A good PDF splitter simplifies complex documents instantly.</p>
+
+        <h2>Best Practices for Splitting PDFs</h2>
+        <p>To get the best results when using a <strong>PDF splitter tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Always keep a backup of the original file</li>
+            <li>Select correct page ranges before splitting</li>
+            <li>Avoid unnecessary splitting of small files</li>
+            <li>Check output files after processing</li>
+            <li>Use clear file names for organization</li>
+            <li>Ensure document is not corrupted before upload</li>
+        </ul>
+        <p>These practices help maintain clarity and structure.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools can produce poor results if used incorrectly:</p>
+        <ul>
+            <li>Selecting wrong page ranges</li>
+            <li>Uploading corrupted or incomplete PDFs</li>
+            <li>Over-splitting documents unnecessarily</li>
+            <li>Ignoring output file order</li>
+            <li>Not reviewing final extracted files</li>
+            <li>Losing track of file naming conventions</li>
+        </ul>
+        <p>Avoiding these mistakes ensures smooth and accurate results.</p>
+
+        <h2>Who Can Use a Free PDF Splitter?</h2>
+        <p>The OrkaTool <strong>PDF splitter</strong> is suitable for a wide range of users:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, notes, and study materials.</li>
+            <li><strong>Teachers</strong> – For organizing exams and learning resources.</li>
+            <li><strong>Designers</strong> – For extracting pages from creative files.</li>
+            <li><strong>Developers</strong> – For handling documentation and technical PDFs.</li>
+            <li><strong>Freelancers</strong> – For sharing selected work samples.</li>
+            <li><strong>Office Workers</strong> – For reports and internal documents.</li>
+            <li><strong>Businesses</strong> – For contracts, invoices, and records.</li>
+            <li><strong>Legal Professionals</strong> – For case files and legal documents.</li>
+            <li><strong>Content Creators</strong> – For breaking down digital publications.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free PDF Splitter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that divides a PDF into multiple files or extracts specific pages.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool PDF splitter is completely free to use.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can I split PDF pages online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can easily split PDFs directly in your browser.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Is it safe to use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, secure tools process files without storing them.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Can I extract specific pages? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can choose exact pages or page ranges.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Does it work on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works on smartphones, tablets, and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Can I split large PDF files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, most large files can be processed easily.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Will it reduce quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, splitting does not affect PDF quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Do you store my files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any uploaded files.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. What is the difference between split and extract? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Splitting divides a PDF into parts, while extracting pulls selected pages into a new file.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Split smarter, share faster</h2>
+            <p>Handling large PDF files becomes much easier when you can separate only the pages you need. With OrkaTool's <strong>Free PDF Splitter</strong>, you can <strong>split PDF online</strong>, extract pages, and manage documents without any technical complexity. Try it today for simple, efficient, and powerful document management.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.pdfsplit-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE PDF SPLITTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

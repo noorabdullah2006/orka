@@ -1,0 +1,1519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Discount Calculator – Calculate Sale Price & Savings Instantly</title>
+<meta name="description" content="Free online discount calculator. Find sale price, savings amount, and discount percentage instantly. Supports multiple discount modes.">
+<meta name="keywords" content="discount calculator, sale price calculator, percentage off calculator, savings calculator, price after discount">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkatool.com/calculators/discount-calculator">
+
+<!-- Chart.js & Font Awesome -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Discount Calculator",
+  "url": "https://orkatool.com/calculators/discount-calculator",
+  "description": "Calculate sale price, savings amount and discount percentage instantly.",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.2rem;
+      transition: background 0.3s;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+    }
+
+    .card {
+      background: white;
+      max-width: 1200px;
+      width: 100%;
+      border-radius: 2.5rem;
+      padding: 2rem 2rem 2.2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .card {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    /* header area with dark mode toggle */
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.2rem;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 0.2rem;
+    }
+
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    .sub {
+      color: #1f3a6b;
+      margin-bottom: 2rem;
+      border-left: 5px solid #3f6ac0;
+      padding-left: 1rem;
+      background: #f5f9ff;
+      border-radius: 0 1.5rem 1.5rem 0;
+      line-height: 1.5;
+      font-size: 1rem;
+    }
+
+    body.dark .sub {
+      background: #1f2b40;
+      color: #b6caf0;
+      border-left-color: #6f95e5;
+    }
+
+    /* BIG PROMINENT MODE SWITCH (functional) */
+    .mode-switch {
+      display: flex;
+      gap: 2rem;
+      background: #eef2f6;
+      padding: 1rem 2rem;
+      border-radius: 4rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+      transition: background 0.3s;
+    }
+
+    body.dark .mode-switch {
+      background: #2d3648;
+    }
+
+    .mode-switch label {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 1.2rem;
+      color: #1f3a6b;
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      transition: all 0.15s;
+      background: white;
+      box-shadow: 0 4px 10px -4px rgba(0,0,0,0.1);
+    }
+
+    body.dark .mode-switch label {
+      background: #1b2333;
+      color: #deeaff;
+      box-shadow: 0 4px 10px -4px #04070f;
+    }
+
+    .mode-switch label:has(input:checked) {
+      background: #3f6ac0;
+      color: white;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.6);
+    }
+
+    .mode-switch input[type="radio"] {
+      accent-color: #3f6ac0;
+      width: 1.3rem;
+      height: 1.3rem;
+      margin-right: 0.2rem;
+    }
+
+    .mode-switch label:has(input:checked) i {
+      color: white;
+    }
+
+    .mode-switch i {
+      font-size: 1.3rem;
+      color: #3f6ac0;
+    }
+
+    /* subtle halo */
+    .field:focus-within {
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.2);
+      border-radius: 1.8rem;
+      transition: box-shadow 0.15s ease;
+    }
+
+    input:focus-visible,
+    select:focus-visible,
+    .currency-display:focus-visible {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(63, 106, 192, 0.3);
+      border-radius: 1.2rem;
+    }
+
+    .currency-dropdown.show {
+      box-shadow: 0 0 0 2px #3f6ac0, 0 0 0 4px rgba(63, 106, 192, 0.15);
+      border-radius: 1.2rem;
+    }
+
+    .input-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 2rem;
+    }
+
+    .field {
+      background: #f5f9ff;
+      border-radius: 1.5rem;
+      padding: 1rem 1.2rem;
+      transition: box-shadow 0.2s, background 0.3s;
+      position: relative;
+    }
+
+    body.dark .field {
+      background: #1f2b40;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #1f3a6b;
+      margin-bottom: 0.25rem;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    body.dark .field label {
+      color: #b6caf0;
+    }
+
+    .field input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1f3a6b;
+      outline: none;
+      padding: 0.2rem 0;
+    }
+
+    body.dark .field input {
+      color: #deeaff;
+    }
+
+    .currency-display {
+      width: 100%;
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 1rem;
+      padding: 0.7rem 1rem;
+      font-size: 1rem;
+      font-weight: 500;
+      color: #1f3a6b;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: border-color 0.15s, background 0.3s;
+    }
+
+    body.dark .currency-display {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .currency-display:hover {
+      border-color: #3f6ac0;
+    }
+
+    .currency-display i {
+      color: #3f6ac0;
+    }
+
+    .currency-dropdown {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 0;
+      right: 0;
+      background: white;
+      border-radius: 1.2rem;
+      box-shadow: 0 20px 35px -8px rgba(0,0,0,0.2);
+      z-index: 100;
+      max-height: 300px;
+      overflow: hidden;
+      display: none;
+      border: 1px solid #d0def5;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .currency-dropdown {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 20px 35px -8px #04070f;
+    }
+
+    .currency-dropdown.show {
+      display: block;
+    }
+
+    .currency-search {
+      padding: 0.8rem;
+      border-bottom: 1px solid #d0def5;
+    }
+
+    body.dark .currency-search {
+      border-bottom-color: #4c6390;
+    }
+
+    .currency-search input {
+      width: 100%;
+      padding: 0.7rem 1rem;
+      border: 2px solid #d0def5;
+      border-radius: 1rem;
+      font-size: 0.95rem;
+      outline: none;
+      background: white;
+      color: #1f3a6b;
+    }
+
+    body.dark .currency-search input {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .currency-search input:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    .currency-list {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 0.3rem 0;
+    }
+
+    .currency-item {
+      padding: 0.7rem 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: background 0.1s;
+      color: #1f3a6b;
+    }
+
+    body.dark .currency-item {
+      color: #deeaff;
+    }
+
+    .currency-item:hover {
+      background: #f5f9ff;
+    }
+
+    body.dark .currency-item:hover {
+      background: #2d3648;
+    }
+
+    .currency-item .code {
+      font-weight: 600;
+      color: #3f6ac0;
+      min-width: 55px;
+    }
+
+    .currency-item .name {
+      color: #1f3a6b;
+      font-size: 0.9rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    body.dark .currency-item .name {
+      color: #b6caf0;
+    }
+
+    .target-currency-field {
+      display: none;
+    }
+    .target-currency-field.visible {
+      display: block;
+    }
+
+    .results-panel {
+      background: #ffffff;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin: 1.8rem 0;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 8px 18px -10px rgba(63, 106, 192, 0.3);
+      border: 1px solid #d0def5;
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .results-panel {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.02), 0 8px 18px -10px #04070f;
+    }
+
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .results-header h3 {
+      font-weight: 600;
+      color: #1f3a6b;
+    }
+
+    body.dark .results-header h3 {
+      color: #deeaff;
+    }
+
+    .source-currency-badge {
+      background: #f5f9ff;
+      padding: 0.3rem 1rem;
+      border-radius: 2rem;
+      font-size: 0.9rem;
+      color: #1f3a6b;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .source-currency-badge {
+      background: #1f2b40;
+      color: #b6caf0;
+      border-color: #4c6390;
+    }
+
+    .result-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.7rem 0;
+      border-bottom: 1px dashed #d0def5;
+    }
+
+    body.dark .result-item {
+      border-bottom-color: #4c6390;
+    }
+
+    .result-item:last-child {
+      border-bottom: none;
+    }
+
+    .result-label {
+      color: #5e729e;
+    }
+
+    body.dark .result-label {
+      color: #b6caf0;
+    }
+
+    .result-value {
+      font-weight: 700;
+      color: #1f3a6b;
+    }
+
+    body.dark .result-value {
+      color: #deeaff;
+    }
+
+    .final-price-item {
+      border-top: 2px solid #3f6ac0;
+      margin-top: 0.5rem;
+      padding-top: 1rem;
+      font-size: 1.2rem;
+    }
+
+    .final-price-item .result-label {
+      font-weight: 600;
+      color: #1f3a6b;
+    }
+
+    body.dark .final-price-item .result-label {
+      color: #deeaff;
+    }
+
+    .final-price-item .result-value {
+      color: #3f6ac0;
+      font-size: 1.4rem;
+    }
+
+    .target-result {
+      background: #f5f9ff;
+      padding: 1.2rem;
+      border-radius: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    body.dark .target-result {
+      background: #1f2b40;
+    }
+
+    .target-result .result-item {
+      border-bottom-color: #d0def5;
+    }
+
+    body.dark .target-result .result-item {
+      border-bottom-color: #4c6390;
+    }
+
+    .chart-container {
+      max-width: 350px;
+      margin: 2rem auto 1rem;
+    }
+
+    .footnote {
+      font-size: 0.8rem;
+      color: #5e729e;
+      text-align: center;
+      border-top: 1px dashed #d0def5;
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+    }
+
+    body.dark .footnote {
+      color: #b6caf0;
+      border-top-color: #4c6390;
+    }
+
+    .error-badge {
+      background: #fee9e7;
+      color: #b91c1c;
+      border-radius: 1rem;
+      padding: 0.5rem 1rem;
+      margin-bottom: 1rem;
+      display: none;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .error-badge.show {
+      display: flex;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 1.5rem; }
+      .mode-switch { gap: 1rem; padding: 0.8rem 1rem; }
+      .mode-switch label { font-size: 1rem; padding: 0.4rem 0.8rem; }
+    }
+</style>
+</head>
+<body>
+      <script src="../header.js"></script>
+<div class="card">
+  <h1><i class="fas fa-tag" style="color:#4F46E5;"></i> Discount Calculator</h1>
+  <div class="sub">click anywhere to type · prominent mode switch · final price last</div>
+
+  <!-- BIG PROMINENT MODE SWITCH -->
+  <div class="mode-switch">
+    <label>
+      <input type="radio" name="mode" value="same" checked> <i class="fas fa-coins"></i> Same currency
+    </label>
+    <label>
+      <input type="radio" name="mode" value="cross"> <i class="fas fa-exchange-alt"></i> Cross currency
+    </label>
+  </div>
+
+  <div id="errorBox" class="error-badge"><i class="fas fa-exclamation-circle"></i> <span id="errorText">Could not fetch rates, using fallback.</span></div>
+
+  <div class="input-grid">
+    <!-- SOURCE CURRENCY -->
+    <div class="field" id="sourceCurrencyField">
+      <label><i class="fas fa-search"></i> source currency</label>
+      <div class="currency-display" id="sourceDisplay" tabindex="0">
+        <span id="sourceSelectedText">USD - US Dollar</span>
+        <i class="fas fa-chevron-down"></i>
+      </div>
+      <div class="currency-dropdown" id="sourceDropdown">
+        <div class="currency-search">
+          <input type="text" id="sourceSearch" placeholder="Type country, currency or code...">
+        </div>
+        <div class="currency-list" id="sourceList"></div>
+      </div>
+      <input type="hidden" id="sourceCurrency" value="USD">
+    </div>
+
+    <!-- AMOUNT -->
+    <div class="field">
+      <label for="amountInput">amount (original price)</label>
+      <input type="number" id="amountInput" value="1000" min="0" step="any">
+    </div>
+
+    <!-- DISCOUNT -->
+    <div class="field">
+      <label for="discountInput">discount %</label>
+      <input type="number" id="discountInput" value="20" min="0" max="100" step="0.1">
+    </div>
+
+    <!-- TAX -->
+    <div class="field">
+      <label for="taxInput">tax % (optional)</label>
+      <input type="number" id="taxInput" value="5" min="0" step="0.1">
+    </div>
+  </div>
+
+  <!-- TARGET CURRENCY (cross mode) -->
+  <div id="targetCurrencyField" class="field target-currency-field">
+    <label><i class="fas fa-search"></i> target currency</label>
+    <div class="currency-display" id="targetDisplay" tabindex="0">
+      <span id="targetSelectedText">PKR - Pakistani Rupee</span>
+      <i class="fas fa-chevron-down"></i>
+    </div>
+    <div class="currency-dropdown" id="targetDropdown">
+      <div class="currency-search">
+        <input type="text" id="targetSearch" placeholder="Type country, currency or code...">
+      </div>
+      <div class="currency-list" id="targetList"></div>
+    </div>
+    <input type="hidden" id="targetCurrency" value="PKR">
+    <div style="font-size:0.8rem; margin-top:0.3rem; color:#4F46E5;" id="rateInfo"></div>
+  </div>
+
+  <div class="results-panel">
+    <div class="results-header">
+      <h3><i class="fas fa-calculator" style="color:#3B82F6;"></i> breakdown</h3>
+      <span class="source-currency-badge" id="sourceCurrencyBadge">USD</span>
+    </div>
+    <div id="sourceResults">
+      <div class="result-item"><span class="result-label">Price before tax (after discount)</span> <span class="result-value" id="priceBeforeTax">800.00 USD</span></div>
+      <div class="result-item"><span class="result-label">Tax amount</span> <span class="result-value" id="taxAmount">40.00 USD</span></div>
+      <div class="result-item"><span class="result-label">Original price + tax</span> <span class="result-value" id="originalPlusTax">1050.00 USD</span></div>
+      <div class="result-item"><span class="result-label">Total savings (discount)</span> <span class="result-value" id="savingsAmount">200.00 USD</span></div>
+      <div class="result-item final-price-item"><span class="result-label">💰 Final price you pay</span> <span class="result-value" id="finalPrice">840.00 USD</span></div>
+    </div>
+    <div id="targetResults" class="target-result" style="display: none;">
+      <div style="font-weight:600; margin-bottom:0.8rem;"><i class="fas fa-arrow-right"></i> in target currency</div>
+      <div class="result-item"><span class="result-label">Price before tax</span> <span class="result-value" id="targetPriceBeforeTax">...</span></div>
+      <div class="result-item"><span class="result-label">Tax amount</span> <span class="result-value" id="targetTaxAmount">...</span></div>
+      <div class="result-item"><span class="result-label">Original+tax</span> <span class="result-value" id="targetOriginalPlusTax">...</span></div>
+      <div class="result-item"><span class="result-label">Savings</span> <span class="result-value" id="targetSavings">...</span></div>
+      <div class="result-item final-price-item"><span class="result-label">💰 Final price</span> <span class="result-value" id="targetFinalPrice">...</span></div>
+    </div>
+  </div>
+
+  <div class="chart-container">
+    <canvas id="discountPieChart"></canvas>
+  </div>
+  <div class="footnote">
+    <i class="fas fa-sync-alt" style="color:#3B82F6;"></i> exchange rates daily · click label or box to focus · subtle halo
+  </div>
+</div>
+
+<script>
+  (function() {
+    const currencies = [
+      { code: "USD", name: "US Dollar" },
+      { code: "PKR", name: "Pakistani Rupee" },
+      { code: "NZD", name: "New Zealand Dollar" },
+      { code: "EUR", name: "Euro" },
+      { code: "GBP", name: "British Pound" },
+      { code: "AED", name: "UAE Dirham" },
+      { code: "AFN", name: "Afghan Afghani" },
+      { code: "ALL", name: "Albanian Lek" },
+      { code: "AMD", name: "Armenian Dram" },
+      { code: "ANG", name: "Netherlands Antillean Guilder" },
+      { code: "AOA", name: "Angolan Kwanza" },
+      { code: "ARS", name: "Argentine Peso" },
+      { code: "AUD", name: "Australian Dollar" },
+      { code: "AWG", name: "Aruban Florin" },
+      { code: "AZN", name: "Azerbaijani Manat" },
+      { code: "BAM", name: "Bosnia-Herzegovina Convertible Mark" },
+      { code: "BBD", name: "Barbadian Dollar" },
+      { code: "BDT", name: "Bangladeshi Taka" },
+      { code: "BGN", name: "Bulgarian Lev" },
+      { code: "BHD", name: "Bahraini Dinar" },
+      { code: "BIF", name: "Burundian Franc" },
+      { code: "BMD", name: "Bermudian Dollar" },
+      { code: "BND", name: "Brunei Dollar" },
+      { code: "BOB", name: "Bolivian Boliviano" },
+      { code: "BRL", name: "Brazilian Real" },
+      { code: "BSD", name: "Bahamian Dollar" },
+      { code: "BTN", name: "Bhutanese Ngultrum" },
+      { code: "BWP", name: "Botswana Pula" },
+      { code: "BYN", name: "Belarusian Ruble" },
+      { code: "BZD", name: "Belize Dollar" },
+      { code: "CAD", name: "Canadian Dollar" },
+      { code: "CDF", name: "Congolese Franc" },
+      { code: "CHF", name: "Swiss Franc" },
+      { code: "CLP", name: "Chilean Peso" },
+      { code: "CNY", name: "Chinese Yuan" },
+      { code: "COP", name: "Colombian Peso" },
+      { code: "CRC", name: "Costa Rican Colón" },
+      { code: "CUP", name: "Cuban Peso" },
+      { code: "CVE", name: "Cape Verdean Escudo" },
+      { code: "CZK", name: "Czech Koruna" },
+      { code: "DJF", name: "Djiboutian Franc" },
+      { code: "DKK", name: "Danish Krone" },
+      { code: "DOP", name: "Dominican Peso" },
+      { code: "DZD", name: "Algerian Dinar" },
+      { code: "EGP", name: "Egyptian Pound" },
+      { code: "ERN", name: "Eritrean Nakfa" },
+      { code: "ETB", name: "Ethiopian Birr" },
+      { code: "FJD", name: "Fijian Dollar" },
+      { code: "FKP", name: "Falkland Islands Pound" },
+      { code: "FOK", name: "Faroese Króna" },
+      { code: "GEL", name: "Georgian Lari" },
+      { code: "GGP", name: "Guernsey Pound" },
+      { code: "GHS", name: "Ghanaian Cedi" },
+      { code: "GIP", name: "Gibraltar Pound" },
+      { code: "GMD", name: "Gambian Dalasi" },
+      { code: "GNF", name: "Guinean Franc" },
+      { code: "GTQ", name: "Guatemalan Quetzal" },
+      { code: "GYD", name: "Guyanese Dollar" },
+      { code: "HKD", name: "Hong Kong Dollar" },
+      { code: "HNL", name: "Honduran Lempira" },
+      { code: "HRK", name: "Croatian Kuna" },
+      { code: "HTG", name: "Haitian Gourde" },
+      { code: "HUF", name: "Hungarian Forint" },
+      { code: "IDR", name: "Indonesian Rupiah" },
+      { code: "ILS", name: "Israeli New Shekel" },
+      { code: "IMP", name: "Isle of Man Pound" },
+      { code: "INR", name: "Indian Rupee" },
+      { code: "IQD", name: "Iraqi Dinar" },
+      { code: "IRR", name: "Iranian Rial" },
+      { code: "ISK", name: "Icelandic Króna" },
+      { code: "JEP", name: "Jersey Pound" },
+      { code: "JMD", name: "Jamaican Dollar" },
+      { code: "JOD", name: "Jordanian Dinar" },
+      { code: "JPY", name: "Japanese Yen" },
+      { code: "KES", name: "Kenyan Shilling" },
+      { code: "KGS", name: "Kyrgyzstani Som" },
+      { code: "KHR", name: "Cambodian Riel" },
+      { code: "KID", name: "Kiribati Dollar" },
+      { code: "KMF", name: "Comorian Franc" },
+      { code: "KRW", name: "South Korean Won" },
+      { code: "KWD", name: "Kuwaiti Dinar" },
+      { code: "KYD", name: "Cayman Islands Dollar" },
+      { code: "KZT", name: "Kazakhstani Tenge" },
+      { code: "LAK", name: "Lao Kip" },
+      { code: "LBP", name: "Lebanese Pound" },
+      { code: "LKR", name: "Sri Lankan Rupee" },
+      { code: "LRD", name: "Liberian Dollar" },
+      { code: "LSL", name: "Lesotho Loti" },
+      { code: "LYD", name: "Libyan Dinar" },
+      { code: "MAD", name: "Moroccan Dirham" },
+      { code: "MDL", name: "Moldovan Leu" },
+      { code: "MGA", name: "Malagasy Ariary" },
+      { code: "MKD", name: "Macedonian Denar" },
+      { code: "MMK", name: "Burmese Kyat" },
+      { code: "MNT", name: "Mongolian Tögrög" },
+      { code: "MOP", name: "Macanese Pataca" },
+      { code: "MRU", name: "Mauritanian Ouguiya" },
+      { code: "MUR", name: "Mauritian Rupee" },
+      { code: "MVR", name: "Maldivian Rufiyaa" },
+      { code: "MWK", name: "Malawian Kwacha" },
+      { code: "MXN", name: "Mexican Peso" },
+      { code: "MYR", name: "Malaysian Ringgit" },
+      { code: "MZN", name: "Mozambican Metical" },
+      { code: "NAD", name: "Namibian Dollar" },
+      { code: "NGN", name: "Nigerian Naira" },
+      { code: "NIO", name: "Nicaraguan Córdoba" },
+      { code: "NOK", name: "Norwegian Krone" },
+      { code: "NPR", name: "Nepalese Rupee" },
+      { code: "OMR", name: "Omani Rial" },
+      { code: "PAB", name: "Panamanian Balboa" },
+      { code: "PEN", name: "Peruvian Sol" },
+      { code: "PGK", name: "Papua New Guinean Kina" },
+      { code: "PHP", name: "Philippine Peso" },
+      { code: "PLN", name: "Polish Złoty" },
+      { code: "PYG", name: "Paraguayan Guaraní" },
+      { code: "QAR", name: "Qatari Riyal" },
+      { code: "RON", name: "Romanian Leu" },
+      { code: "RSD", name: "Serbian Dinar" },
+      { code: "RUB", name: "Russian Ruble" },
+      { code: "RWF", name: "Rwandan Franc" },
+      { code: "SAR", name: "Saudi Riyal" },
+      { code: "SBD", name: "Solomon Islands Dollar" },
+      { code: "SCR", name: "Seychellois Rupee" },
+      { code: "SDG", name: "Sudanese Pound" },
+      { code: "SEK", name: "Swedish Krona" },
+      { code: "SGD", name: "Singapore Dollar" },
+      { code: "SHP", name: "Saint Helena Pound" },
+      { code: "SLL", name: "Sierra Leonean Leone" },
+      { code: "SOS", name: "Somali Shilling" },
+      { code: "SRD", name: "Surinamese Dollar" },
+      { code: "SSP", name: "South Sudanese Pound" },
+      { code: "STN", name: "São Tomé and Príncipe Dobra" },
+      { code: "SYP", name: "Syrian Pound" },
+      { code: "SZL", name: "Eswatini Lilangeni" },
+      { code: "THB", name: "Thai Baht" },
+      { code: "TJS", name: "Tajikistani Somoni" },
+      { code: "TMT", name: "Turkmenistani Manat" },
+      { code: "TND", name: "Tunisian Dinar" },
+      { code: "TOP", name: "Tongan Paʻanga" },
+      { code: "TRY", name: "Turkish Lira" },
+      { code: "TTD", name: "Trinidad and Tobago Dollar" },
+      { code: "TVD", name: "Tuvaluan Dollar" },
+      { code: "TWD", name: "New Taiwan Dollar" },
+      { code: "TZS", name: "Tanzanian Shilling" },
+      { code: "UAH", name: "Ukrainian Hryvnia" },
+      { code: "UGX", name: "Ugandan Shilling" },
+      { code: "UYU", name: "Uruguayan Peso" },
+      { code: "UZS", name: "Uzbekistani Soʻm" },
+      { code: "VES", name: "Venezuelan Bolívar" },
+      { code: "VND", name: "Vietnamese Đồng" },
+      { code: "VUV", name: "Vanuatu Vatu" },
+      { code: "WST", name: "Samoan Tālā" },
+      { code: "XAF", name: "Central African CFA Franc" },
+      { code: "XCD", name: "East Caribbean Dollar" },
+      { code: "XDR", name: "Special Drawing Rights" },
+      { code: "XOF", name: "West African CFA Franc" },
+      { code: "XPF", name: "CFP Franc" },
+      { code: "YER", name: "Yemeni Rial" },
+      { code: "ZAR", name: "South African Rand" },
+      { code: "ZMW", name: "Zambian Kwacha" },
+      { code: "ZWL", name: "Zimbabwean Dollar" }
+    ];
+
+    // ----- DOM elements -----
+    const sourceDisplay = document.getElementById('sourceDisplay');
+    const sourceDropdown = document.getElementById('sourceDropdown');
+    const sourceSearch = document.getElementById('sourceSearch');
+    const sourceList = document.getElementById('sourceList');
+    const sourceHidden = document.getElementById('sourceCurrency');
+    const sourceSelectedText = document.getElementById('sourceSelectedText');
+
+    const targetDisplay = document.getElementById('targetDisplay');
+    const targetDropdown = document.getElementById('targetDropdown');
+    const targetSearch = document.getElementById('targetSearch');
+    const targetList = document.getElementById('targetList');
+    const targetHidden = document.getElementById('targetCurrency');
+    const targetSelectedText = document.getElementById('targetSelectedText');
+
+    const modeRadios = document.querySelectorAll('input[name="mode"]');
+    const targetCurrencyField = document.getElementById('targetCurrencyField');
+    const targetResultsDiv = document.getElementById('targetResults');
+    const amountInput = document.getElementById('amountInput');
+    const discountInput = document.getElementById('discountInput');
+    const taxInput = document.getElementById('taxInput');
+    const rateInfo = document.getElementById('rateInfo');
+    const sourceCurrencyBadge = document.getElementById('sourceCurrencyBadge');
+    const errorBox = document.getElementById('errorBox');
+    const errorText = document.getElementById('errorText');
+
+    const priceBeforeTaxSpan = document.getElementById('priceBeforeTax');
+    const taxAmountSpan = document.getElementById('taxAmount');
+    const finalPriceSpan = document.getElementById('finalPrice');
+    const originalPlusTaxSpan = document.getElementById('originalPlusTax');
+    const savingsAmountSpan = document.getElementById('savingsAmount');
+
+    const targetPriceBeforeTax = document.getElementById('targetPriceBeforeTax');
+    const targetTaxAmount = document.getElementById('targetTaxAmount');
+    const targetFinalPrice = document.getElementById('targetFinalPrice');
+    const targetOriginalPlusTax = document.getElementById('targetOriginalPlusTax');
+    const targetSavings = document.getElementById('targetSavings');
+
+    // ----- render dropdown list -----
+    function renderList(listEl, searchTerm, callback) {
+      const term = searchTerm.toLowerCase();
+      const filtered = currencies.filter(c => 
+        c.code.toLowerCase().includes(term) || 
+        c.name.toLowerCase().includes(term)
+      );
+      listEl.innerHTML = '';
+      filtered.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'currency-item';
+        div.innerHTML = `<span class="code">${c.code}</span> <span class="name">${c.name}</span>`;
+        div.addEventListener('click', () => {
+          callback(c);
+        });
+        listEl.appendChild(div);
+      });
+    }
+
+    renderList(sourceList, '', (c) => {
+      sourceHidden.value = c.code;
+      sourceSelectedText.innerText = `${c.code} - ${c.name}`;
+      sourceDropdown.classList.remove('show');
+      updateAll();
+    });
+
+    renderList(targetList, '', (c) => {
+      targetHidden.value = c.code;
+      targetSelectedText.innerText = `${c.code} - ${c.name}`;
+      targetDropdown.classList.remove('show');
+      updateAll();
+    });
+
+    sourceSearch.addEventListener('input', (e) => {
+      renderList(sourceList, e.target.value, (c) => {
+        sourceHidden.value = c.code;
+        sourceSelectedText.innerText = `${c.code} - ${c.name}`;
+        sourceDropdown.classList.remove('show');
+        updateAll();
+      });
+    });
+
+    targetSearch.addEventListener('input', (e) => {
+      renderList(targetList, e.target.value, (c) => {
+        targetHidden.value = c.code;
+        targetSelectedText.innerText = `${c.code} - ${c.name}`;
+        targetDropdown.classList.remove('show');
+        updateAll();
+      });
+    });
+
+    sourceDisplay.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasShown = sourceDropdown.classList.contains('show');
+      targetDropdown.classList.remove('show');
+      sourceDropdown.classList.toggle('show', !wasShown);
+      if (!wasShown) sourceSearch.focus();
+    });
+
+    targetDisplay.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const wasShown = targetDropdown.classList.contains('show');
+      sourceDropdown.classList.remove('show');
+      targetDropdown.classList.toggle('show', !wasShown);
+      if (!wasShown) targetSearch.focus();
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sourceDisplay.contains(e.target) && !sourceDropdown.contains(e.target)) {
+        sourceDropdown.classList.remove('show');
+      }
+      if (!targetDisplay.contains(e.target) && !targetDropdown.contains(e.target)) {
+        targetDropdown.classList.remove('show');
+      }
+    });
+
+    // ----- exchange rates -----
+    const API_KEY = '4c3bfacba8c86e6cc09b485d';
+    const BASE_URL = `https://v6.exchangerate-api.com/v6/${API_KEY}/latest/USD`;
+
+    let rates = { USD: 1, PKR: 278.5, NZD: 1.65, EUR: 0.92, GBP: 0.79 };
+    let fetching = false;
+
+    async function fetchRates() {
+      if (fetching) return;
+      fetching = true;
+      try {
+        const response = await fetch(BASE_URL);
+        if (!response.ok) throw new Error('Network error');
+        const data = await response.json();
+        if (data.result === 'success') {
+          rates = data.conversion_rates;
+          errorBox.classList.remove('show');
+        } else {
+          throw new Error('API error');
+        }
+      } catch (e) {
+        errorText.innerText = 'Using offline rates (API unavailable)';
+        errorBox.classList.add('show');
+      } finally {
+        fetching = false;
+        updateRateInfo();
+        updateAll();
+      }
+    }
+
+    function updateRateInfo() {
+      const src = sourceHidden.value;
+      const tgt = targetHidden.value;
+      if (src && tgt && rates[src] && rates[tgt]) {
+        const rate = rates[tgt] / rates[src];
+        rateInfo.innerText = `1 ${src} = ${rate.toFixed(4)} ${tgt}`;
+      } else {
+        rateInfo.innerText = '';
+      }
+    }
+
+    function convert(amount, from, to) {
+      if (!rates[from] || !rates[to]) return amount;
+      return amount * (rates[to] / rates[from]);
+    }
+
+    function formatMoney(amount, currency) {
+      return amount.toFixed(2) + ' ' + currency;
+    }
+
+    function updateAll() {
+      const srcCurr = sourceHidden.value;
+      const amount = parseFloat(amountInput.value) || 0;
+      const disc = parseFloat(discountInput.value) || 0;
+      const tax = parseFloat(taxInput.value) || 0;
+
+      const discountValue = amount * disc / 100;
+      const priceAfterDiscount = amount - discountValue;
+      const taxValue = priceAfterDiscount * tax / 100;
+      const finalPrice = priceAfterDiscount + taxValue;
+      const originalPlusTax = amount + taxValue;
+      const savings = discountValue;
+
+      priceBeforeTaxSpan.innerText = formatMoney(priceAfterDiscount, srcCurr);
+      taxAmountSpan.innerText = formatMoney(taxValue, srcCurr);
+      finalPriceSpan.innerText = formatMoney(finalPrice, srcCurr);
+      originalPlusTaxSpan.innerText = formatMoney(originalPlusTax, srcCurr);
+      savingsAmountSpan.innerText = formatMoney(savings, srcCurr);
+      sourceCurrencyBadge.innerText = srcCurr;
+
+      updatePieChart(priceAfterDiscount, taxValue, savings, srcCurr);
+
+      const isCross = document.querySelector('input[name="mode"]:checked').value === 'cross';
+      if (isCross) {
+        targetCurrencyField.classList.add('visible');
+        targetResultsDiv.style.display = 'block';
+        const tgtCurr = targetHidden.value;
+        const priceAfterDiscountTgt = convert(priceAfterDiscount, srcCurr, tgtCurr);
+        const taxValueTgt = convert(taxValue, srcCurr, tgtCurr);
+        const finalPriceTgt = convert(finalPrice, srcCurr, tgtCurr);
+        const originalPlusTaxTgt = convert(originalPlusTax, srcCurr, tgtCurr);
+        const savingsTgt = convert(savings, srcCurr, tgtCurr);
+
+        targetPriceBeforeTax.innerText = formatMoney(priceAfterDiscountTgt, tgtCurr);
+        targetTaxAmount.innerText = formatMoney(taxValueTgt, tgtCurr);
+        targetFinalPrice.innerText = formatMoney(finalPriceTgt, tgtCurr);
+        targetOriginalPlusTax.innerText = formatMoney(originalPlusTaxTgt, tgtCurr);
+        targetSavings.innerText = formatMoney(savingsTgt, tgtCurr);
+      } else {
+        targetCurrencyField.classList.remove('visible');
+        targetResultsDiv.style.display = 'none';
+      }
+      updateRateInfo();
+    }
+
+    let chart;
+    function updatePieChart(priceBeforeTaxVal, taxVal, savingsVal, currency) {
+      const ctx = document.getElementById('discountPieChart').getContext('2d');
+      if (chart) chart.destroy();
+
+      const labels = taxVal > 0 ? ['Price before tax', 'Tax', 'Total savings'] : ['Final price (excl tax)', 'Total savings'];
+      const data = taxVal > 0 ? [priceBeforeTaxVal, taxVal, savingsVal] : [priceBeforeTaxVal + taxVal, savingsVal];
+      const colors = taxVal > 0 ? ['#3B82F6', '#F59E0B', '#10B981'] : ['#3B82F6', '#10B981'];
+
+      chart = new Chart(ctx, {
+        type: 'pie',
+        data: { labels, datasets: [{ data, backgroundColor: colors, borderWidth: 0 }] },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'bottom', labels: { boxWidth: 12 } },
+            tooltip: { callbacks: { label: (ctx) => `${ctx.raw.toFixed(2)} ${currency}` } }
+          }
+        }
+      });
+    }
+
+    [amountInput, discountInput, taxInput].forEach(el => el.addEventListener('input', updateAll));
+    modeRadios.forEach(radio => radio.addEventListener('change', updateAll));
+
+    fetchRates();
+    setTimeout(updateAll, 200);
+  })();
+</script>
+
+<!-- ========== DISCOUNT CALCULATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --discount-bg: #f0f4fa;
+        --discount-card-bg: #ffffff;
+        --discount-text: #1f3a6b;
+        --discount-text-secondary: #475569;
+        --discount-primary: #3f6ac0;
+        --discount-primary-dark: #2b4d9e;
+        --discount-border: #d0def5;
+        --discount-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --discount-radius: 1.2rem;
+        --discount-radius-lg: 1.8rem;
+        --discount-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .discount-content-section {
+        font-family: var(--discount-font);
+        background: var(--discount-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .discount-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--discount-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--discount-shadow);
+        border: 1px solid var(--discount-border);
+        color: var(--discount-text);
+        line-height: 1.7;
+    }
+
+    .discount-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--discount-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .discount-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .discount-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .discount-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--discount-text);
+        border-left: 5px solid var(--discount-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .discount-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--discount-primary-dark);
+    }
+    .discount-content-section .content-card p {
+        color: var(--discount-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .discount-content-section .content-card ul,
+    .discount-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--discount-text-secondary);
+    }
+    .discount-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .discount-content-section .content-card strong {
+        color: var(--discount-text);
+        font-weight: 600;
+    }
+
+    .discount-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .discount-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--discount-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .discount-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .discount-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .discount-content-section .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+    }
+    .discount-content-section .feature-item {
+        background: #f8faff;
+        border-radius: var(--discount-radius);
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e0e8f8;
+        transition: all 0.2s;
+    }
+    .discount-content-section .feature-item:hover {
+        border-color: var(--discount-primary);
+        box-shadow: 0 6px 15px rgba(63,106,192,0.08);
+    }
+    .discount-content-section .feature-item .icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+    .discount-content-section .feature-item h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: var(--discount-text);
+    }
+    .discount-content-section .feature-item p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .discount-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .discount-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--discount-border);
+        border-radius: var(--discount-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .discount-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .discount-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--discount-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .discount-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .discount-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--discount-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .discount-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--discount-primary);
+        color: white;
+    }
+    .discount-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--discount-border);
+        color: var(--discount-text-secondary);
+        font-size: 0.96rem;
+    }
+    .discount-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .discount-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--discount-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--discount-border);
+        text-align: center;
+    }
+    .discount-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .discount-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .discount-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .discount-content-section .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .discount-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="discount-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>💰 Discount Calculator</h2>
+            <p>Instantly calculate discounts, savings, and final prices – perfect for smarter shopping.</p>
+        </div>
+
+        <h2>What Is a Discount Calculator?</h2>
+        <p>A <strong>Discount Calculator</strong> is a practical tool that helps you quickly determine how much money you save on a discounted product and what the final price will be after the discount is applied. Whether you're shopping during a seasonal sale, comparing deals online, or setting prices for a business, the calculator removes the need for manual calculations and provides instant results.</p>
+        <p>Many people find percentage calculations confusing, especially when multiple products or varying discount rates are involved. An <strong>online discount calculator</strong> simplifies the process by automatically calculating the discount amount, total savings, and <strong>price after discount</strong>.</p>
+        <p>This tool is useful for:</p>
+        <ul>
+            <li>Shoppers looking for the best deals</li>
+            <li>Business owners creating promotional offers</li>
+            <li>Students learning percentage calculations</li>
+            <li>Retail employees verifying discounts</li>
+            <li>Anyone who wants to <strong>calculate discount</strong> values accurately and quickly</li>
+        </ul>
+        <p>By entering the original price and the discount percentage or amount, you can immediately see how much you'll pay and how much you'll save.</p>
+
+        <h2>How to Use the Discount Calculator</h2>
+        <p>Using our <strong>Discount Calculator</strong> is simple and only takes a few seconds.</p>
+        <h3>Step 1: Enter the Original Price</h3>
+        <p>Type the item's regular price before any discount is applied.</p>
+        <h3>Step 2: Enter the Discount</h3>
+        <p>You can provide either:</p>
+        <ul>
+            <li>The discount percentage (such as 10%, 25%, or 50%), or</li>
+            <li>The fixed discount amount if your promotion uses a specific value.</li>
+        </ul>
+        <h3>Step 3: View Your Results</h3>
+        <p>The calculator instantly displays:</p>
+        <ul>
+            <li>Discount amount</li>
+            <li>Total savings</li>
+            <li>Final purchase price</li>
+            <li>Price after discount</li>
+        </ul>
+        <p>This makes it easy to compare offers and make informed purchasing decisions.</p>
+
+        <h2>How to Calculate a Discount</h2>
+        <p>Understanding the calculation behind discounts can help you verify promotions and better manage your spending.</p>
+        <h3>Discount Formula</h3>
+        <p><strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong></p>
+        <p><strong>Final Price = Original Price − Discount Amount</strong></p>
+
+        <h3>Example 1: 20% Off a $100 Item</h3>
+        <table class="example-table">
+            <thead><tr><th>Original Price</th><th>Discount</th><th>Savings</th><th>Final Price</th></tr></thead>
+            <tbody><tr><td>$100</td><td>20%</td><td>$20</td><td>$80</td></tr></tbody>
+        </table>
+        <p>Calculation: Discount Amount = 100 × 20 ÷ 100 = $20 · Final Price = $100 − $20 = $80</p>
+
+        <h3>Example 2: 35% Off a $250 Jacket</h3>
+        <table class="example-table">
+            <thead><tr><th>Original Price</th><th>Discount</th><th>Savings</th><th>Final Price</th></tr></thead>
+            <tbody><tr><td>$250</td><td>35%</td><td>$87.50</td><td>$162.50</td></tr></tbody>
+        </table>
+        <p>Calculation: Discount Amount = 250 × 35 ÷ 100 = $87.50 · Final Price = $250 − $87.50 = $162.50</p>
+
+        <h3>Example 3: 15% Off a $60 Book</h3>
+        <table class="example-table">
+            <thead><tr><th>Original Price</th><th>Discount</th><th>Savings</th><th>Final Price</th></tr></thead>
+            <tbody><tr><td>$60</td><td>15%</td><td>$9</td><td>$51</td></tr></tbody>
+        </table>
+        <p>Calculation: Discount Amount = 60 × 15 ÷ 100 = $9 · Final Price = $60 − $9 = $51</p>
+        <p>These examples show how a <strong>discount percentage calculator</strong> can simplify everyday shopping decisions.</p>
+
+        <h2>Benefits of Using Our Discount Calculator</h2>
+        <p>Our calculator is designed to provide fast, accurate, and convenient results. Some key advantages include:</p>
+        <ul>
+            <li>Instant calculations without manual math</li>
+            <li>Reduces calculation errors</li>
+            <li>Easy to use for all experience levels</li>
+            <li>Works for shopping, business, and education</li>
+            <li>Displays both savings and final price</li>
+            <li>Supports percentage-based discounts</li>
+            <li>Accessible from desktop, tablet, and mobile devices</li>
+            <li>Useful for comparing multiple offers</li>
+            <li>Saves time during sales and promotions</li>
+            <li>Completely free to use</li>
+        </ul>
+        <p>Whether you need a <strong>sale price calculator</strong> or a <strong>savings calculator</strong>, the tool helps you make smarter financial decisions.</p>
+
+        <h2>Common Uses of a Discount Calculator</h2>
+        <p>A <strong>Discount Calculator</strong> has many practical applications beyond everyday shopping.</p>
+        <h3>Shopping</h3>
+        <p>Consumers can quickly compare discounts between different stores and products to identify the best value.</p>
+        <h3>Seasonal Sales</h3>
+        <p>During events like holiday promotions, clearance sales, or end-of-season discounts, the calculator helps determine actual savings.</p>
+        <h3>Online Stores</h3>
+        <p>When shopping online, promotions often display percentages instead of final prices. The calculator reveals exactly what you will pay.</p>
+        <h3>Business Pricing</h3>
+        <p>Retailers and business owners can use the tool to verify promotional pricing and calculate customer discounts accurately.</p>
+        <h3>Tax-Free Promotions</h3>
+        <p>Some stores advertise discounts before taxes are applied. The calculator helps estimate promotional pricing before checkout.</p>
+        <h3>Student Exercises</h3>
+        <p>Teachers and students frequently use discount calculations when learning percentages, mathematics, and business concepts.</p>
+
+        <h2>Tips for Saving More Money While Shopping</h2>
+        <ul>
+            <li><strong>Compare Before Buying</strong> – Different stores may offer different discounts on the same product.</li>
+            <li><strong>Check the Original Price</strong> – A large percentage discount is only valuable if the original price is reasonable.</li>
+            <li><strong>Combine Coupons When Allowed</strong> – Some retailers permit stacking coupons with sale prices.</li>
+            <li><strong>Shop During Major Sales</strong> – Holiday events and clearance promotions often provide the best discounts.</li>
+            <li><strong>Create a Budget</strong> – Knowing your spending limit helps prevent impulse purchases.</li>
+            <li><strong>Avoid Buying Unnecessary Items</strong> – A discounted product is only a good deal if you actually need it.</li>
+            <li><strong>Compare Final Prices</strong> – Use the <strong>percentage off calculator</strong> to compare products with different discount rates.</li>
+            <li><strong>Read Promotion Terms</strong> – Certain discounts may have exclusions or minimum purchase requirements.</li>
+            <li><strong>Use Loyalty Programs</strong> – Reward points and membership discounts increase overall savings.</li>
+            <li><strong>Track Your Expenses</strong> – Keeping records helps identify long-term spending habits.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate a discount percentage? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Multiply the original price by the discount percentage and divide by 100. Subtract that amount from the original price.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I find the final price after a discount? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Subtract the calculated discount amount from the original price.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is the discount formula? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p><strong>Discount Amount = Original Price × Discount Percentage ÷ 100</strong><br><strong>Final Price = Original Price − Discount Amount</strong></p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I calculate multiple discounts? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. If discounts are applied one after another, each percentage is calculated on the updated price.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this calculator free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can use the tool without registration or payment.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can businesses use this tool? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. Businesses can use it to verify promotions, calculate sale prices, and plan pricing strategies.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is the result accurate? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, when correct values are entered. The calculator provides mathematically accurate results.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate 20% off? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Multiply the original price by 0.20 (or 20/100) to get the discount, then subtract. For $150, that's a $30 discount → $120.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use it on mobile devices? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. The calculator works smoothly on smartphones, tablets, laptops, and desktop computers.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does it work for any currency? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Calculations are number-based and work with dollars, euros, pounds, rupees, yen, etc.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is a percentage off calculator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A tool that determines the deduction from the original price when a percentage discount is applied.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can this tool be used as a sale price calculator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. It instantly computes the final selling price after discounts and shows total savings.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Shop smarter with confidence</h2>
+            <p>A reliable <strong>Discount Calculator</strong> makes it easy to understand promotions, compare deals, and avoid calculation mistakes. Use it to <strong>calculate discount</strong> values, view the <strong>price after discount</strong>, and make confident financial decisions every day.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.discount-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== DISCOUNT CALCULATOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

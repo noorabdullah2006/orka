@@ -1,0 +1,1543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Image Resizer | Resize JPG, PNG & WebP Online | OrkaTool</title>
+
+<meta name="description" content="Resize JPG, PNG, WebP, and other images online for free with OrkaTool. Change image dimensions by pixels, percentage, or preset social media sizes.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/image/image-resizer">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Resizer | OrkaTool">
+<meta property="og:description" content="Resize images online by pixels, percentage, or social media presets with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/image/image-resizer">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image Resizer | OrkaTool">
+<meta name="twitter:description" content="Resize JPG, PNG, and WebP images online quickly and easily with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Cropper.js -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+
+<!-- JSZip -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- FileSaver.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Resizer",
+  "url": "https://orkatool.com/image/image-resizer",
+  "description": "Resize images online by dimensions, percentage, or preset sizes for free.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background 0.3s;
+    }
+    body.dark {
+      background: #0a0e1a;
+    }
+    .resizer-card {
+      max-width: 1400px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s;
+    }
+    body.dark .resizer-card {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+    }
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+    /* main grid */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* upload area */
+    .upload-box {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 2px dashed #3f6ac0;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    body.dark .upload-box {
+      background: #1f2b40;
+      border-color: #6f95e5;
+    }
+    .upload-box i {
+      font-size: 3.5rem;
+      color: #3f6ac0;
+      margin-bottom: 0.5rem;
+    }
+    .upload-box p {
+      color: #2d405b;
+    }
+    body.dark .upload-box p {
+      color: #c2d2f0;
+    }
+
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      border-radius: 3rem;
+      padding: 0.4rem;
+      margin-bottom: 1.5rem;
+    }
+    body.dark .tab-bar {
+      background: #2d3648;
+    }
+    .tab {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: 0.8rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+    }
+    body.dark .tab {
+      color: #b5c8e0;
+    }
+    .tab.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* Settings panel */
+    .settings-panel {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.8rem;
+      margin-bottom: 1.5rem;
+    }
+    body.dark .settings-panel {
+      background: #1f2b40;
+    }
+    .setting-row {
+      margin-bottom: 2rem;
+    }
+    .setting-label {
+      font-weight: 600;
+      color: #1f3a6b;
+      margin-bottom: 0.8rem;
+      font-size: 1.2rem;
+    }
+    body.dark .setting-label {
+      color: #b6caf0;
+    }
+    .dual-input {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+    .dual-input .input-group {
+      flex: 1;
+    }
+    .dual-input .input-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+      font-size: 1rem;
+      color: #1f3a6b;
+    }
+    .dual-input input {
+      width: 100%;
+      padding: 1rem;
+      border-radius: 1rem;
+      border: 2px solid #d0def5;
+      background: white;
+      font-size: 1.2rem;
+      font-weight: 600;
+    }
+    body.dark .dual-input input {
+      background: #253247;
+      border-color: #4c6390;
+      color: white;
+    }
+    .unit-selector {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      margin-top: 1rem;
+      background: #eef2f6;
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+    }
+    body.dark .unit-selector {
+      background: #2d3648;
+    }
+    .unit-selector label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+    }
+    .unit-selector select {
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      border: 2px solid #d0def5;
+      background: white;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    body.dark .unit-selector select {
+      background: #253247;
+      color: white;
+      border-color: #4c6390;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .preset-buttons {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 1.5rem;
+    }
+    .preset-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 2rem;
+      padding: 0.6rem 1.4rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    body.dark .preset-btn {
+      background: #253247;
+      color: #deeaff;
+      border-color: #6f95e5;
+    }
+    .social-selects {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .social-selects select {
+      flex: 1;
+      padding: 0.8rem;
+      border-radius: 1.5rem;
+      border: 2px solid #d0def5;
+      background: white;
+      font-size: 1rem;
+    }
+    body.dark .social-selects select {
+      background: #253247;
+      color: white;
+    }
+
+    /* Preview area */
+    .preview-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+      margin: 2rem 0;
+    }
+    .preview-card {
+      background: #f5f9ff;
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+    }
+    body.dark .preview-card {
+      background: #1f2b40;
+    }
+    .preview-image {
+      width: 100%;
+      height: 200px;
+      object-fit: contain;
+      background: #dce6f5;
+      border-radius: 1rem;
+    }
+    .preview-info {
+      margin-top: 1rem;
+      font-size: 1rem;
+    }
+    .match-check {
+      color: green;
+      font-weight: 600;
+      margin-left: 0.5rem;
+    }
+
+    /* Crop container */
+    .crop-container {
+      max-height: 400px;
+      overflow: hidden;
+      margin: 1rem 0;
+      display: none;
+      background: #fff;
+      padding: 1rem;
+      border-radius: 2rem;
+    }
+    .crop-container.show {
+      display: block;
+    }
+    #crop-image {
+      max-width: 100%;
+    }
+
+    /* Progress bar */
+    .progress-bar {
+      height: 8px;
+      background: #d4e0f5;
+      border-radius: 10px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #3f6ac0;
+      transition: width 0.2s;
+    }
+
+    .resize-btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 1.2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      margin: 1rem 0;
+    }
+    .resize-btn:hover {
+      background: #2b4d9e;
+    }
+
+    /* Batch list */
+    .batch-list {
+      max-height: 180px;
+      overflow-y: auto;
+      background: #f5f9ff;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      font-size: 1rem;
+    }
+    body.dark .batch-list {
+      background: #1f2b40;
+    }
+    .batch-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.6rem 1rem;
+      border-bottom: 1px solid #d0def5;
+      cursor: pointer;
+    }
+    .batch-item:hover {
+      background: rgba(63, 106, 192, 0.1);
+    }
+
+    /* Rotate buttons */
+    .rotate-group {
+      display: flex;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+    .rotate-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 2rem;
+      padding: 0.6rem 1.2rem;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    body.dark .rotate-btn {
+      background: #253247;
+      color: #deeaff;
+    }
+
+    /* Output format row */
+    .output-row {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem 1.5rem;
+      margin: 1rem 0;
+    }
+    body.dark .output-row {
+      background: #1f2b40;
+    }
+    .output-row label {
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+    }
+    body.dark .output-row label {
+      color: #b6caf0;
+    }
+    .output-row select, .output-row input {
+      padding: 0.6rem 1.2rem;
+      border-radius: 2rem;
+      border: 2px solid #d0def5;
+      font-size: 1rem;
+      background: white;
+    }
+    body.dark .output-row select, body.dark .output-row input {
+      background: #253247;
+      color: white;
+    }
+
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #5e729e;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="resizer-card">
+  <div class="header">
+    <h1><i class="fas fa-expand-alt"></i> Image Resizer</h1>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="lightModeBtn"><i class="fas fa-sun"></i> Light</button>
+      <button class="mode-btn" id="darkModeBtn"><i class="fas fa-moon"></i> Dark</button>
+    </div>
+  </div>
+
+  <!-- Upload Box -->
+  <div class="upload-box" id="uploadBox">
+    <i class="fas fa-cloud-upload-alt"></i>
+    <p><strong>Drag & Drop images here</strong><br>or click to select (JPG, PNG, WEBP, SVG)</p>
+    <p><i class="fas fa-clipboard"></i> Paste from clipboard</p>
+    <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp,image/svg+xml" style="display: none;">
+  </div>
+
+  <!-- Mode Tabs -->
+  <div class="tab-bar" id="tabBar">
+    <button class="tab active" data-mode="size">By Size</button>
+    <button class="tab" data-mode="percentage">As Percentage</button>
+    <button class="tab" data-mode="social">Social Media</button>
+  </div>
+
+  <!-- Settings Panel (dynamic) -->
+  <div class="settings-panel" id="settingsPanel">
+    <!-- filled by JS -->
+  </div>
+
+  <!-- Crop Tool -->
+  <div class="crop-container" id="cropContainer">
+    <img id="crop-image" src="" alt="Crop">
+    <div style="display: flex; gap:1rem; margin-top:1rem;">
+      <button class="btn" id="applyCropBtn" style="background:#3f6ac0; color:white; border:none; padding:0.8rem 2rem; border-radius:2rem;">Apply Crop</button>
+      <button class="btn" id="cancelCropBtn" style="background:#aaa; padding:0.8rem 2rem; border-radius:2rem;">Cancel</button>
+    </div>
+  </div>
+
+  <!-- Preview Grid -->
+  <div class="preview-grid">
+    <div class="preview-card">
+      <h3>Original</h3>
+      <img id="originalPreview" class="preview-image" src="" alt="Original">
+      <div class="preview-info" id="originalInfo"></div>
+    </div>
+    <div class="preview-card">
+      <h3>Resized <span id="matchIndicator" class="match-check"></span></h3>
+      <img id="resizedPreview" class="preview-image" src="" alt="Resized">
+      <div class="preview-info" id="resizedInfo"></div>
+    </div>
+  </div>
+
+  <!-- Extra Tools (Crop, Rotate) -->
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom:1.5rem;">
+    <button class="rotate-btn" id="cropBtn"><i class="fas fa-crop"></i> Crop</button>
+    <div class="rotate-group">
+      <button class="rotate-btn" id="rotateLeft"><i class="fas fa-undo-alt"></i> Left</button>
+      <button class="rotate-btn" id="rotateRight"><i class="fas fa-redo-alt"></i> Right</button>
+      <button class="rotate-btn" id="flipH"><i class="fas fa-arrows-alt-h"></i> Flip H</button>
+      <button class="rotate-btn" id="flipV"><i class="fas fa-arrows-alt-v"></i> Flip V</button>
+    </div>
+  </div>
+
+  <!-- Output Settings -->
+  <div class="output-row">
+    <div>
+      <label>Output Format</label><br>
+      <select id="outputFormat">
+        <option value="original" selected>Original (auto)</option>
+        <option value="jpeg">JPG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WEBP</option>
+      </select>
+    </div>
+    <div style="flex:2;">
+      <label>Quality (<span id="qualityVal">90</span>%)</label>
+      <input type="range" id="qualitySlider" min="1" max="100" value="90">
+    </div>
+  </div>
+
+  <!-- Progress Bar -->
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+
+  <!-- Resize Button -->
+  <button class="resize-btn" id="resizeBtn"><i class="fas fa-magic"></i> Resize Image</button>
+
+  <!-- Download & Batch -->
+  <div style="display: flex; gap: 1rem; flex-wrap: wrap; margin:1.5rem 0;">
+    <button class="btn" id="downloadBtn" style="background:#3f6ac0; color:white; border:none; padding:1rem 2.2rem; border-radius:3rem; font-size:1.2rem;"><i class="fas fa-download"></i> Download</button>
+    <button class="btn" id="downloadAllBtn" style="background:#2d4c9e; color:white; border:none; padding:1rem 2.2rem; border-radius:3rem; font-size:1.2rem;"><i class="fas fa-file-archive"></i> Download All as ZIP</button>
+  </div>
+
+  <!-- Batch List -->
+  <div class="batch-list" id="batchList"></div>
+
+  <div class="footer-note">⚡ Presets: 720p, 1080p, 4K, Square • Crop • Rotate • Batch • Unit: px, mm, cm, inches</div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const uploadBox = document.getElementById('uploadBox');
+    const fileInput = document.getElementById('fileInput');
+    const tabBar = document.getElementById('tabBar');
+    const settingsPanel = document.getElementById('settingsPanel');
+    const originalPreview = document.getElementById('originalPreview');
+    const resizedPreview = document.getElementById('resizedPreview');
+    const originalInfo = document.getElementById('originalInfo');
+    const resizedInfo = document.getElementById('resizedInfo');
+    const matchIndicator = document.getElementById('matchIndicator');
+    const cropContainer = document.getElementById('cropContainer');
+    const cropImage = document.getElementById('crop-image');
+    const applyCropBtn = document.getElementById('applyCropBtn');
+    const cancelCropBtn = document.getElementById('cancelCropBtn');
+    const cropBtn = document.getElementById('cropBtn');
+    const rotateLeft = document.getElementById('rotateLeft');
+    const rotateRight = document.getElementById('rotateRight');
+    const flipH = document.getElementById('flipH');
+    const flipV = document.getElementById('flipV');
+    const outputFormat = document.getElementById('outputFormat');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityVal = document.getElementById('qualityVal');
+    const progressFill = document.getElementById('progressFill');
+    const resizeBtn = document.getElementById('resizeBtn');
+    const downloadBtn = document.getElementById('downloadBtn');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const batchList = document.getElementById('batchList');
+
+    // State
+    let originalFiles = [];
+    let currentFileIndex = 0;
+    let originalImage = null;
+    let originalDimensions = { width: 0, height: 0 };
+    let originalFormat = 'jpeg';
+    let resizedImageData = null;
+    let cropper = null;
+    let rotationAngle = 0;
+    let flipX = false, flipY = false;
+    let currentMode = 'size';
+
+    // Social media presets with specific types per platform
+    const socialPresets = {
+      instagram: {
+        post: [1080, 1080],
+        story: [1080, 1920],
+        profile: [320, 320],
+        reel: [1080, 1920]
+      },
+      facebook: {
+        post: [1200, 630],
+        cover: [820, 312],
+        profile: [170, 170]
+      },
+      youtube: {
+        thumbnail: [1280, 720],
+        banner: [2560, 1440],
+        profile: [800, 800]
+      },
+      tiktok: {
+        video: [1080, 1920],
+        profile: [200, 200]
+      },
+      twitter: {
+        post: [1600, 900],
+        header: [1500, 500],
+        profile: [400, 400]
+      },
+      linkedin: {
+        post: [1200, 627],
+        cover: [1584, 396],
+        profile: [400, 400]
+      }
+    };
+
+    const unitToPixels = { px: 1, mm: 96 / 25.4, cm: 96 / 2.54, inches: 96 };
+
+    initSettingsPanel();
+
+    uploadBox.addEventListener('click', () => fileInput.click());
+    uploadBox.addEventListener('dragover', e => e.preventDefault());
+    uploadBox.addEventListener('drop', e => {
+      e.preventDefault();
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+    document.addEventListener('paste', e => {
+      const items = e.clipboardData.items;
+      for (let item of items) {
+        if (item.type.indexOf('image') !== -1) {
+          handleFiles([item.getAsFile()]);
+        }
+      }
+    });
+
+    tabBar.addEventListener('click', e => {
+      if (e.target.classList.contains('tab')) {
+        document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+        e.target.classList.add('active');
+        currentMode = e.target.dataset.mode;
+        initSettingsPanel();
+      }
+    });
+
+    qualitySlider.addEventListener('input', () => {
+      qualityVal.innerText = qualitySlider.value;
+    });
+
+    function handleFiles(files) {
+      const newFiles = Array.from(files).filter(f => f.type.match(/image\/(jpeg|png|webp|svg\+xml)/));
+      if (newFiles.length === 0) return;
+      originalFiles = newFiles;
+      currentFileIndex = 0;
+      updateBatchList();
+      loadImage(originalFiles[0]);
+    }
+
+    function updateBatchList() {
+      batchList.innerHTML = '';
+      originalFiles.forEach((f, i) => {
+        const div = document.createElement('div');
+        div.className = 'batch-item';
+        div.innerHTML = `<span>${i+1}. ${f.name}</span> <span>${(f.size/1024).toFixed(1)} KB</span>`;
+        div.addEventListener('click', () => {
+          currentFileIndex = i;
+          loadImage(f);
+        });
+        batchList.appendChild(div);
+      });
+    }
+
+    function loadImage(file) {
+      const reader = new FileReader();
+      reader.onload = e => {
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          originalDimensions = { width: img.width, height: img.height };
+          originalPreview.src = e.target.result;
+          const fileSizeKB = (file.size / 1024).toFixed(1);
+          originalInfo.innerText = `${img.width} x ${img.height} | ${fileSizeKB} KB | ${file.type.split('/')[1].toUpperCase()}`;
+          if (file.type === 'image/jpeg') originalFormat = 'jpeg';
+          else if (file.type === 'image/png') originalFormat = 'png';
+          else if (file.type === 'image/webp') originalFormat = 'webp';
+          else originalFormat = 'jpeg';
+          rotationAngle = 0;
+          flipX = false; flipY = false;
+          resizedPreview.src = '';
+          resizedInfo.innerText = '';
+          matchIndicator.innerText = '';
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function initSettingsPanel() {
+      let html = '';
+      if (currentMode === 'size') {
+        html = `
+          <div class="setting-row">
+            <div class="setting-label">Width & Height</div>
+            <div class="dual-input">
+              <div class="input-group">
+                <label>Width</label>
+                <input type="number" id="widthInput" value="" placeholder="auto" step="any">
+              </div>
+              <div class="input-group">
+                <label>Height</label>
+                <input type="number" id="heightInput" value="" placeholder="auto" step="any">
+              </div>
+            </div>
+            <div class="unit-selector">
+              <label>Unit:</label>
+              <select id="unitSelect">
+                <option value="px" selected>Pixels (px)</option>
+                <option value="mm">Millimeters (mm)</option>
+                <option value="cm">Centimeters (cm)</option>
+                <option value="inches">Inches (in)</option>
+              </select>
+            </div>
+            <div class="checkbox-row">
+              <input type="checkbox" id="maintainAspect" checked> <label for="maintainAspect">Maintain Aspect Ratio</label>
+            </div>
+            <div class="preset-buttons">
+              <span class="preset-btn" data-w="720" data-h="480">720p</span>
+              <span class="preset-btn" data-w="1280" data-h="720">720p HD</span>
+              <span class="preset-btn" data-w="1920" data-h="1080">1080p</span>
+              <span class="preset-btn" data-w="3840" data-h="2160">4K</span>
+              <span class="preset-btn" data-w="1080" data-h="1080">Square</span>
+            </div>
+          </div>
+        `;
+      } else if (currentMode === 'percentage') {
+        html = `
+          <div class="setting-row">
+            <div class="setting-label">Resize Percentage: <span id="percentValue">50</span>%</div>
+            <input type="range" id="percentSlider" min="10" max="200" value="50" step="1">
+          </div>
+          <div class="setting-row">
+            <div>New Size: <span id="newSizeDisplay">0 x 0</span></div>
+          </div>
+        `;
+      } else if (currentMode === 'social') {
+        html = `
+          <div class="social-selects">
+            <select id="platformSelect">
+              <option value="instagram">Instagram</option>
+              <option value="facebook">Facebook</option>
+              <option value="youtube">YouTube</option>
+              <option value="tiktok">TikTok</option>
+              <option value="twitter">Twitter (X)</option>
+              <option value="linkedin">LinkedIn</option>
+            </select>
+            <select id="typeSelect">
+              <!-- options will be populated by JS -->
+            </select>
+          </div>
+          <div style="margin-top:1rem;">
+            <p>Recommended: <span id="socialDim">1080 x 1080</span></p>
+          </div>
+        `;
+      }
+      settingsPanel.innerHTML = html;
+      attachSettingsListeners();
+    }
+
+    function attachSettingsListeners() {
+      if (currentMode === 'size') {
+        const widthInput = document.getElementById('widthInput');
+        const heightInput = document.getElementById('heightInput');
+        const maintain = document.getElementById('maintainAspect');
+        const unitSelect = document.getElementById('unitSelect');
+        const presetBtns = document.querySelectorAll('.preset-btn');
+
+        if (originalImage) {
+          widthInput.placeholder = originalDimensions.width;
+          heightInput.placeholder = originalDimensions.height;
+        }
+
+        function updateHeightFromWidth() {
+          if (!maintain.checked || !originalImage) return;
+          const wVal = parseFloat(widthInput.value);
+          if (isNaN(wVal)) return;
+          const aspect = originalDimensions.width / originalDimensions.height;
+          heightInput.value = (wVal / aspect).toFixed(1);
+        }
+
+        function updateWidthFromHeight() {
+          if (!maintain.checked || !originalImage) return;
+          const hVal = parseFloat(heightInput.value);
+          if (isNaN(hVal)) return;
+          const aspect = originalDimensions.width / originalDimensions.height;
+          widthInput.value = (hVal * aspect).toFixed(1);
+        }
+
+        widthInput.addEventListener('input', updateHeightFromWidth);
+        heightInput.addEventListener('input', updateWidthFromHeight);
+
+        presetBtns.forEach(btn => {
+          btn.addEventListener('click', () => {
+            unitSelect.value = 'px';
+            widthInput.value = btn.dataset.w;
+            heightInput.value = btn.dataset.h;
+          });
+        });
+      } else if (currentMode === 'percentage') {
+        const percentSlider = document.getElementById('percentSlider');
+        const percentValue = document.getElementById('percentValue');
+        const newSizeDisplay = document.getElementById('newSizeDisplay');
+
+        percentSlider.addEventListener('input', () => {
+          percentValue.innerText = percentSlider.value;
+          if (originalImage) {
+            const w = Math.round(originalDimensions.width * percentSlider.value / 100);
+            const h = Math.round(originalDimensions.height * percentSlider.value / 100);
+            newSizeDisplay.innerText = `${w} x ${h}`;
+          }
+        });
+        if (originalImage) {
+          const w = Math.round(originalDimensions.width * 50 / 100);
+          const h = Math.round(originalDimensions.height * 50 / 100);
+          newSizeDisplay.innerText = `${w} x ${h}`;
+        }
+      } else if (currentMode === 'social') {
+        const platformSelect = document.getElementById('platformSelect');
+        const typeSelect = document.getElementById('typeSelect');
+        const socialDim = document.getElementById('socialDim');
+
+        function populateTypes() {
+          const platform = platformSelect.value;
+          const types = Object.keys(socialPresets[platform]);
+          typeSelect.innerHTML = '';
+          types.forEach(type => {
+            const option = document.createElement('option');
+            option.value = type;
+            option.textContent = type.charAt(0).toUpperCase() + type.slice(1);
+            typeSelect.appendChild(option);
+          });
+          updateSocialDim();
+        }
+
+        function updateSocialDim() {
+          const platform = platformSelect.value;
+          const type = typeSelect.value;
+          const dim = socialPresets[platform]?.[type] || [1080,1080];
+          socialDim.innerText = dim.join(' x ');
+        }
+
+        platformSelect.addEventListener('change', () => {
+          populateTypes();
+        });
+        typeSelect.addEventListener('change', updateSocialDim);
+
+        populateTypes(); // initial population
+      }
+    }
+
+    async function resizeCurrent() {
+      if (!originalImage) return;
+      let targetWidthPx, targetHeightPx;
+      let expectedDim = null;
+      if (currentMode === 'size') {
+        const widthInput = document.getElementById('widthInput');
+        const heightInput = document.getElementById('heightInput');
+        const unitSelect = document.getElementById('unitSelect');
+        const wVal = parseFloat(widthInput.value);
+        const hVal = parseFloat(heightInput.value);
+        const unit = unitSelect.value;
+        let w = isNaN(wVal) ? originalDimensions.width : wVal;
+        let h = isNaN(hVal) ? originalDimensions.height : hVal;
+        targetWidthPx = Math.round(w * unitToPixels[unit]);
+        targetHeightPx = Math.round(h * unitToPixels[unit]);
+      } else if (currentMode === 'percentage') {
+        const percent = parseInt(document.getElementById('percentSlider')?.value) || 50;
+        targetWidthPx = Math.round(originalDimensions.width * percent / 100);
+        targetHeightPx = Math.round(originalDimensions.height * percent / 100);
+      } else if (currentMode === 'social') {
+        const platform = document.getElementById('platformSelect')?.value;
+        const type = document.getElementById('typeSelect')?.value;
+        const dim = socialPresets[platform]?.[type] || [1080,1080];
+        targetWidthPx = dim[0];
+        targetHeightPx = dim[1];
+        expectedDim = dim;
+      }
+      if (!targetWidthPx || !targetHeightPx) return;
+
+      const transformCanvas = document.createElement('canvas');
+      const transformCtx = transformCanvas.getContext('2d');
+      transformCanvas.width = originalImage.width;
+      transformCanvas.height = originalImage.height;
+      transformCtx.save();
+      transformCtx.translate(originalImage.width/2, originalImage.height/2);
+      transformCtx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+      transformCtx.rotate(rotationAngle * Math.PI / 180);
+      transformCtx.drawImage(originalImage, -originalImage.width/2, -originalImage.height/2);
+      transformCtx.restore();
+
+      const canvas = document.createElement('canvas');
+      canvas.width = targetWidthPx;
+      canvas.height = targetHeightPx;
+      const ctx = canvas.getContext('2d');
+      ctx.drawImage(transformCanvas, 0, 0, targetWidthPx, targetHeightPx);
+
+      let format = outputFormat.value;
+      if (format === 'original') format = originalFormat;
+      const mime = `image/${format === 'jpeg' ? 'jpeg' : format}`;
+      const quality = parseInt(qualitySlider.value) / 100;
+      const dataUrl = canvas.toDataURL(mime, quality);
+      resizedPreview.src = dataUrl;
+      const blob = await (await fetch(dataUrl)).blob();
+      const ext = format === 'jpeg' ? 'jpg' : format;
+      const fileName = `resized_${originalFiles[currentFileIndex].name.replace(/\.[^/.]+$/, '')}.${ext}`;
+      const file = new File([blob], fileName, { type: mime });
+      resizedImageData = { dataUrl, file, width: targetWidthPx, height: targetHeightPx };
+      resizedInfo.innerText = `${targetWidthPx} x ${targetHeightPx} | ${(blob.size/1024).toFixed(1)} KB | ${format.toUpperCase()}`;
+      
+      // Check if matches expected social dimensions
+      if (expectedDim && targetWidthPx === expectedDim[0] && targetHeightPx === expectedDim[1]) {
+        matchIndicator.innerText = '✓ Exact match';
+      } else {
+        matchIndicator.innerText = '';
+      }
+    }
+
+    resizeBtn.addEventListener('click', () => {
+      if (!originalImage) { alert('Upload an image first.'); return; }
+      progressFill.style.width = '50%';
+      setTimeout(() => {
+        resizeCurrent().then(() => {
+          progressFill.style.width = '100%';
+          setTimeout(() => progressFill.style.width = '0%', 500);
+        });
+      }, 100);
+    });
+
+    downloadBtn.addEventListener('click', () => {
+      if (resizedImageData) saveAs(resizedImageData.file, resizedImageData.file.name);
+    });
+
+    downloadAllBtn.addEventListener('click', async () => {
+      if (originalFiles.length === 0) return;
+      const zip = new JSZip();
+      const currentIdx = currentFileIndex;
+      for (let j = 0; j < originalFiles.length; j++) {
+        currentFileIndex = j;
+        await loadImageAsync(originalFiles[j]);
+        await resizeCurrent();
+        if (resizedImageData) zip.file(resizedImageData.file.name, resizedImageData.file);
+      }
+      currentFileIndex = currentIdx;
+      await loadImage(originalFiles[currentIdx]);
+      const content = await zip.generateAsync({ type: 'blob' });
+      saveAs(content, 'resized_images.zip');
+    });
+
+    function loadImageAsync(file) {
+      return new Promise((resolve) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            originalImage = img;
+            originalDimensions = { width: img.width, height: img.height };
+            if (file.type === 'image/jpeg') originalFormat = 'jpeg';
+            else if (file.type === 'image/png') originalFormat = 'png';
+            else if (file.type === 'image/webp') originalFormat = 'webp';
+            else originalFormat = 'jpeg';
+            resolve();
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    cropBtn.addEventListener('click', () => {
+      if (!originalImage) return;
+      cropContainer.classList.add('show');
+      cropImage.src = originalPreview.src;
+      if (cropper) cropper.destroy();
+      cropper = new Cropper(cropImage, { aspectRatio: NaN, viewMode: 1 });
+    });
+
+    applyCropBtn.addEventListener('click', () => {
+      if (!cropper) return;
+      const canvas = cropper.getCroppedCanvas();
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          originalDimensions = { width: img.width, height: img.height };
+          originalPreview.src = url;
+          originalInfo.innerText = `${img.width} x ${img.height} | ${(blob.size/1024).toFixed(1)} KB | PNG`;
+          cropContainer.classList.remove('show');
+          cropper.destroy();
+          cropper = null;
+          resizedPreview.src = '';
+          resizedInfo.innerText = '';
+          matchIndicator.innerText = '';
+        };
+        img.src = url;
+      }, 'image/png');
+    });
+
+    cancelCropBtn.addEventListener('click', () => {
+      cropContainer.classList.remove('show');
+      if (cropper) { cropper.destroy(); cropper = null; }
+    });
+
+    rotateLeft.addEventListener('click', () => { rotationAngle = (rotationAngle - 90) % 360; applyTransform(); });
+    rotateRight.addEventListener('click', () => { rotationAngle = (rotationAngle + 90) % 360; applyTransform(); });
+    flipH.addEventListener('click', () => { flipX = !flipX; applyTransform(); });
+    flipV.addEventListener('click', () => { flipY = !flipY; applyTransform(); });
+
+    function applyTransform() {
+      if (!originalImage) return;
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = originalImage.width;
+      canvas.height = originalImage.height;
+      ctx.save();
+      ctx.translate(canvas.width/2, canvas.height/2);
+      ctx.scale(flipX ? -1 : 1, flipY ? -1 : 1);
+      ctx.rotate(rotationAngle * Math.PI / 180);
+      ctx.drawImage(originalImage, -originalImage.width/2, -originalImage.height/2);
+      ctx.restore();
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const img = new Image();
+        img.onload = () => {
+          originalImage = img;
+          originalDimensions = { width: img.width, height: img.height };
+          originalPreview.src = url;
+          originalInfo.innerText = `${img.width} x ${img.height} | ${(blob.size/1024).toFixed(1)} KB | PNG`;
+          resizedPreview.src = '';
+          resizedInfo.innerText = '';
+          matchIndicator.innerText = '';
+        };
+        img.src = url;
+      }, 'image/png');
+    }
+
+    const lightBtn = document.getElementById('lightModeBtn');
+    const darkBtn = document.getElementById('darkModeBtn');
+    lightBtn.addEventListener('click', () => {
+      document.body.classList.remove('dark');
+      lightBtn.classList.add('active');
+      darkBtn.classList.remove('active');
+    });
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.add('dark');
+      darkBtn.classList.add('active');
+      lightBtn.classList.remove('active');
+    });
+  })();
+</script>
+<!-- ========== FREE IMAGE RESIZER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --resize-bg: #f0f4fa;
+        --resize-card-bg: #ffffff;
+        --resize-text: #1f3a6b;
+        --resize-text-secondary: #475569;
+        --resize-primary: #3f6ac0;
+        --resize-primary-dark: #2b4d9e;
+        --resize-border: #d0def5;
+        --resize-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --resize-radius: 1.2rem;
+        --resize-radius-lg: 1.8rem;
+        --resize-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .resize-content-section {
+        font-family: var(--resize-font);
+        background: var(--resize-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .resize-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--resize-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--resize-shadow);
+        border: 1px solid var(--resize-border);
+        color: var(--resize-text);
+        line-height: 1.7;
+    }
+
+    .resize-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--resize-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .resize-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .resize-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .resize-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--resize-text);
+        border-left: 5px solid var(--resize-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .resize-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--resize-primary-dark);
+    }
+    .resize-content-section .content-card p {
+        color: var(--resize-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .resize-content-section .content-card ul,
+    .resize-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--resize-text-secondary);
+    }
+    .resize-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .resize-content-section .content-card strong {
+        color: var(--resize-text);
+        font-weight: 600;
+    }
+
+    .resize-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .resize-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--resize-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .resize-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .resize-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .resize-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .resize-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--resize-border);
+        border-radius: var(--resize-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .resize-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .resize-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--resize-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .resize-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .resize-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--resize-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .resize-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--resize-primary);
+        color: white;
+    }
+    .resize-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--resize-border);
+        color: var(--resize-text-secondary);
+        font-size: 0.96rem;
+    }
+    .resize-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .resize-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--resize-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--resize-border);
+        text-align: center;
+    }
+    .resize-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .resize-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .resize-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .resize-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="resize-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📐 Free Image Resizer</h2>
+            <p>Resize images for any platform instantly – maintain quality, change dimensions, and optimize visuals without software.</p>
+        </div>
+
+        <p>In today’s digital world, images play a crucial role in communication, branding, and online presence. Whether you are running a website, managing social media, or preparing academic projects, properly sized images make a huge difference in quality and performance. The <strong>Free Image Resizer</strong> from OrkaTool is a simple yet powerful <strong>image resize tool</strong> that helps you quickly adjust image dimensions without losing essential visual clarity.</p>
+        <p>With this tool, you can easily <strong>resize image online</strong>, change dimensions, and optimize visuals for any platform—without installing software or learning complex editing skills.</p>
+
+        <h2>What Is a Free Image Resizer?</h2>
+        <p>A <strong>Free Image Resizer</strong> is an online tool that allows users to change the width and height of an image while maintaining its quality as much as possible. Instead of cropping or manually editing in advanced software, you can simply upload an image and adjust its size in seconds.</p>
+        <p>An <strong>image resizer</strong> is widely used to prepare visuals for websites, social media platforms, emails, blogs, and mobile applications. It ensures your images fit perfectly wherever they are displayed.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Adjusting images for websites and landing pages</li>
+            <li>Creating social media posts and banners</li>
+            <li>Optimizing product images for e-commerce stores</li>
+            <li>Preparing thumbnails for YouTube and blogs</li>
+            <li>Resizing profile pictures for different platforms</li>
+            <li>Reducing image dimensions for email attachments</li>
+        </ul>
+        <p>A modern <strong>online image resizer</strong> like OrkaTool makes this process fast, accessible, and beginner-friendly.</p>
+
+        <h2>How to Use the Free Image Resizer</h2>
+        <p>Using the OrkaTool <strong>image resize tool</strong> is extremely simple and requires no technical knowledge.</p>
+        <ol>
+            <li>Upload your image from your device (JPG, PNG, or other supported formats).</li>
+            <li>Enter custom width and height values or choose from preset sizes.</li>
+            <li>Enable or disable “maintain aspect ratio” depending on your need.</li>
+            <li>Preview the resized image to check quality and dimensions.</li>
+            <li>Click the resize button to process your image.</li>
+            <li>Download the final optimized image instantly.</li>
+        </ol>
+        <p>This process makes it easy to <strong>change image dimensions</strong> without using heavy software like Photoshop.</p>
+
+        <h2>Why Resize Images?</h2>
+        <p>Resizing images is not just about making them smaller or larger—it directly impacts performance, usability, and visual appeal.</p>
+        <ul>
+            <li><strong>Faster Website Loading</strong> – Large images slow down websites. Resizing helps reduce unnecessary dimensions, improving load speed.</li>
+            <li><strong>Better SEO Performance</strong> – Search engines prefer fast-loading pages, and optimized images contribute to better rankings.</li>
+            <li><strong>Social Media Compatibility</strong> – Every platform has specific image requirements. A <strong>photo resizer</strong> ensures your visuals fit perfectly.</li>
+            <li><strong>Reduced File Size</strong> – Smaller dimensions often mean smaller file sizes, saving bandwidth and storage.</li>
+            <li><strong>Improved User Experience</strong> – Properly sized images look clean, professional, and visually balanced.</li>
+            <li><strong>Device Compatibility</strong> – Images must display correctly across mobile phones, tablets, and desktops.</li>
+            <li><strong>Platform Requirements</strong> – Many websites and apps require specific sizes for uploads, banners, and thumbnails.</li>
+        </ul>
+
+        <h2>Features of Our Free Image Resizer</h2>
+        <p>The OrkaTool <strong>Free Image Resizer</strong> is designed for speed, simplicity, and reliability.</p>
+        <ul>
+            <li>✅ Completely free to use</li>
+            <li>✅ Browser-based (no installation required)</li>
+            <li>✅ High-quality image resizing</li>
+            <li>✅ Supports JPG, PNG, and WebP formats</li>
+            <li>✅ Preset size options available</li>
+            <li>✅ Custom dimension control</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Fast processing speed</li>
+            <li>✅ Privacy-focused (no image storage)</li>
+            <li>✅ Beginner-friendly design</li>
+            <li>✅ Works on all modern devices</li>
+            <li>✅ Ideal for personal and professional use</li>
+        </ul>
+
+        <h2>Common Image Sizes You Should Know</h2>
+        <p>Different platforms require different image dimensions. Here are some standard sizes:</p>
+        <table class="example-table">
+            <thead><tr><th>Platform / Use</th><th>Recommended Size</th></tr></thead>
+            <tbody>
+                <tr><td>Instagram Post</td><td>1080 × 1080 px</td></tr>
+                <tr><td>Instagram Story</td><td>1080 × 1920 px</td></tr>
+                <tr><td>YouTube Thumbnail</td><td>1280 × 720 px</td></tr>
+                <tr><td>Facebook Cover</td><td>820 × 312 px</td></tr>
+                <tr><td>Website Hero Image</td><td>1920 × 1080 px</td></tr>
+                <tr><td>Blog Featured Image</td><td>1200 × 628 px</td></tr>
+                <tr><td>Profile Picture</td><td>500 × 500 px (or 1:1)</td></tr>
+            </tbody>
+        </table>
+        <p>Using the correct sizes ensures your content looks sharp and professional across platforms.</p>
+
+        <h2>Resize vs Compress – What’s the Difference?</h2>
+        <p>Many users confuse resizing with compression, but both serve different purposes.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Resize Image</th><th>Compress Image</th></tr></thead>
+            <tbody>
+                <tr><td>Purpose</td><td>Change dimensions (width/height)</td><td>Reduce file size</td></tr>
+                <tr><td>File Size Impact</td><td>May reduce size indirectly</td><td>Directly reduces size</td></tr>
+                <tr><td>Quality Impact</td><td>Depends on scaling</td><td>Slight quality loss possible</td></tr>
+                <tr><td>Use Case</td><td>Fit images for platforms</td><td>Optimize storage and speed</td></tr>
+                <tr><td>Tools Used</td><td>Image resizer tools</td><td>Image compressors</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Simple Explanation:</strong> Resizing changes the shape and dimensions, while compression reduces file size without changing dimensions. Both are often used together for best results.</p>
+
+        <h2>Benefits of Using Proper Image Sizes</h2>
+        <p>Using a proper <strong>image size changer</strong> improves both technical performance and visual design.</p>
+        <ul>
+            <li>Faster page speed and loading time</li>
+            <li>Improved Google search rankings</li>
+            <li>Better mobile responsiveness</li>
+            <li>Professional and clean appearance</li>
+            <li>Higher engagement on social media</li>
+            <li>Reduced bandwidth usage</li>
+            <li>Improved user retention</li>
+            <li>Better conversion rates for websites</li>
+        </ul>
+        <p>Well-optimized images also help websites pass Core Web Vitals metrics.</p>
+
+        <h2>Best Practices for Image Resizing</h2>
+        <p>To get the best results from any <strong>image resize tool</strong>, follow these practices:</p>
+        <ul>
+            <li>Always maintain aspect ratio when needed</li>
+            <li>Avoid stretching or distorting images</li>
+            <li>Use correct resolution for each platform</li>
+            <li>Keep original files as backup</li>
+            <li>Resize before compressing for best quality</li>
+            <li>Choose the correct format (JPG for photos, PNG for transparency, WebP for modern web use)</li>
+            <li>Test image quality after resizing</li>
+        </ul>
+        <p>These practices ensure your images remain sharp and professional.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple resizing can lead to problems if done incorrectly.</p>
+        <ul>
+            <li>Enlarging small images too much (causes blurriness)</li>
+            <li>Ignoring aspect ratio and distorting images</li>
+            <li>Using incorrect sizes for social media platforms</li>
+            <li>Compressing before resizing (reduces quality unnecessarily)</li>
+            <li>Saving multiple low-quality versions of the same image</li>
+            <li>Using oversized images for web pages</li>
+        </ul>
+        <p>Avoiding these mistakes ensures better results and cleaner visuals.</p>
+
+        <h2>Who Can Use a Free Image Resizer?</h2>
+        <p>A <strong>Free Image Resizer</strong> is useful for almost everyone working with digital content.</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, presentations, and projects.</li>
+            <li><strong>Bloggers</strong> – To optimize featured images and blog visuals.</li>
+            <li><strong>Web Developers</strong> – For improving website performance and layout design.</li>
+            <li><strong>Designers</strong> – To quickly adjust layouts and creative assets.</li>
+            <li><strong>Social Media Managers</strong> – For creating platform-specific posts and ads.</li>
+            <li><strong>E-commerce Owners</strong> – To optimize product images for online stores.</li>
+            <li><strong>Businesses</strong> – For marketing materials, banners, and branding.</li>
+            <li><strong>Content Creators</strong> – For thumbnails, reels, and video content.</li>
+            <li><strong>Freelancers</strong> – For client work across multiple platforms.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Image Resizer? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that allows you to change image dimensions (width and height) quickly and easily.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool Free Image Resizer is completely free to use.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can I resize JPG and PNG images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it supports common formats like JPG, PNG, and WebP.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Does resizing reduce quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Not necessarily. Proper resizing maintains quality, but extreme scaling can affect clarity.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Can I resize images for Instagram and YouTube? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can use preset dimensions for all major platforms.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Is online image resizing safe? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, browser-based tools are safe when they do not store user files.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Can I resize multiple images at once? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Some tools support batch resizing, depending on the feature set.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. What is the best image size for websites? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It depends on use case, but common sizes include 1920×1080 for banners and 1200×628 for blog images.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Should I resize before or after compression? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is recommended to resize first, then compress for best quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Does this tool store my images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool processes images securely without storing them.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Resize with confidence</h2>
+            <p>Resizing images is an essential step in creating fast, responsive, and visually appealing digital content. With the OrkaTool <strong>Free Image Resizer</strong>, you can <strong>resize image online</strong>, adjust dimensions, and prepare professional-quality visuals in seconds. Try it today and make your images perfectly sized, optimized, and ready for the web.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.resize-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE IMAGE RESIZER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

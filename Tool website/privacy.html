@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy – OrkaTools | How We Handle Your Data</title>
+<meta name="description" content="OrkaTools Privacy Policy. Learn how we handle your data. We collect no personal information, require no login, and never sell your data.">
+<link rel="canonical" href="https://orkatool.com/privacy.html">
+<meta property="og:title" content="Privacy Policy – OrkaTools">
+<meta property="og:description" content="OrkaTools collects no personal data. No login, no tracking, no data selling. Read our full privacy policy.">
+<meta property="og:url" content="https://orkatool.com/privacy.html">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #4f46e5; --primary-dark: #3730a3; --primary-light: #818cf8;
+  --accent: #06b6d4; --bg: #f8faff; --bg-card: #ffffff; --bg-sub: #f1f5ff;
+  --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+  --header-h: 68px; --radius-lg: 1.25rem; --radius-xl: 1.75rem;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08); --shadow-md: 0 4px 20px rgba(79,70,229,0.10);
+  --shadow-lg: 0 20px 60px rgba(79,70,229,0.15);
+}
+html, body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+header { position: sticky; top: 0; z-index: 200; background: rgba(255,255,255,0.97); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); height: var(--header-h); }
+.header-inner { max-width: 1400px; margin: 0 auto; padding: 0 24px; height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.logo-icon { width: 36px; height: 36px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.logo-text { font-size: 1.35rem; font-weight: 900; letter-spacing: -0.5px; color: var(--text); }
+.logo-text span { color: var(--primary); }
+.btn-primary { display: inline-flex; align-items: center; gap: 6px; background: linear-gradient(135deg, var(--primary), var(--primary-dark)); color: #fff; padding: 9px 20px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; text-decoration: none; transition: all 0.2s; box-shadow: 0 4px 14px rgba(79,70,229,0.35); }
+.btn-primary:hover { transform: translateY(-1px); }
+
+.breadcrumb { max-width: 1400px; margin: 0 auto; padding: 16px 24px 0; font-size: 0.82rem; color: var(--text-muted); }
+.breadcrumb a { color: var(--primary); text-decoration: none; }
+.breadcrumb span { margin: 0 6px; }
+
+.page-hero { text-align: center; padding: 60px 24px 50px; background: linear-gradient(160deg, #f0f4ff 0%, #fafbff 60%, #eef9ff 100%); position: relative; overflow: hidden; }
+.page-hero::before { content: ''; position: absolute; top: -80px; left: 50%; transform: translateX(-50%); width: 700px; height: 400px; background: radial-gradient(ellipse, rgba(79,70,229,0.08) 0%, transparent 70%); pointer-events: none; }
+.hero-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(79,70,229,0.08); color: var(--primary); border: 1px solid rgba(79,70,229,0.2); border-radius: 100px; padding: 5px 14px; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 20px; text-transform: uppercase; }
+.page-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 900; line-height: 1.1; letter-spacing: -1px; margin-bottom: 16px; }
+.gradient-text { background: linear-gradient(135deg, var(--primary), var(--accent)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+.page-hero p { font-size: 1rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+.update-note { display: inline-block; margin-top: 16px; font-size: 0.8rem; color: var(--text-muted); background: var(--bg-sub); padding: 5px 14px; border-radius: 100px; border: 1px solid var(--border); }
+
+/* LAYOUT */
+.policy-wrap { max-width: 800px; margin: 0 auto; padding: 56px 24px 80px; }
+
+/* QUICK SUMMARY */
+.summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 52px; }
+.summary-card { background: var(--bg-card); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 20px 18px; text-align: center; box-shadow: var(--shadow-sm); }
+.summary-card-icon { font-size: 1.8rem; margin-bottom: 8px; display: block; }
+.summary-card-title { font-size: 0.85rem; font-weight: 700; margin-bottom: 4px; }
+.summary-card-desc { font-size: 0.75rem; color: var(--text-muted); line-height: 1.5; }
+
+/* TOC */
+.toc { background: var(--bg-sub); border: 1.5px solid var(--border); border-radius: var(--radius-lg); padding: 24px 28px; margin-bottom: 40px; }
+.toc-title { font-size: 0.8rem; font-weight: 800; text-transform: uppercase; letter-spacing: 1px; color: var(--primary); margin-bottom: 14px; }
+.toc ol { padding-left: 20px; display: flex; flex-direction: column; gap: 8px; }
+.toc ol li a { font-size: 0.88rem; color: var(--text); text-decoration: none; font-weight: 500; transition: color 0.15s; }
+.toc ol li a:hover { color: var(--primary); }
+
+/* POLICY SECTIONS */
+.policy-section { margin-bottom: 44px; scroll-margin-top: 90px; }
+.policy-section h2 { font-size: 1.25rem; font-weight: 800; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 2px solid var(--bg-sub); }
+.policy-section h2 span { font-size: 1.3rem; }
+.policy-section p { font-size: 0.92rem; color: var(--text-muted); line-height: 1.8; margin-bottom: 12px; }
+.policy-section p:last-child { margin-bottom: 0; }
+.policy-section ul { padding-left: 20px; margin: 12px 0; display: flex; flex-direction: column; gap: 8px; }
+.policy-section ul li { font-size: 0.92rem; color: var(--text-muted); line-height: 1.7; }
+.policy-section strong { color: var(--text); font-weight: 700; }
+
+.highlight-box { background: rgba(79,70,229,0.06); border: 1.5px solid rgba(79,70,229,0.15); border-radius: 12px; padding: 18px 20px; margin: 16px 0; }
+.highlight-box p { color: var(--text); font-size: 0.9rem; margin: 0; }
+
+footer { background: #0f172a; color: #94a3b8; padding: 60px 24px 30px; }
+.footer-inner { max-width: 1400px; margin: 0 auto; }
+.footer-top { display: grid; grid-template-columns: 1.5fr repeat(3, 1fr); gap: 48px; padding-bottom: 48px; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.footer-brand p { font-size: 0.85rem; line-height: 1.65; max-width: 240px; color: #64748b; margin-top: 14px; }
+.footer-col-title { font-size: 0.75rem; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: #e2e8f0; margin-bottom: 16px; }
+.footer-links { display: flex; flex-direction: column; gap: 10px; }
+.footer-links a { color: #64748b; text-decoration: none; font-size: 0.85rem; transition: color 0.15s; }
+.footer-links a:hover { color: var(--primary-light); }
+.footer-bottom { padding-top: 28px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+.footer-bottom p { font-size: 0.82rem; color: #475569; }
+.footer-badges { display: flex; gap: 8px; }
+.footer-badge { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 6px; padding: 4px 10px; font-size: 0.72rem; color: #64748b; }
+
+@media (max-width: 640px) {
+  .summary-grid { grid-template-columns: 1fr; }
+  .footer-top { grid-template-columns: 1fr 1fr; gap: 28px; }
+}
+@media (max-width: 480px) { .footer-top { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="/" class="logo">
+      <div class="logo-icon">⚡</div>
+      <span class="logo-text">ORKA<span>TOOLS</span></span>
+    </a>
+    <a href="/" class="btn-primary">🚀 Explore Tools</a>
+  </div>
+</header>
+
+<div class="breadcrumb">
+  <a href="/">Home</a>
+  <span>›</span>
+  Privacy Policy
+</div>
+
+<section class="page-hero">
+  <div class="hero-badge">🔒 Your Privacy</div>
+  <h1>Privacy Policy</h1>
+  <p>We built OrkaTools with privacy in mind. Here's exactly how we handle your data — simply and honestly.</p>
+  <span class="update-note">Last updated: January 2025</span>
+</section>
+
+<div class="policy-wrap">
+
+  <!-- Quick Summary -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <span class="summary-card-icon">🚫</span>
+      <div class="summary-card-title">No Personal Data</div>
+      <div class="summary-card-desc">We do not collect your name, email, or any personal information.</div>
+    </div>
+    <div class="summary-card">
+      <span class="summary-card-icon">🔑</span>
+      <div class="summary-card-title">No Login Required</div>
+      <div class="summary-card-desc">You never need to create an account to use any tool.</div>
+    </div>
+    <div class="summary-card">
+      <span class="summary-card-icon">💰</span>
+      <div class="summary-card-title">No Data Selling</div>
+      <div class="summary-card-desc">We never sell, share, or trade any user data to third parties.</div>
+    </div>
+  </div>
+
+  <!-- Table of Contents -->
+  <div class="toc">
+    <div class="toc-title">Table of Contents</div>
+    <ol>
+      <li><a href="#info-collect">Information We Collect</a></li>
+      <li><a href="#how-use">How We Use Information</a></li>
+      <li><a href="#cookies">Cookies & Local Storage</a></li>
+      <li><a href="#third-party">Third-Party Services</a></li>
+      <li><a href="#data-security">Data Security</a></li>
+      <li><a href="#children">Children's Privacy</a></li>
+      <li><a href="#changes">Changes to This Policy</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <!-- Sections -->
+  <div class="policy-section" id="info-collect">
+    <h2><span>📋</span> 1. Information We Collect</h2>
+    <div class="highlight-box">
+      <p>✅ <strong>Short answer:</strong> We collect almost nothing. OrkaTools tools run entirely in your browser — your data never leaves your device.</p>
+    </div>
+    <p>When you use OrkaTools, we do <strong>not</strong> collect:</p>
+    <ul>
+      <li>Your name, email address, or any contact information</li>
+      <li>The text, files, or data you enter into our tools</li>
+      <li>Account information (we have no accounts)</li>
+      <li>Payment information (all tools are free)</li>
+    </ul>
+    <p>We may automatically collect limited, non-personal technical data such as your browser type, device type, and general geographic region (country level) through standard server logs. This data cannot be used to identify you personally.</p>
+  </div>
+
+  <div class="policy-section" id="how-use">
+    <h2><span>🎯</span> 2. How We Use Information</h2>
+    <p>Any technical data automatically collected is used solely to:</p>
+    <ul>
+      <li>Understand how tools are being used to improve them</li>
+      <li>Monitor site performance and uptime</li>
+      <li>Fix bugs and technical issues</li>
+    </ul>
+    <p>We do not use any data for advertising, profiling, or selling to third parties.</p>
+  </div>
+
+  <div class="policy-section" id="cookies">
+    <h2><span>🍪</span> 3. Cookies & Local Storage</h2>
+    <p>OrkaTools does not use tracking cookies or advertising cookies. Some tools may use your browser's local storage to temporarily remember your preferences (such as recent inputs) — this data stays only in your browser and is never sent to our servers.</p>
+    <p>You can clear this at any time by clearing your browser's cache and local storage.</p>
+  </div>
+
+  <div class="policy-section" id="third-party">
+    <h2><span>🔗</span> 4. Third-Party Services</h2>
+    <p>OrkaTools uses Google Fonts to load typography. This means your browser makes a request to Google's servers when you visit the site. Google's own privacy policy governs this data.</p>
+    <p>We do not use any advertising networks, analytics trackers, or data brokers on this website.</p>
+  </div>
+
+  <div class="policy-section" id="data-security">
+    <h2><span>🛡️</span> 5. Data Security</h2>
+    <p>Since we collect virtually no personal data, there is very little to secure. All pages on OrkaTools are served over HTTPS, ensuring your connection to the site is encrypted.</p>
+    <p>Tool inputs (such as text you type or images you upload) are processed locally in your browser and are not transmitted to or stored on our servers.</p>
+  </div>
+
+  <div class="policy-section" id="children">
+    <h2><span>👶</span> 6. Children's Privacy</h2>
+    <p>OrkaTools is a general-purpose utility website suitable for all ages. We do not knowingly collect any personal information from anyone, including children under the age of 13. Since no personal data is collected, there is no risk of collecting children's data.</p>
+  </div>
+
+  <div class="policy-section" id="changes">
+    <h2><span>🔄</span> 7. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. Any changes will be reflected on this page with an updated date at the top. We encourage you to review this page periodically.</p>
+    <p>Continued use of OrkaTools after any changes constitutes your acceptance of the updated policy.</p>
+  </div>
+
+  <div class="policy-section" id="contact">
+    <h2><span>📬</span> 8. Contact Us</h2>
+    <p>If you have any questions or concerns about this Privacy Policy, please feel free to reach out:</p>
+    <div class="highlight-box">
+      <p>📩 Use our <a href="/contact.html" style="color: var(--primary); font-weight: 600;">Contact Page</a> to send us a message directly.</p>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a href="/" class="logo">
+          <div class="logo-icon">⚡</div>
+          <span class="logo-text" style="color:#fff">ORKA<span style="color:var(--primary-light)">TOOLS</span></span>
+        </a>
+        <p>Free online tools for everyone. No login, no ads, no nonsense.</p>
+      </div>
+      <div>
+        <div class="footer-col-title">Calculators</div>
+        <div class="footer-links">
+          <a href="/calculators/age-calculator">Age Calculator</a>
+          <a href="/calculators/gpa-calculator">GPA Calculator</a>
+          <a href="/calculators/bmi-calculator">BMI Calculator</a>
+          <a href="/calculators/percentage-calculator">Percentage Calculator</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Text & Image</div>
+        <div class="footer-links">
+          <a href="/text/word-counter">Word Counter</a>
+          <a href="/text/case-converter">Case Converter</a>
+          <a href="/image/image-compressor">Image Compressor</a>
+          <a href="/image/image-resizer">Image Resizer</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-col-title">Company</div>
+        <div class="footer-links">
+          <a href="/about.html">About Us</a>
+          <a href="/contact.html">Contact</a>
+          <a href="/privacy.html">Privacy Policy</a>
+          <a href="/terms.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 OrkaTools. Built with ❤️ — Free for everyone, forever.</p>
+      <div class="footer-badges">
+        <div class="footer-badge">🔒 No Login</div>
+        <div class="footer-badge">🆓 Always Free</div>
+        <div class="footer-badge">⚡ Instant</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

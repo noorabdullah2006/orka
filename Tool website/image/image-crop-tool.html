@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Image Crop Tool | Crop JPG, PNG & WebP Online | OrkaTool</title>
+
+<meta name="description" content="Crop images online for free with OrkaTool. Easily crop JPG, PNG, WebP, and other image formats with precise controls and instant preview.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/image/image-crop-tool">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Crop Tool | OrkaTool">
+<meta property="og:description" content="Crop JPG, PNG, WebP, and other images online quickly and easily with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/image/image-crop-tool">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image Crop Tool | OrkaTool">
+<meta name="twitter:description" content="Crop images online for free with OrkaTool's fast and easy Image Crop Tool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Cropper.js -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Crop Tool",
+  "url": "https://orkatool.com/image/image-crop-tool",
+  "description": "Crop JPG, PNG, WebP, and other images online for free.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #3f6ac0;
+      --primary-light: #6d8fd1;
+      --primary-soft: #e8f0fe;
+      --bg: #f5f9ff;
+      --surface: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --border: #dce7f5;
+      --shadow: 0 20px 30px -10px rgba(63,106,192,0.2);
+      --radius-card: 2rem;
+      --radius-box: 1.5rem;
+    }
+
+    body.dark {
+      --primary: #5a7fd0;
+      --primary-light: #7f9fe0;
+      --primary-soft: #1e2b3f;
+      --bg: #121826;
+      --surface: #1e2639;
+      --text: #e2e8f0;
+      --text-light: #a0afc0;
+      --border: #2f3b54;
+      --shadow: 0 20px 30px -10px #0a0f1a;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      transition: background 0.2s, color 0.2s;
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .converter-card {
+      max-width: 1400px;
+      width: 100%;
+      background: var(--surface);
+      border-radius: var(--radius-card);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    /* header */
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+    .card-header h2 {
+      font-size: 1.8rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .card-header h2 i {
+      color: var(--primary);
+    }
+    .theme-toggle {
+      background: var(--primary-soft);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    /* upload area */
+    .upload-area {
+      background: var(--primary-soft);
+      border: 2px dashed var(--primary-light);
+      border-radius: var(--radius-box);
+      padding: 2.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-bottom: 2rem;
+    }
+    .upload-area:hover {
+      background: rgba(63,106,192,0.08);
+      border-color: var(--primary);
+    }
+    .upload-area i {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 1rem;
+    }
+    .upload-area p {
+      color: var(--text-light);
+    }
+    .upload-area small {
+      color: var(--text-light);
+    }
+
+    /* image container for cropping */
+    .crop-container {
+      background: var(--primary-soft);
+      border-radius: var(--radius-box);
+      padding: 1rem;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+      max-height: 500px;
+      overflow: hidden;
+    }
+    .image-wrapper {
+      max-width: 100%;
+      max-height: 450px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    #image-preview {
+      display: block;
+      max-width: 100%;
+      max-height: 450px;
+      margin: 0 auto;
+    }
+
+    /* manual crop controls - top of settings */
+    .manual-crop-section {
+      background: var(--primary-soft);
+      border-radius: var(--radius-box);
+      padding: 1.2rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .manual-crop-title {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: var(--primary);
+    }
+    .manual-crop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+    }
+    .manual-crop-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+    }
+    .manual-crop-item label {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      font-weight: 500;
+    }
+    .manual-crop-item input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 0.5rem;
+      text-align: center;
+      color: var(--text);
+    }
+
+    /* settings panel (grid) */
+    .settings-panel {
+      background: var(--primary-soft);
+      border-radius: var(--radius-box);
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 1.5rem;
+      border: 1px solid var(--border);
+    }
+    .setting-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+    .setting-item label {
+      font-weight: 600;
+      color: var(--text);
+    }
+    .setting-item select,
+    .setting-item input[type="text"],
+    .setting-item input[type="number"] {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 0.6rem 1rem;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .range-value {
+      display: flex;
+      justify-content: space-between;
+    }
+    .button-group {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .icon-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 40px;
+      padding: 0.5rem 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: 0.2s;
+      color: var(--text);
+    }
+    .icon-btn:hover {
+      background: var(--primary-light);
+      color: white;
+    }
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: var(--surface);
+      border-radius: 60px;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+    }
+    .checkbox-item:hover {
+      background: var(--primary-soft);
+    }
+    .checkbox-item input[type="checkbox"] {
+      width: 1.4rem;
+      height: 1.4rem;
+      cursor: pointer;
+      accent-color: var(--primary);
+    }
+    .checkbox-item i {
+      color: var(--primary);
+    }
+
+    /* center action button */
+    .action-center {
+      display: flex;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+    .convert-btn {
+      background: var(--primary);
+      border: none;
+      color: white;
+      padding: 1rem 3rem;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      box-shadow: 0 10px 20px rgba(63,106,192,0.3);
+      transition: 0.2s;
+    }
+    .convert-btn.loading {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+    .convert-btn.loading i {
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+
+    /* output preview section */
+    .preview-converted {
+      background: var(--primary-soft);
+      border-radius: var(--radius-box);
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+      border: 1px solid var(--border);
+    }
+    .output-container {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .output-box {
+      flex: 1;
+      min-width: 200px;
+      text-align: center;
+    }
+    .output-box img, .output-box canvas {
+      max-width: 100%;
+      max-height: 300px;
+      border-radius: 1rem;
+      border: 2px solid var(--primary-light);
+      background: white;
+    }
+
+    /* download buttons */
+    .download-section {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .download-btn {
+      background: var(--primary-light);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 40px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .download-btn:hover {
+      filter: brightness(1.1);
+    }
+
+    @media (max-width: 700px) {
+      body { padding: 1rem; }
+      .settings-panel { grid-template-columns: 1fr; }
+      .output-container { flex-direction: column; }
+      .manual-crop-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="converter-card">
+  <!-- header -->
+  <div class="card-header">
+    <h1><i class="fa-solid fa-crop-simple"></i> Image Crop Tool</h1>
+    <div class="theme-toggle" id="darkModeToggle">
+      <i class="fa-solid fa-moon"></i> <span>Dark</span>
+    </div>
+  </div>
+
+  <!-- upload area -->
+  <div class="upload-area" id="uploadArea">
+    <i class="fa-solid fa-cloud-arrow-up"></i>
+    <p>Drag & drop image here or click to upload</p>
+    <small>Supported: JPG, PNG, WEBP, BMP</small>
+    <input type="file" id="fileInput" accept="image/*" style="display:none;">
+  </div>
+
+  <!-- crop container -->
+  <div class="crop-container">
+    <div class="image-wrapper">
+      <img id="image-preview" src="#" alt="Crop preview" style="display: none;">
+    </div>
+  </div>
+
+  <!-- manual crop controls (top) -->
+  <div class="manual-crop-section">
+    <div class="manual-crop-title"><i class="fa-solid fa-crop"></i> Manual Crop (px)</div>
+    <div class="manual-crop-grid">
+      <div class="manual-crop-item">
+        <label for="cropWidth">Width</label>
+        <input type="number" id="cropWidth" placeholder="Width" step="1">
+      </div>
+      <div class="manual-crop-item">
+        <label for="cropHeight">Height</label>
+        <input type="number" id="cropHeight" placeholder="Height" step="1">
+      </div>
+      <div class="manual-crop-item">
+        <label for="cropX">X</label>
+        <input type="number" id="cropX" placeholder="X" step="1">
+      </div>
+      <div class="manual-crop-item">
+        <label for="cropY">Y</label>
+        <input type="number" id="cropY" placeholder="Y" step="1">
+      </div>
+    </div>
+  </div>
+
+  <!-- settings panel (grid) -->
+  <div class="settings-panel">
+    <div class="setting-item">
+      <label>Aspect Ratio</label>
+      <select id="aspectRatio">
+        <option value="free">Free</option>
+        <option value="1:1">1:1 (Square)</option>
+        <option value="4:3">4:3</option>
+        <option value="16:9">16:9</option>
+        <option value="9:16">9:16 (Instagram Reel)</option>
+        <option value="3:2">3:2</option>
+        <option value="custom">Custom Ratio</option>
+      </select>
+    </div>
+    <!-- custom ratio inputs (hidden initially) -->
+    <div class="setting-item" id="customRatioContainer" style="display: none;">
+      <label>Ratio X</label>
+      <input type="number" id="ratioX" value="1" min="0.1" step="0.1">
+      <label>Ratio Y</label>
+      <input type="number" id="ratioY" value="1" min="0.1" step="0.1">
+    </div>
+
+    <div class="setting-item">
+      <label>Rotation</label>
+      <div class="button-group">
+        <button class="icon-btn" id="rotateLeft"><i class="fa-solid fa-rotate-left"></i> -90°</button>
+        <button class="icon-btn" id="rotateRight"><i class="fa-solid fa-rotate-right"></i> +90°</button>
+        <button class="icon-btn" id="flipH"><i class="fa-solid fa-arrows-left-right"></i> Flip H</button>
+        <button class="icon-btn" id="flipV"><i class="fa-solid fa-arrows-up-down"></i> Flip V</button>
+      </div>
+    </div>
+    <div class="setting-item">
+      <label>Zoom</label>
+      <input type="range" id="zoomRange" min="0.1" max="3" step="0.1" value="1">
+    </div>
+    <div class="setting-item">
+      <label>Output Format</label>
+      <select id="outputFormat">
+        <option value="png">PNG</option>
+        <option value="jpeg">JPG</option>
+        <option value="webp">WEBP</option>
+      </select>
+    </div>
+    <div class="setting-item">
+      <label>Quality</label>
+      <input type="range" id="qualityRange" min="1" max="100" value="90">
+      <span class="range-value"><span id="qualityValue">90</span>%</span>
+    </div>
+    <div class="checkbox-item">
+      <input type="checkbox" id="gridOverlay">
+      <i class="fa-solid fa-border-all"></i> Show Grid
+    </div>
+  </div>
+
+  <!-- social media presets quick buttons (also update dropdown) -->
+  <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 1rem 0;">
+    <button class="icon-btn" data-preset="1:1">📱 Square 1:1</button>
+    <button class="icon-btn" data-preset="9:16">📖 Story 9:16</button>
+    <button class="icon-btn" data-preset="16:9">📺 YouTube 16:9</button>
+    <button class="icon-btn" data-preset="4:3">📸 4:3</button>
+  </div>
+
+  <!-- center action button -->
+  <div class="action-center">
+    <button class="convert-btn" id="cropBtn"><i class="fa-regular fa-crop"></i> Crop Image</button>
+  </div>
+
+  <!-- output preview section -->
+  <div class="preview-converted">
+    <h3 style="margin-bottom:1rem;">📸 Cropped Output</h3>
+    <div class="output-container">
+      <div class="output-box">
+        <h4>Original</h4>
+        <img id="originalPreview" src="#" alt="Original" style="max-width:100%; max-height:200px;">
+      </div>
+      <div class="output-box">
+        <h4>Cropped</h4>
+        <img id="croppedPreview" src="#" alt="Cropped" style="max-width:100%; max-height:200px;">
+      </div>
+    </div>
+  </div>
+
+  <!-- download buttons -->
+  <div class="download-section">
+    <button class="download-btn" id="downloadBtn"><i class="fa-solid fa-download"></i> Download</button>
+    <button class="download-btn" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy Image</button>
+  </div>
+</div>
+
+<script>
+(function() {
+  // DOM elements
+  const uploadArea = document.getElementById('uploadArea');
+  const fileInput = document.getElementById('fileInput');
+  const imagePreview = document.getElementById('image-preview');
+  const darkToggle = document.getElementById('darkModeToggle');
+  const aspectRatioSelect = document.getElementById('aspectRatio');
+  const customRatioContainer = document.getElementById('customRatioContainer');
+  const ratioX = document.getElementById('ratioX');
+  const ratioY = document.getElementById('ratioY');
+  const cropX = document.getElementById('cropX');
+  const cropY = document.getElementById('cropY');
+  const cropWidth = document.getElementById('cropWidth');
+  const cropHeight = document.getElementById('cropHeight');
+  const rotateLeft = document.getElementById('rotateLeft');
+  const rotateRight = document.getElementById('rotateRight');
+  const flipH = document.getElementById('flipH');
+  const flipV = document.getElementById('flipV');
+  const zoomRange = document.getElementById('zoomRange');
+  const outputFormat = document.getElementById('outputFormat');
+  const qualityRange = document.getElementById('qualityRange');
+  const qualityValue = document.getElementById('qualityValue');
+  const gridOverlay = document.getElementById('gridOverlay');
+  const cropBtn = document.getElementById('cropBtn');
+  const originalPreview = document.getElementById('originalPreview');
+  const croppedPreview = document.getElementById('croppedPreview');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const presetButtons = document.querySelectorAll('[data-preset]');
+
+  let cropper = null;
+  let currentImage = null;
+  let isUpdatingManual = false; // prevent loop
+
+  // Show/hide custom ratio inputs
+  aspectRatioSelect.addEventListener('change', () => {
+    if (aspectRatioSelect.value === 'custom') {
+      customRatioContainer.style.display = 'block';
+      applyCustomRatio();
+    } else {
+      customRatioContainer.style.display = 'none';
+      applyAspectRatio();
+    }
+  });
+
+  function applyCustomRatio() {
+    const x = parseFloat(ratioX.value) || 1;
+    const y = parseFloat(ratioY.value) || 1;
+    if (cropper && x > 0 && y > 0) {
+      cropper.setAspectRatio(x / y);
+    }
+  }
+
+  ratioX.addEventListener('input', applyCustomRatio);
+  ratioY.addEventListener('input', applyCustomRatio);
+
+  function applyAspectRatio() {
+    if (!cropper) return;
+    const val = aspectRatioSelect.value;
+    if (val === 'free') {
+      cropper.setAspectRatio(NaN);
+    } else if (val !== 'custom') {
+      const parts = val.split(':');
+      const num = parseFloat(parts[0]) / parseFloat(parts[1]);
+      cropper.setAspectRatio(num);
+    }
+  }
+
+  // Initialize cropper after image loads
+  function initCropper(src) {
+    if (cropper) cropper.destroy();
+    imagePreview.src = src;
+    imagePreview.style.display = 'block';
+    cropper = new Cropper(imagePreview, {
+      viewMode: 1,
+      dragMode: 'move',
+      autoCropArea: 1,
+      cropBoxMovable: true,
+      cropBoxResizable: true,
+      zoomable: true,
+      scalable: true,
+      rotatable: true,
+      responsive: true,
+      checkCrossOrigin: false,
+      crop: function(event) {
+        if (!isUpdatingManual) {
+          // Update manual inputs with current crop box data
+          cropX.value = Math.round(event.detail.x);
+          cropY.value = Math.round(event.detail.y);
+          cropWidth.value = Math.round(event.detail.width);
+          cropHeight.value = Math.round(event.detail.height);
+        }
+      }
+    });
+    // set initial aspect ratio
+    applyAspectRatio();
+    // set zoom
+    cropper.zoomTo(parseFloat(zoomRange.value));
+    // set grid
+    cropper.options.guides = gridOverlay.checked;
+    cropper.options.grid = gridOverlay.checked;
+    // show original
+    originalPreview.src = src;
+  }
+
+  // Manual crop inputs update
+  function updateCropBox() {
+    if (!cropper) return;
+    const x = parseFloat(cropX.value);
+    const y = parseFloat(cropY.value);
+    const w = parseFloat(cropWidth.value);
+    const h = parseFloat(cropHeight.value);
+    if (!isNaN(x) && !isNaN(y) && !isNaN(w) && !isNaN(h) && w > 0 && h > 0) {
+      isUpdatingManual = true;
+      cropper.setData({ x, y, width: w, height: h });
+      isUpdatingManual = false;
+    }
+  }
+
+  cropX.addEventListener('input', updateCropBox);
+  cropY.addEventListener('input', updateCropBox);
+  cropWidth.addEventListener('input', updateCropBox);
+  cropHeight.addEventListener('input', updateCropBox);
+
+  // Upload handling
+  uploadArea.addEventListener('click', () => fileInput.click());
+  uploadArea.addEventListener('dragover', (e) => e.preventDefault());
+  uploadArea.addEventListener('drop', (e) => {
+    e.preventDefault();
+    const file = e.dataTransfer.files[0];
+    if (file && file.type.startsWith('image/')) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        initCropper(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        initCropper(ev.target.result);
+      };
+      reader.readAsDataURL(file);
+    }
+  });
+
+  // Preset buttons
+  presetButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const preset = btn.dataset.preset;
+      aspectRatioSelect.value = preset;
+      // hide custom container if visible
+      customRatioContainer.style.display = 'none';
+      applyAspectRatio();
+    });
+  });
+
+  // Rotation
+  rotateLeft.addEventListener('click', () => cropper?.rotate(-90));
+  rotateRight.addEventListener('click', () => cropper?.rotate(90));
+  flipH.addEventListener('click', () => cropper?.scaleX(-(cropper.getData().scaleX || 1)));
+  flipV.addEventListener('click', () => cropper?.scaleY(-(cropper.getData().scaleY || 1)));
+
+  // Zoom
+  zoomRange.addEventListener('input', (e) => {
+    const zoom = parseFloat(e.target.value);
+    cropper?.zoomTo(zoom);
+  });
+
+  // Quality display
+  qualityRange.addEventListener('input', () => {
+    qualityValue.textContent = qualityRange.value;
+  });
+
+  // Grid overlay
+  gridOverlay.addEventListener('change', (e) => {
+    if (cropper) {
+      cropper.options.guides = e.target.checked;
+      cropper.options.grid = e.target.checked;
+    }
+  });
+
+  // Crop button: generate output and display
+  cropBtn.addEventListener('click', () => {
+    if (!cropper) {
+      alert('Please upload an image first.');
+      return;
+    }
+    cropBtn.classList.add('loading');
+    cropBtn.innerHTML = '<i class="fa-solid fa-spinner"></i> Cropping...';
+
+    // Get cropped canvas
+    const canvas = cropper.getCroppedCanvas({
+      width: parseInt(cropWidth.value) || undefined,
+      height: parseInt(cropHeight.value) || undefined,
+      fillColor: '#fff',
+      imageSmoothingEnabled: true,
+      imageSmoothingQuality: 'high'
+    });
+
+    const format = outputFormat.value;
+    const quality = qualityRange.value / 100;
+
+    canvas.toBlob((blob) => {
+      const url = URL.createObjectURL(blob);
+      croppedPreview.src = url;
+      currentImage = blob;
+      cropBtn.classList.remove('loading');
+      cropBtn.innerHTML = '<i class="fa-regular fa-crop"></i> Crop Image';
+    }, `image/${format}`, quality);
+  });
+
+  // Download
+  downloadBtn.addEventListener('click', () => {
+    if (!currentImage) {
+      alert('Crop an image first.');
+      return;
+    }
+    const url = URL.createObjectURL(currentImage);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `cropped.${outputFormat.value}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Copy (using clipboard API)
+  copyBtn.addEventListener('click', async () => {
+    if (!currentImage) {
+      alert('Crop an image first.');
+      return;
+    }
+    try {
+      await navigator.clipboard.write([
+        new ClipboardItem({
+          [currentImage.type]: currentImage
+        })
+      ]);
+      alert('Image copied to clipboard!');
+    } catch (err) {
+      alert('Failed to copy image.');
+    }
+  });
+
+  // Dark mode
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Hide image preview initially
+  imagePreview.style.display = 'none';
+})();
+</script>
+<!-- ========== FREE IMAGE CROP TOOL CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --crop-bg: #f0f4fa;
+        --crop-card-bg: #ffffff;
+        --crop-text: #1f3a6b;
+        --crop-text-secondary: #475569;
+        --crop-primary: #3f6ac0;
+        --crop-primary-dark: #2b4d9e;
+        --crop-border: #d0def5;
+        --crop-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --crop-radius: 1.2rem;
+        --crop-radius-lg: 1.8rem;
+        --crop-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .crop-content-section {
+        font-family: var(--crop-font);
+        background: var(--crop-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .crop-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--crop-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--crop-shadow);
+        border: 1px solid var(--crop-border);
+        color: var(--crop-text);
+        line-height: 1.7;
+    }
+
+    .crop-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--crop-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .crop-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .crop-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .crop-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--crop-text);
+        border-left: 5px solid var(--crop-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .crop-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--crop-primary-dark);
+    }
+    .crop-content-section .content-card p {
+        color: var(--crop-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .crop-content-section .content-card ul,
+    .crop-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--crop-text-secondary);
+    }
+    .crop-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .crop-content-section .content-card strong {
+        color: var(--crop-text);
+        font-weight: 600;
+    }
+
+    .crop-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .crop-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--crop-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .crop-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .crop-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .crop-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .crop-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--crop-border);
+        border-radius: var(--crop-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .crop-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .crop-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--crop-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .crop-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .crop-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--crop-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .crop-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--crop-primary);
+        color: white;
+    }
+    .crop-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--crop-border);
+        color: var(--crop-text-secondary);
+        font-size: 0.96rem;
+    }
+    .crop-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .crop-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--crop-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--crop-border);
+        text-align: center;
+    }
+    .crop-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .crop-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .crop-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .crop-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="crop-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>✂️ Free Image Crop Tool</h2>
+            <p>Crop and refine your images instantly – remove distractions, adjust composition, and prepare perfect visuals for any platform.</p>
+        </div>
+
+        <p>Cropping an image is one of the quickest ways to improve its appearance, remove distractions, and make it suitable for different platforms. The <strong>Free Image Crop Tool</strong> from OrkaTool lets you trim unwanted areas from your photos while preserving quality, making it easy to prepare images for websites, social media, presentations, online stores, and personal projects.</p>
+        <p>Whether you want to <strong>crop image online</strong>, create a square profile picture, or resize a banner for your website, this browser-based <strong>image crop tool</strong> offers a fast and convenient solution without requiring software installation.</p>
+
+        <h2>What Is a Free Image Crop Tool?</h2>
+        <p>A <strong>Free Image Crop Tool</strong> is an online utility that allows users to remove unwanted portions of an image while keeping the most important content. Instead of changing the entire image, cropping focuses on selecting a specific area and discarding the rest.</p>
+        <p>People use an <strong>image cropper</strong> for many reasons, including:</p>
+        <ul>
+            <li>Removing distracting backgrounds</li>
+            <li>Improving image composition</li>
+            <li>Creating thumbnails</li>
+            <li>Preparing social media posts</li>
+            <li>Making profile pictures</li>
+            <li>Meeting website size requirements</li>
+            <li>Enhancing product photos</li>
+        </ul>
+        <p>Unlike complex editing software, an <strong>online image crop tool</strong> provides a simple interface that works directly in your browser.</p>
+
+        <h2>How to Use the Free Image Crop Tool</h2>
+        <p>Using OrkaTool's <strong>Free Image Crop Tool</strong> is simple:</p>
+        <ol>
+            <li>Upload your JPG, PNG, or other supported image.</li>
+            <li>Select the area you want to keep.</li>
+            <li>Choose a preset aspect ratio or use freeform cropping.</li>
+            <li>Adjust the selection until you're satisfied.</li>
+            <li>Apply the crop.</li>
+            <li>Download the edited image instantly.</li>
+        </ol>
+        <p>No advanced editing experience is required.</p>
+
+        <h2>Why Crop Images?</h2>
+        <p>Cropping helps improve both appearance and usability.</p>
+        <h3>Remove Unwanted Objects</h3>
+        <p>Eliminate unnecessary backgrounds, empty space, or distracting elements.</p>
+        <h3>Focus on the Main Subject</h3>
+        <p>Direct attention toward the most important part of the image.</p>
+        <h3>Optimize for Social Media</h3>
+        <p>Different platforms require different dimensions, making cropping essential before posting.</p>
+        <h3>Meet Website Requirements</h3>
+        <p>Many websites require banners, thumbnails, or profile images with specific proportions.</p>
+        <h3>Create Better Presentations</h3>
+        <p>Well-cropped visuals make slides and documents look cleaner and more professional.</p>
+        <h3>Improve Visual Storytelling</h3>
+        <p>By removing unnecessary elements, viewers can better understand the intended message.</p>
+
+        <h2>Features of Our Free Image Crop Tool</h2>
+        <p>Our tool is designed for speed, convenience, and ease of use.</p>
+        <ul>
+            <li>✅ Completely free</li>
+            <li>✅ Browser-based operation</li>
+            <li>✅ No software installation required</li>
+            <li>✅ High-quality output</li>
+            <li>✅ Fast processing</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Supports common image formats</li>
+            <li>✅ Custom crop area selection</li>
+            <li>✅ Preset aspect ratios</li>
+            <li>✅ Privacy-focused processing</li>
+            <li>✅ Beginner-friendly controls</li>
+            <li>✅ Suitable for professional workflows</li>
+        </ul>
+
+        <h2>Common Aspect Ratios and Their Uses</h2>
+        <table class="example-table">
+            <thead><tr><th>Aspect Ratio</th><th>Typical Use</th><th>Advantages</th></tr></thead>
+            <tbody>
+                <tr><td><strong>1:1</strong></td><td>Instagram posts, profile pictures</td><td>Perfect square layout</td></tr>
+                <tr><td><strong>4:3</strong></td><td>Presentations, digital cameras</td><td>Balanced proportions</td></tr>
+                <tr><td><strong>16:9</strong></td><td>YouTube thumbnails, widescreen banners</td><td>Great for videos and websites</td></tr>
+                <tr><td><strong>3:2</strong></td><td>Photography</td><td>Natural camera ratio</td></tr>
+                <tr><td><strong>9:16</strong></td><td>Stories, Shorts, Reels</td><td>Vertical mobile viewing</td></tr>
+                <tr><td><strong>Custom</strong></td><td>Special design projects</td><td>Full flexibility</td></tr>
+            </tbody>
+        </table>
+        <p>Choosing the right ratio ensures your images display properly across different platforms.</p>
+
+        <h2>Practical Cropping Examples</h2>
+        <h3>Instagram</h3>
+        <p>Square (1:1) crops are ideal for standard feed posts, while vertical crops work well for Stories and Reels.</p>
+        <h3>YouTube</h3>
+        <p>Creators often crop images to 16:9 for thumbnails, ensuring they display correctly across devices.</p>
+        <h3>Facebook</h3>
+        <p>Cover photos and posts benefit from carefully selected crops that emphasize key subjects.</p>
+        <h3>LinkedIn</h3>
+        <p>Professional headshots should be cropped closely around the face while maintaining clean composition.</p>
+        <h3>Website Banners</h3>
+        <p>Wide panoramic crops help create attractive hero sections without unnecessary distractions.</p>
+
+        <h2>Benefits of Cropping Images Before Sharing</h2>
+        <p>Using a <strong>photo crop tool</strong> before publishing offers several advantages:</p>
+        <ul>
+            <li>Better visual appeal</li>
+            <li>Improved user engagement</li>
+            <li>Consistent branding</li>
+            <li>Cleaner composition</li>
+            <li>Faster page loading when combined with optimization</li>
+            <li>Better fit for platform requirements</li>
+            <li>Professional presentation</li>
+            <li>Enhanced readability for text overlays</li>
+        </ul>
+
+        <h2>Best Practices for Cropping Images</h2>
+        <p>For the best results:</p>
+        <ul>
+            <li>Keep the main subject clearly visible.</li>
+            <li>Avoid cutting off important details.</li>
+            <li>Preserve sufficient image resolution.</li>
+            <li>Use appropriate aspect ratios for each platform.</li>
+            <li>Preview the final crop before saving.</li>
+            <li>Leave enough space for captions or design elements when necessary.</li>
+            <li>Consider how the image will appear on mobile devices.</li>
+        </ul>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple cropping can lead to problems if done incorrectly.</p>
+        <h3>Cropping Too Aggressively</h3>
+        <p>Removing too much of the image may eliminate important context.</p>
+        <h3>Ignoring Resolution</h3>
+        <p>Small cropped sections may become blurry when enlarged.</p>
+        <h3>Distorting Proportions</h3>
+        <p>Stretching images instead of properly cropping them can reduce quality.</p>
+        <h3>Cutting Off Important Elements</h3>
+        <p>Faces, products, or text should remain fully visible.</p>
+        <h3>Choosing the Wrong Aspect Ratio</h3>
+        <p>A format suitable for one platform may not work well on another.</p>
+        <h3>Saving Low-Quality Outputs</h3>
+        <p>Export images using appropriate quality settings whenever possible.</p>
+
+        <h2>Who Can Benefit from an Image Crop Tool?</h2>
+        <ul>
+            <li><strong>Photographers</strong> – Improve framing and remove distractions before sharing portfolios.</li>
+            <li><strong>Bloggers</strong> – Prepare featured images and article illustrations.</li>
+            <li><strong>Students</strong> – Create polished visuals for assignments and presentations.</li>
+            <li><strong>Graphic Designers</strong> – Quickly adjust layouts for multiple projects.</li>
+            <li><strong>E-commerce Sellers</strong> – Crop product photos to highlight merchandise clearly.</li>
+            <li><strong>Social Media Creators</strong> – Produce platform-specific images for Instagram, Facebook, LinkedIn, TikTok, and more.</li>
+            <li><strong>Businesses</strong> – Create banners, advertisements, and marketing materials.</li>
+            <li><strong>Web Developers</strong> – Optimize hero images and thumbnails for responsive websites.</li>
+            <li><strong>Digital Marketers</strong> – Produce campaign visuals tailored to different advertising platforms.</li>
+        </ul>
+
+        <h2>Why Proper Cropping Improves Website Performance</h2>
+        <p>Well-cropped images often have smaller dimensions than oversized originals, reducing unnecessary pixels and making pages load more efficiently.</p>
+        <p>Benefits include:</p>
+        <ul>
+            <li>Faster page rendering</li>
+            <li>Lower bandwidth usage</li>
+            <li>Better mobile performance</li>
+            <li>Improved user experience</li>
+            <li>Easier content management</li>
+            <li>Potential SEO advantages from faster-loading pages</li>
+        </ul>
+        <p>When combined with image compression, thoughtful cropping can significantly improve website performance.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Image Crop Tool? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online utility that allows you to remove unwanted portions of an image while preserving the section you want to keep.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool's Free Image Crop Tool can be used without payment.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can I crop JPG and PNG images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Most modern crop tools support common formats such as JPG and PNG.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Does cropping reduce image quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Cropping itself removes parts of an image but does not necessarily reduce the quality of the remaining portion. Export settings may affect final quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Can I crop images on my phone? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. A browser-based crop tool works on desktops, tablets, and smartphones.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Are uploaded images stored? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Browser-based tools often process images locally or temporarily. Review the tool's privacy policy for implementation details.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Can I choose custom crop sizes? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Many image croppers allow both preset aspect ratios and custom selections.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. What is the best aspect ratio for social media? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It depends on the platform. Square (1:1), portrait (4:5), vertical (9:16), and widescreen (16:9) are among the most commonly used.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Can I crop multiple images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Some crop tools provide batch processing, while others process one image at a time.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Is online image cropping secure? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Using reputable browser-based tools and avoiding uploads of sensitive images can help protect your privacy.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Crop smarter, present better</h2>
+            <p>Cropping is one of the simplest yet most effective ways to improve photos for websites, social media, presentations, online stores, and personal projects. With OrkaTool's <strong>Free Image Crop Tool</strong>, you can crop images quickly, choose the perfect aspect ratio, and create professional-looking visuals without complicated software. Try it today and make every image cleaner, sharper, and ready to share.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.crop-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE IMAGE CROP TOOL CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

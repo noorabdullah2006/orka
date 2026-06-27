@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>🚧 Under Construction – New Tools Coming Soon</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #1e2b3a 0%, #0f1a24 100%);
+            font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+            color: #fff;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        .construction-icon {
+            font-size: 4rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3));
+        }
+        h1 {
+            font-size: 2.5rem;
+            background: linear-gradient(135deg, #ffb347, #ff6b6b);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+        }
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+        }
+
+        /* progress card */
+        .progress-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1rem 1.5rem;
+            max-width: 400px;
+            margin: 0 auto 2rem auto;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .progress-bar-bg {
+            background: rgba(0,0,0,0.4);
+            border-radius: 1rem;
+            height: 12px;
+            margin: 0.5rem 0;
+            overflow: hidden;
+        }
+        .progress-fill {
+            width: 45%;
+            height: 100%;
+            background: linear-gradient(90deg, #ffb347, #ff6b6b);
+            border-radius: 1rem;
+            transition: width 0.5s;
+        }
+
+        /* roadmap / tool teaser */
+        .roadmap {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        .tools-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        .tool-tag {
+            background: rgba(0,0,0,0.4);
+            border-radius: 2rem;
+            padding: 0.4rem 1rem;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        /* games grid */
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        .game-card {
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            padding: 1.2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.2s;
+        }
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        .game-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 0.8rem;
+            border-bottom: 2px solid #ffb347;
+            display: inline-block;
+            padding-bottom: 4px;
+        }
+        /* puzzle */
+        .puzzle-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 4px;
+            background: rgba(0,0,0,0.3);
+            padding: 8px;
+            border-radius: 12px;
+            margin: 10px 0;
+        }
+        .puzzle-tile {
+            aspect-ratio: 1;
+            background: #ffb347;
+            color: #1e2b3a;
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.1s;
+        }
+        .puzzle-tile.empty {
+            background: rgba(255,255,255,0.2);
+            cursor: default;
+        }
+        /* trivia */
+        .trivia-options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin: 10px 0;
+        }
+        .trivia-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            padding: 8px;
+            border-radius: 2rem;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .trivia-btn:hover {
+            background: #ffb347;
+            color: #1e2b3a;
+        }
+        /* click game */
+        .click-game-area {
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            height: 150px;
+            position: relative;
+            overflow: hidden;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+        .floating-item {
+            position: absolute;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.05s linear;
+            user-select: none;
+        }
+        .score-board {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+        .leaderboard {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            background: rgba(0,0,0,0.3);
+            border-radius: 1rem;
+            padding: 6px;
+        }
+        .btn-game {
+            background: #ffb347;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 2rem;
+            margin-top: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        /* subscription */
+        .subscribe-area {
+            text-align: center;
+            margin: 2rem 0;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 2rem;
+            padding: 1.5rem;
+        }
+        .email-input {
+            padding: 10px 20px;
+            border-radius: 3rem;
+            border: none;
+            width: 280px;
+            max-width: 80%;
+            margin-right: 10px;
+            font-size: 1rem;
+        }
+        .fun-fact {
+            background: rgba(0,0,0,0.3);
+            border-radius: 2rem;
+            padding: 0.8rem;
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        .logo-egg {
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .logo-egg:active {
+            transform: scale(0.95);
+        }
+        .hidden-message {
+            background: #ffb347;
+            color: #1e2b3a;
+            padding: 5px 12px;
+            border-radius: 2rem;
+            display: inline-block;
+            margin-top: 5px;
+            font-size: 0.8rem;
+        }
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            opacity: 0.7;
+            font-size: 0.8rem;
+        }
+        @media (max-width: 700px) {
+            .games-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <div class="construction-icon logo-egg" id="easterEggTrigger">
+            🚧🛠️🎉
+        </div>
+        <h1>Under Construction 🚧</h1>
+        <div class="subtitle">
+            Hi there! 👋 We're building something awesome.<br>
+            Play & have fun while we put the finishing touches!
+        </div>
+    </div>
+
+    <!-- Progress Bar (generic) -->
+    <div class="progress-card">
+        <i class="fas fa-chart-line"></i> Development Progress
+        <div class="progress-bar-bg"><div class="progress-fill" id="progressFill"></div></div>
+        <span id="progressPercent">45%</span> completed 🛠️
+    </div>
+
+    <!-- Tool Teaser / Roadmap (instead of countdown) -->
+    <div class="roadmap">
+        <i class="fas fa-rocket"></i> <strong>What's coming?</strong>
+        <div class="tools-grid" id="toolsList">
+            <div class="tool-tag"><i class="fas fa-cut"></i> PDF Splitter</div>
+            <div class="tool-tag"><i class="fas fa-compress-alt"></i> PDF Compressor</div>
+            <div class="tool-tag"><i class="fas fa-file-image"></i> PDF to JPG</div>
+            <div class="tool-tag"><i class="fas fa-merge"></i> PDF Merger</div>
+            <div class="tool-tag"><i class="fas fa-water"></i> Watermark Tool</div>
+            <div class="tool-tag"><i class="fas fa-lock"></i> PDF Unlocker</div>
+        </div>
+        <div style="margin-top: 10px; font-size:0.8rem;">✨ All tools will work 100% locally in your browser ✨</div>
+    </div>
+
+    <!-- Interactive Games Grid -->
+    <div class="games-grid">
+        <!-- Sliding Puzzle Game -->
+        <div class="game-card">
+            <div class="game-title"><i class="fas fa-puzzle-piece"></i> Sliding Puzzle</div>
+            <div class="puzzle-container">
+                <div class="puzzle-grid" id="puzzleGrid"></div>
+                <button class="btn-game" id="shufflePuzzle">🔀 Shuffle</button>
+                <div id="puzzleMessage" style="font-size:0.7rem; margin-top:5px;"></div>
+            </div>
+        </div>
+
+        <!-- Trivia Quiz (generic) -->
+        <div class="game-card">
+            <div class="game-title"><i class="fas fa-question-circle"></i> Tech Trivia</div>
+            <div id="triviaQuestion">What does "API" stand for?</div>
+            <div class="trivia-options" id="triviaOptions"></div>
+            <div id="triviaFeedback" style="font-size:0.8rem; margin-top:8px;"></div>
+        </div>
+
+        <!-- Click Game (Moving Objects) -->
+        <div class="game-card">
+            <div class="game-title"><i class="fas fa-mouse-pointer"></i> Click & Catch</div>
+            <div class="score-board">Score: <span id="clickScore">0</span></div>
+            <div class="click-game-area" id="clickGameArea"></div>
+            <button class="btn-game" id="startClickGame">🎮 Start Game (30s)</button>
+            <div id="clickGameTimer" style="font-size:0.7rem;">Click start!</div>
+            <div class="leaderboard" id="clickLeaderboard">
+                <strong>🏆 Top Scores</strong><br>
+                Loading...
+            </div>
+        </div>
+    </div>
+
+    <!-- Subscribe & Fun Facts -->
+    <div class="subscribe-area">
+        <i class="fas fa-envelope"></i> Get notified when we launch!
+        <div style="margin-top: 10px;">
+            <input type="email" id="subEmail" class="email-input" placeholder="Your best email">
+            <button id="subscribeBtn" class="btn-game">Subscribe 🚀</button>
+        </div>
+        <div class="fun-fact" id="funFact">
+            <i class="fas fa-lightbulb"></i> Fun Fact: Loading...
+        </div>
+        <div id="easterMessage" style="margin-top: 8px;"></div>
+    </div>
+
+    <footer>
+        💡 Tip: Click the logo for a surprise!  |  All games are local & private.
+    </footer>
+</div>
+
+<script>
+    // Progress bar (simulated)
+    let progress = 45;
+    const progressFill = document.getElementById('progressFill');
+    const progressPercentSpan = document.getElementById('progressPercent');
+    progressFill.style.width = progress + '%';
+    progressPercentSpan.innerText = progress + '%';
+
+    // ------------------- SLIDING PUZZLE (3x3) -------------------
+    let puzzleState = [];
+    let emptyIndex = 8;
+    const puzzleGrid = document.getElementById('puzzleGrid');
+    const puzzleMsg = document.getElementById('puzzleMessage');
+
+    function initPuzzle() {
+        puzzleState = [1,2,3,4,5,6,7,8,0];
+        emptyIndex = 8;
+        renderPuzzle();
+        puzzleMsg.innerText = '';
+    }
+
+    function renderPuzzle() {
+        puzzleGrid.innerHTML = '';
+        for (let i = 0; i < 9; i++) {
+            const tile = document.createElement('div');
+            tile.className = 'puzzle-tile';
+            if (puzzleState[i] === 0) {
+                tile.classList.add('empty');
+                tile.innerText = '';
+            } else {
+                tile.innerText = puzzleState[i];
+            }
+            tile.addEventListener('click', (function(idx) { return function() { moveTile(idx); }; })(i));
+            puzzleGrid.appendChild(tile);
+        }
+    }
+
+    function moveTile(index) {
+        const row = Math.floor(index / 3);
+        const col = index % 3;
+        const emptyRow = Math.floor(emptyIndex / 3);
+        const emptyCol = emptyIndex % 3;
+        if ((Math.abs(row - emptyRow) + Math.abs(col - emptyCol)) === 1) {
+            [puzzleState[index], puzzleState[emptyIndex]] = [puzzleState[emptyIndex], puzzleState[index]];
+            emptyIndex = index;
+            renderPuzzle();
+            checkWin();
+        }
+    }
+
+    function checkWin() {
+        let win = true;
+        for (let i=0; i<8; i++) {
+            if (puzzleState[i] !== i+1) win = false;
+        }
+        if (win && puzzleState[8] === 0) {
+            puzzleMsg.innerText = '🎉 Puzzle solved! Great job! 🎉';
+            puzzleMsg.style.color = '#ffb347';
+        } else {
+            puzzleMsg.innerText = '';
+        }
+    }
+
+    function shufflePuzzle() {
+        for (let step = 0; step < 200; step++) {
+            const neighbors = [];
+            const row = Math.floor(emptyIndex / 3);
+            const col = emptyIndex % 3;
+            if (row > 0) neighbors.push(emptyIndex - 3);
+            if (row < 2) neighbors.push(emptyIndex + 3);
+            if (col > 0) neighbors.push(emptyIndex - 1);
+            if (col < 2) neighbors.push(emptyIndex + 1);
+            const randomNeighbor = neighbors[Math.floor(Math.random() * neighbors.length)];
+            [puzzleState[emptyIndex], puzzleState[randomNeighbor]] = [puzzleState[randomNeighbor], puzzleState[emptyIndex]];
+            emptyIndex = randomNeighbor;
+        }
+        renderPuzzle();
+        puzzleMsg.innerText = '';
+    }
+
+    document.getElementById('shufflePuzzle').addEventListener('click', shufflePuzzle);
+    initPuzzle();
+
+    // ------------------- GENERIC TRIVIA -------------------
+    const triviaData = {
+        question: "What does 'API' stand for?",
+        options: ["Application Programming Interface", "Advanced Programming Integration", "Automated Process Interface"],
+        correct: 0
+    };
+    function loadTrivia() {
+        const questionDiv = document.getElementById('triviaQuestion');
+        questionDiv.innerText = triviaData.question;
+        const optionsDiv = document.getElementById('triviaOptions');
+        optionsDiv.innerHTML = '';
+        triviaData.options.forEach((opt, idx) => {
+            const btn = document.createElement('button');
+            btn.className = 'trivia-btn';
+            btn.innerText = opt;
+            btn.addEventListener('click', () => checkAnswer(idx));
+            optionsDiv.appendChild(btn);
+        });
+    }
+    function checkAnswer(selected) {
+        const feedback = document.getElementById('triviaFeedback');
+        if (selected === triviaData.correct) {
+            feedback.innerHTML = '✅ Correct! API = Application Programming Interface. Nice! 🎉';
+            feedback.style.color = '#a5d6ff';
+        } else {
+            feedback.innerHTML = '❌ Not quite. Hint: It starts with "Application". Try again!';
+            feedback.style.color = '#ffb347';
+        }
+    }
+    loadTrivia();
+
+    // ------------------- CLICK GAME (Floating items) -------------------
+    let clickGameActive = false;
+    let clickGameInterval = null;
+    let gameScore = 0;
+    let timeLeft = 30;
+    let floatingItems = [];
+    let gameArea = document.getElementById('clickGameArea');
+    let scoreSpan = document.getElementById('clickScore');
+    let timerSpan = document.getElementById('clickGameTimer');
+    let leaderboard = [];
+
+    function loadLeaderboard() {
+        const stored = localStorage.getItem('clickGameScores');
+        if (stored) {
+            leaderboard = JSON.parse(stored);
+        } else {
+            leaderboard = [];
+        }
+        renderLeaderboard();
+    }
+    function renderLeaderboard() {
+        const boardDiv = document.getElementById('clickLeaderboard');
+        if (leaderboard.length === 0) {
+            boardDiv.innerHTML = '<strong>🏆 Top Scores</strong><br>No scores yet. Play a game!';
+            return;
+        }
+        let html = '<strong>🏆 Top Scores</strong><br>';
+        leaderboard.slice(0,5).forEach((entry, idx) => {
+            html += `${idx+1}. ${entry.name || 'Player'} : ${entry.score} points<br>`;
+        });
+        boardDiv.innerHTML = html;
+    }
+    function addScoreToLeaderboard(score) {
+        const playerName = prompt('🎉 New high score! Enter your name (max 12 chars):', 'Player') || 'Player';
+        leaderboard.push({ name: playerName.slice(0,12), score: score });
+        leaderboard.sort((a,b) => b.score - a.score);
+        if (leaderboard.length > 5) leaderboard = leaderboard.slice(0,5);
+        localStorage.setItem('clickGameScores', JSON.stringify(leaderboard));
+        renderLeaderboard();
+    }
+
+    function createFloatingItem() {
+        if (!clickGameActive) return;
+        const areaRect = gameArea.getBoundingClientRect();
+        if (areaRect.width === 0) return;
+        const emojis = ['📄', '🔧', '🎉', '⚡', '⭐', '💡', '🚀'];
+        const item = document.createElement('div');
+        item.className = 'floating-item';
+        item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+        const size = 30;
+        const left = Math.random() * (areaRect.width - size);
+        const top = Math.random() * (areaRect.height - size);
+        item.style.left = left + 'px';
+        item.style.top = top + 'px';
+        item.style.position = 'absolute';
+        item.style.fontSize = '1.8rem';
+        item.style.cursor = 'pointer';
+        item.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (!clickGameActive) return;
+            gameScore++;
+            scoreSpan.innerText = gameScore;
+            item.remove();
+        });
+        gameArea.appendChild(item);
+        floatingItems.push(item);
+        setTimeout(() => {
+            if (item.parentNode) item.remove();
+            floatingItems = floatingItems.filter(i => i !== item);
+        }, 2000);
+    }
+
+    function startClickGame() {
+        if (clickGameActive) return;
+        gameScore = 0;
+        scoreSpan.innerText = "0";
+        timeLeft = 30;
+        timerSpan.innerText = `Time: ${timeLeft}s`;
+        clickGameActive = true;
+        floatingItems.forEach(i => i.remove());
+        floatingItems = [];
+        if (clickGameInterval) clearInterval(clickGameInterval);
+        clickGameInterval = setInterval(() => {
+            if (!clickGameActive) return;
+            createFloatingItem();
+        }, 800);
+        const timerInterval = setInterval(() => {
+            if (!clickGameActive) {
+                clearInterval(timerInterval);
+                return;
+            }
+            timeLeft--;
+            timerSpan.innerText = `Time: ${timeLeft}s`;
+            if (timeLeft <= 0) {
+                endClickGame();
+                clearInterval(timerInterval);
+            }
+        }, 1000);
+        window.clickGameTimerVar = timerInterval;
+    }
+
+    function endClickGame() {
+        clickGameActive = false;
+        if (clickGameInterval) clearInterval(clickGameInterval);
+        if (window.clickGameTimerVar) clearInterval(window.clickGameTimerVar);
+        floatingItems.forEach(i => i.remove());
+        floatingItems = [];
+        timerSpan.innerText = 'Game Over!';
+        const finalScore = gameScore;
+        alert(`Game finished! Your score: ${finalScore}`);
+        let shouldAdd = false;
+        if (leaderboard.length < 5) shouldAdd = true;
+        else if (finalScore > leaderboard[leaderboard.length-1].score) shouldAdd = true;
+        if (shouldAdd) {
+            addScoreToLeaderboard(finalScore);
+        } else {
+            renderLeaderboard();
+        }
+    }
+
+    document.getElementById('startClickGame').addEventListener('click', startClickGame);
+
+    // ------------------- SUBSCRIBE & FUN FACT -------------------
+    document.getElementById('subscribeBtn').addEventListener('click', () => {
+        const email = document.getElementById('subEmail').value.trim();
+        if (email && email.includes('@')) {
+            alert(`🎉 Thanks ${email}! We'll notify you when we launch.`);
+            document.getElementById('subEmail').value = '';
+        } else {
+            alert('Please enter a valid email address 😊');
+        }
+    });
+
+    const funFacts = [
+        "🔧 The first website ever built is still online!",
+        "💻 The first computer virus was created in 1983.",
+        "⚡ The average person spends 6+ hours online daily.",
+        "🌐 The Internet was invented in 1983.",
+        "📡 Over 5 billion people use the internet today!",
+        "🎮 The first video game was created in 1958.",
+        "🚀 Our upcoming tools will work 100% offline and private."
+    ];
+    function randomFact() {
+        const fact = funFacts[Math.floor(Math.random() * funFacts.length)];
+        document.getElementById('funFact').innerHTML = `<i class="fas fa-lightbulb"></i> ${fact}`;
+    }
+    randomFact();
+
+    // ------------------- EASTER EGG -------------------
+    const easterTrigger = document.getElementById('easterEggTrigger');
+    let eggRevealed = false;
+    easterTrigger.addEventListener('click', () => {
+        if (!eggRevealed) {
+            const msgDiv = document.getElementById('easterMessage');
+            msgDiv.innerHTML = '<div class="hidden-message">🎁 Congratulations! You found the secret! A special discount will be waiting for you at launch! 🎁</div>';
+            eggRevealed = true;
+            setTimeout(() => {
+                setTimeout(() => { msgDiv.innerHTML = ''; }, 3000);
+            }, 3000);
+        }
+    });
+
+    loadLeaderboard();
+    setInterval(() => {
+        const icon = document.querySelector('.construction-icon');
+        if (icon) icon.style.transform = 'scale(1.05)';
+        setTimeout(() => { if(icon) icon.style.transform = ''; }, 300);
+    }, 3000);
+</script>
+</body>
+</html>

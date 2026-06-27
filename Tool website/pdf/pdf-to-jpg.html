@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free PDF to JPG Converter | Convert PDF Pages to Images | OrkaTool</title>
+
+<meta name="description" content="Convert PDF pages to high-quality JPG images online for free with OrkaTool. Fast, secure, and easy PDF to JPG conversion without installation.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/pdf/pdf-to-jpg">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF to JPG Converter | OrkaTool">
+<meta property="og:description" content="Convert PDF files into JPG images online quickly and securely with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/pdf/pdf-to-jpg">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF to JPG Converter | OrkaTool">
+<meta name="twitter:description" content="Convert PDF pages into JPG images online for free with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js"></script>
+
+<!-- JSZip -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF to JPG Converter",
+  "url": "https://orkatool.com/pdf/pdf-to-jpg",
+  "description": "Convert PDF pages to JPG images online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+   <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+        --bg: #f0f4fa;
+        --card-bg: #ffffff;
+        --sub-bg: #f5f9ff;
+        --pill-bg: #eef2f6;
+        --text: #1f3a6b;
+        --text-muted: #5e729e;
+        --border: #d0def5;
+        --accent: #3f6ac0;
+        --accent-dark: #2b4d9e;
+        --accent-light: #f5f9ff;
+        --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+    }
+
+    body.dark {
+        --bg: #0a0e1a;
+        --card-bg: #1b2333;
+        --sub-bg: #1f2b40;
+        --pill-bg: #2d3648;
+        --text: #deeaff;
+        --text-muted: #b6caf0;
+        --border: #4c6390;
+        --accent: #3f6ac0;
+        --accent-dark: #2b4d9e;
+        --accent-light: #1f2b40;
+        --shadow: 0 30px 60px -15px #04070f;
+    }
+
+    * {
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+    }
+
+    .container { max-width: 1600px; margin: 0 auto; }
+
+    .glass-panel {
+        background: var(--card-bg);
+        border-radius: 2.5rem;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+    }
+
+    /* top bar */
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .logo h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .logo h1 {
+        background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+        -webkit-background-clip: text;
+    }
+
+    .trust-badge {
+        display: flex;
+        gap: 1rem;
+        margin-top: 6px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        background: var(--pill-bg);
+        padding: 0.3rem 0.8rem;
+        border-radius: 3rem;
+        font-size: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        color: var(--text-muted);
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 0.8rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* Dark mode pill toggle (resizer style) */
+    .mode-toggle {
+        display: flex;
+        gap: 0.5rem;
+        background: var(--pill-bg);
+        padding: 0.4rem;
+        border-radius: 3rem;
+        border: none;
+    }
+
+    .mode-btn {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 1.4rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    .mode-btn.active {
+        background: var(--accent);
+        color: white;
+    }
+
+    .mode-btn:hover {
+        background: var(--accent-dark);
+        color: white;
+    }
+
+    /* Buttons */
+    .btn {
+        background: var(--sub-bg);
+        border: 2px solid var(--border);
+        padding: 0.6rem 1.2rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--accent);
+        color: white;
+        border-color: var(--accent);
+        box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn-primary:hover {
+        background: var(--accent-dark);
+        border-color: var(--accent-dark);
+        transform: translateY(-2px);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--accent);
+        background: transparent;
+        color: var(--text);
+    }
+
+    .btn-outline:hover {
+        background: var(--sub-bg);
+    }
+
+    /* upload zone */
+    .upload-zone {
+        border: 2px dashed var(--accent);
+        border-radius: 2rem;
+        padding: 2rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: var(--sub-bg);
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .upload-zone p {
+        color: var(--text-muted);
+    }
+
+    .upload-zone i {
+        color: var(--accent);
+    }
+
+    .upload-zone.drag-over {
+        border-color: var(--accent-dark);
+        background: rgba(63, 106, 192, 0.08);
+        transform: scale(1.01);
+    }
+
+    /* thumbnail grid */
+    .thumb-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 1rem;
+        max-height: 400px;
+        overflow-y: auto;
+        padding: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .thumb-card {
+        background: var(--card-bg);
+        border-radius: 1.5rem;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        text-align: center;
+        padding: 0.5rem;
+        transition: 0.1s;
+        position: relative;
+    }
+
+    .thumb-card.selected {
+        border-color: var(--accent);
+        background: var(--sub-bg);
+    }
+
+    .thumb-card img {
+        max-width: 100%;
+        border-radius: 0.5rem;
+        pointer-events: none;
+    }
+
+    .thumb-number {
+        font-size: 0.7rem;
+        margin-top: 0.3rem;
+        color: var(--text-muted);
+    }
+
+    /* selection toolbar */
+    .selection-bar {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin: 1rem 0;
+        align-items: center;
+    }
+
+    /* SETTINGS CARD */
+    .settings-card {
+        background: var(--card-bg);
+        border-radius: 2.5rem;
+        border: 1px solid var(--border);
+        margin: 1.5rem 0;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+    }
+
+    .settings-header {
+        background: var(--sub-bg);
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--border);
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+    }
+
+    .settings-header i {
+        font-size: 1.4rem;
+        color: var(--accent);
+    }
+
+    .settings-header h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--text);
+    }
+
+    .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 1.5rem;
+        padding: 1.5rem;
+    }
+
+    .setting-item {
+        background: var(--sub-bg);
+        border-radius: 1.5rem;
+        padding: 1rem;
+        border: 1px solid var(--border);
+    }
+
+    .setting-item label {
+        font-weight: 700;
+        display: block;
+        margin-bottom: 0.5rem;
+        font-size: 0.9rem;
+        color: var(--accent);
+    }
+
+    .slider-container {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    input[type="range"] {
+        flex: 1;
+        height: 5px;
+        border-radius: 5px;
+        background: var(--border);
+        -webkit-appearance: none;
+        accent-color: var(--accent);
+    }
+
+    input[type="range"]:focus {
+        outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        width: 18px;
+        height: 18px;
+        border-radius: 50%;
+        background: var(--accent);
+        cursor: pointer;
+    }
+
+    .numeric-value {
+        background: var(--card-bg);
+        padding: 0.2rem 0.6rem;
+        border-radius: 3rem;
+        font-weight: 600;
+        min-width: 45px;
+        text-align: center;
+        color: var(--text);
+    }
+
+    .ai-suggestion {
+        background: rgba(63, 106, 192, 0.08);
+        border-left: 4px solid var(--accent);
+        padding: 0.5rem 1rem;
+        border-radius: 0 1rem 1rem 0;
+        margin-top: 0.5rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .insight-panel {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+        background: var(--sub-bg);
+        border-radius: 1.5rem;
+        padding: 0.8rem;
+        margin-top: 1rem;
+        font-size: 0.85rem;
+        border: 1px solid var(--border);
+    }
+
+    .progress-bar {
+        height: 4px;
+        background: var(--border);
+        border-radius: 2px;
+        overflow: hidden;
+        margin: 1rem 0;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: var(--accent);
+        width: 0%;
+        transition: width 0.2s;
+    }
+
+    .download-options {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+        align-items: center;
+        justify-content: center;
+        margin-top: 1rem;
+    }
+
+    @media (max-width: 768px) {
+        .settings-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+</head>
+<body>
+    <script src="../header.js"></script>
+<div class="container">
+    <div class="top-bar">
+        <div class="logo">
+            <h1><i class="fas fa-file-image"></i> PDF to JPG Converter</h1>
+            <div class="trust-badge">
+                <span class="badge"><i class="fas fa-lock"></i> 100% Local</span>
+                <span class="badge"><i class="fas fa-bolt"></i> Instant</span>
+                <span class="badge"><i class="fas fa-user-secret"></i> Private</span>
+            </div>
+        </div>
+        <div class="quick-actions">
+            <button id="uploadBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Upload</button>
+            <button id="clearAllBtn" class="btn btn-outline"><i class="fas fa-trash"></i> Clear</button>
+            <button id="themeToggle" class="btn btn-outline"><i class="fas fa-moon"></i> Dark</button>
+        </div>
+    </div>
+
+    <div id="dropzone" class="upload-zone">
+        <i class="fas fa-cloud-upload-alt fa-3x"></i>
+        <p style="font-size: 1.1rem;">Drag & Drop PDFs, click, or <kbd>Ctrl+V</kbd> to paste</p>
+        <small>All processing happens locally — no uploads</small>
+        <input type="file" id="fileInput" multiple accept="application/pdf" style="display: none;">
+    </div>
+
+    <!-- main workspace -->
+    <div class="glass-panel" id="workspace" style="min-height: 500px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            <div><strong id="currentFileName">No PDF loaded</strong> · <span id="totalPages">0</span> pages</div>
+            <div class="selection-bar">
+                <button id="selectAllBtn" class="btn btn-outline">Select All</button>
+                <button id="deselectAllBtn" class="btn btn-outline">Deselect</button>
+                <button id="selectOddBtn" class="btn btn-outline">Odd</button>
+                <button id="selectEvenBtn" class="btn btn-outline">Even</button>
+                <button id="selectFirstLastBtn" class="btn btn-outline">First/Last</button>
+                <button id="invertSelectionBtn" class="btn btn-outline">Invert</button>
+            </div>
+        </div>
+        <div id="thumbGrid" class="thumb-grid"></div>
+    </div>
+
+    <!-- OUTPUT SETTINGS CARD -->
+    <div class="settings-card">
+        <div class="settings-header">
+            <i class="fas fa-sliders-h"></i>
+            <h3>Output Settings</h3>
+        </div>
+        <div class="settings-grid">
+            <div class="setting-item">
+                <label><i class="fas fa-chart-line"></i> Quality</label>
+                <div class="slider-container">
+                    <input type="range" id="qualitySlider" min="1" max="100" value="85">
+                    <span class="numeric-value" id="qualityVal">85%</span>
+                </div>
+                <div id="aiSuggestion" class="ai-suggestion"><i class="fas fa-microchip"></i> Loading...</div>
+            </div>
+            <div class="setting-item">
+                <label><i class="fas fa-arrows-alt"></i> Resolution (DPI)</label>
+                <div class="slider-container">
+                    <input type="range" id="dpiSlider" min="72" max="600" value="150" step="10">
+                    <span class="numeric-value" id="dpiVal">150</span>
+                </div>
+                <div style="font-size:0.7rem; margin-top:0.3rem;">px per inch (approx)</div>
+            </div>
+            <div class="setting-item">
+                <label><i class="fas fa-palette"></i> Color Mode</label>
+                <select id="colorMode" style="width:100%; padding:0.5rem; border-radius:2rem; background:var(--bg); border:1px solid var(--border); color:var(--text);">
+                    <option value="color">🎨 Full Color</option>
+                    <option value="grayscale">⚫ Grayscale</option>
+                    <option value="bw">⬛ Black & White</option>
+                </select>
+            </div>
+            <div class="setting-item">
+                <label><i class="fas fa-file-image"></i> Output Format</label>
+                <select id="outputFormat" style="width:100%; padding:0.5rem; border-radius:2rem; background:var(--bg); border:1px solid var(--border); color:var(--text);">
+                    <option value="jpg">📸 JPG (Smaller file size)</option>
+                    <option value="png">🖼️ PNG (Lossless quality)</option>
+                </select>
+                <div style="font-size:0.7rem; margin-top:0.3rem;">Files will be named: document_name_page1.jpg (or .png)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- action buttons and progress -->
+    <div class="glass-panel">
+        <div class="insight-panel" id="insightPanel">
+            <span><i class="fas fa-chart-simple"></i> <span id="totalPagesInsight">0</span> total pages</span>
+            <span><i class="fas fa-check-circle"></i> <span id="selectedPages">0</span> selected</span>
+            <span><i class="fas fa-database"></i> Est. output: <span id="estSize">0</span> KB</span>
+            <span><i class="fas fa-gauge-high"></i> Speed: <span id="speedInfo">—</span></span>
+        </div>
+        <div class="progress-bar" id="progressBar"><div class="progress-fill" id="convertProgress"></div></div>
+        <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap;">
+            <button id="convertBtn" class="btn btn-primary" style="font-size:1rem; padding:0.8rem 2rem;"><i class="fas fa-sync"></i> Convert to JPG Now</button>
+        </div>
+        <div class="download-options">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+                <input type="checkbox" id="autoDownloadCheckbox"> <i class="fas fa-download"></i> Auto-download ZIP after conversion
+            </label>
+            <button id="downloadSelectedBtn" class="btn btn-outline"><i class="fas fa-download"></i> Download Selected (Individual)</button>
+            <button id="downloadAllZipBtn" class="btn btn-outline"><i class="fas fa-file-archive"></i> Download All as ZIP</button>
+        </div>
+    </div>
+
+    <!-- history section -->
+    <div class="glass-panel" style="margin-top: 1rem;">
+        <h4><i class="fas fa-clock"></i> Recent Conversions</h4>
+        <div id="historyList" style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;"></div>
+    </div>
+</div>
+
+<script>
+    // Global state
+    let currentPDF = null;
+    let selectedPages = new Set();
+    let pageThumbs = [];
+    let pdfFile = null;
+    let pdfName = "";
+    let pdfNumPages = 0;
+    let convertedBlobs = new Map();
+    let isConverting = false;
+    let startTime = 0;
+    let processedCount = 0;
+    let history = [];
+    let dragSelectActive = false;
+    let dragStartIndex = null;
+
+    // DOM elements
+    const thumbGrid = document.getElementById('thumbGrid');
+    const totalSpan = document.getElementById('totalPages');
+    const fileNameSpan = document.getElementById('currentFileName');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityVal = document.getElementById('qualityVal');
+    const dpiSlider = document.getElementById('dpiSlider');
+    const dpiVal = document.getElementById('dpiVal');
+    const colorMode = document.getElementById('colorMode');
+    const outputFormat = document.getElementById('outputFormat');
+    const convertBtn = document.getElementById('convertBtn');
+    const downloadSelectedBtn = document.getElementById('downloadSelectedBtn');
+    const downloadAllZipBtn = document.getElementById('downloadAllZipBtn');
+    const autoDownloadCheckbox = document.getElementById('autoDownloadCheckbox');
+    const progressFill = document.getElementById('convertProgress');
+    const insightSelected = document.getElementById('selectedPages');
+    const estSizeSpan = document.getElementById('estSize');
+    const speedInfo = document.getElementById('speedInfo');
+    const totalPagesInsight = document.getElementById('totalPagesInsight');
+
+    // Load saved settings
+    if(localStorage.getItem('jpgQuality')) qualitySlider.value = localStorage.getItem('jpgQuality');
+    if(localStorage.getItem('jpgDPI')) dpiSlider.value = localStorage.getItem('jpgDPI');
+    if(localStorage.getItem('jpgColorMode')) colorMode.value = localStorage.getItem('jpgColorMode');
+    if(localStorage.getItem('outputFormat')) outputFormat.value = localStorage.getItem('outputFormat');
+    if(localStorage.getItem('autoDownload')) autoDownloadCheckbox.checked = localStorage.getItem('autoDownload') === 'true';
+    qualityVal.innerText = qualitySlider.value + '%';
+    dpiVal.innerText = dpiSlider.value;
+    qualitySlider.addEventListener('input', () => { qualityVal.innerText = qualitySlider.value+'%'; localStorage.setItem('jpgQuality', qualitySlider.value); updateEstimate(); });
+    dpiSlider.addEventListener('input', () => { dpiVal.innerText = dpiSlider.value; localStorage.setItem('jpgDPI', dpiSlider.value); updateEstimate(); });
+    colorMode.addEventListener('change', () => { localStorage.setItem('jpgColorMode', colorMode.value); updateEstimate(); });
+    outputFormat.addEventListener('change', () => { localStorage.setItem('outputFormat', outputFormat.value); updateEstimate(); });
+    autoDownloadCheckbox.addEventListener('change', () => localStorage.setItem('autoDownload', autoDownloadCheckbox.checked));
+
+    // Dropzone, paste, upload
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('click', () => document.getElementById('fileInput').click());
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', async (e) => { e.preventDefault(); dropzone.classList.remove('drag-over'); const files = Array.from(e.dataTransfer.files).filter(f => f.type === 'application/pdf'); if(files[0]) loadPDF(files[0]); });
+    document.getElementById('fileInput').addEventListener('change', (e) => { if(e.target.files[0]) loadPDF(e.target.files[0]); });
+    document.addEventListener('paste', (e) => { const items = e.clipboardData.items; for(let item of items) { if(item.type === 'application/pdf') { const file = item.getAsFile(); loadPDF(file); break; } } });
+
+    async function loadPDF(file) {
+        pdfFile = file;
+        pdfName = file.name.replace('.pdf', '');
+        fileNameSpan.innerText = file.name;
+        const arrayBuffer = await file.arrayBuffer();
+        currentPDF = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        pdfNumPages = currentPDF.numPages;
+        totalSpan.innerText = pdfNumPages;
+        totalPagesInsight.innerText = pdfNumPages;
+        insightSelected.innerText = '0';
+        pageThumbs = [];
+        selectedPages.clear();
+        for(let i=1; i<=pdfNumPages; i++) {
+            const page = await currentPDF.getPage(i);
+            const viewport = page.getViewport({ scale: 0.2 });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+            pageThumbs.push(canvas.toDataURL());
+        }
+        renderThumbGrid();
+        updateEstimate();
+        convertedBlobs.clear();
+        detectAISuggestion();
+    }
+
+    function detectAISuggestion() {
+        if(!pageThumbs[0]) return;
+        const img = new Image();
+        img.src = pageThumbs[0];
+        img.onload = () => {
+            const canvas = document.createElement('canvas');
+            canvas.width = img.width;
+            canvas.height = img.height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            const data = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+            let edgePixels = 0;
+            for(let i=0; i<data.length; i+=4) {
+                const r = data[i], g = data[i+1], b = data[i+2];
+                const gray = 0.299*r + 0.587*g + 0.114*b;
+                if(gray > 200) continue;
+                edgePixels++;
+            }
+            const textHeavy = edgePixels / (canvas.width*canvas.height) < 0.05;
+            const suggestion = textHeavy ? "📄 Text-heavy page → Recommended: 150 DPI, 90% quality for clarity" : "🖼️ Image-heavy → Recommended: 150 DPI, 85% quality";
+            document.getElementById('aiSuggestion').innerHTML = `<i class="fas fa-microchip"></i> ${suggestion}`;
+        };
+    }
+
+    function renderThumbGrid() {
+        thumbGrid.innerHTML = '';
+        for(let i=0; i<pdfNumPages; i++) {
+            const card = document.createElement('div');
+            card.className = `thumb-card ${selectedPages.has(i) ? 'selected' : ''}`;
+            card.setAttribute('data-page', i);
+            card.innerHTML = `<img src="${pageThumbs[i]}" alt="page ${i+1}"><div class="thumb-number">Page ${i+1}</div>`;
+            card.addEventListener('click', (e) => { handleThumbClick(e, i); });
+            card.addEventListener('mousedown', (e) => { if(e.shiftKey) { handleShiftSelect(i); e.preventDefault(); } else { dragSelectStart(i); } });
+            card.addEventListener('mouseenter', () => { if(dragSelectActive) dragSelectTo(i); });
+            thumbGrid.appendChild(card);
+        }
+        document.addEventListener('mouseup', () => { dragSelectActive = false; });
+    }
+
+    function handleThumbClick(e, idx) {
+        if(e.shiftKey) { handleShiftSelect(idx); return; }
+        if(selectedPages.has(idx)) selectedPages.delete(idx);
+        else selectedPages.add(idx);
+        updateSelectionUI();
+    }
+
+    function handleShiftSelect(endIdx) {
+        if(dragStartIndex !== null) {
+            const start = Math.min(dragStartIndex, endIdx);
+            const end = Math.max(dragStartIndex, endIdx);
+            for(let i=start; i<=end; i++) selectedPages.add(i);
+            dragStartIndex = null;
+            updateSelectionUI();
+        } else {
+            selectedPages.add(endIdx);
+            updateSelectionUI();
+        }
+    }
+
+    function dragSelectStart(idx) { dragSelectActive = true; dragStartIndex = idx; }
+    function dragSelectTo(idx) { if(dragStartIndex !== null) { const start = Math.min(dragStartIndex, idx); const end = Math.max(dragStartIndex, idx); for(let i=start; i<=end; i++) selectedPages.add(i); updateSelectionUI(); } }
+
+    function updateSelectionUI() {
+        const cards = document.querySelectorAll('.thumb-card');
+        cards.forEach((card, i) => { if(selectedPages.has(i)) card.classList.add('selected'); else card.classList.remove('selected'); });
+        insightSelected.innerText = selectedPages.size;
+        updateEstimate();
+    }
+
+    async function updateEstimate() {
+        if(!pdfFile) return;
+        const totalSelected = selectedPages.size || pdfNumPages;
+        const quality = parseInt(qualitySlider.value);
+        const dpi = parseInt(dpiSlider.value);
+        const pageArea = 8.5 * 11 * dpi * dpi;
+        const estBytesPerPage = (pageArea * (quality/100) * 0.8) / 1024;
+        const totalKB = (totalSelected * estBytesPerPage).toFixed(0);
+        estSizeSpan.innerText = totalKB;
+    }
+
+    async function convertPage(pageIndex, quality, dpi, colorModeVal, format) {
+        const page = await currentPDF.getPage(pageIndex+1);
+        const viewport = page.getViewport({ scale: dpi / 72 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        let imageData = ctx.getImageData(0,0,canvas.width,canvas.height);
+        if(colorModeVal === 'grayscale') {
+            for(let i=0; i<imageData.data.length; i+=4) {
+                const gray = 0.299*imageData.data[i] + 0.587*imageData.data[i+1] + 0.114*imageData.data[i+2];
+                imageData.data[i] = imageData.data[i+1] = imageData.data[i+2] = gray;
+            }
+            ctx.putImageData(imageData,0,0);
+        } else if(colorModeVal === 'bw') {
+            for(let i=0; i<imageData.data.length; i+=4) {
+                const gray = 0.299*imageData.data[i] + 0.587*imageData.data[i+1] + 0.114*imageData.data[i+2];
+                const bw = gray > 128 ? 255 : 0;
+                imageData.data[i] = imageData.data[i+1] = imageData.data[i+2] = bw;
+            }
+            ctx.putImageData(imageData,0,0);
+        }
+        const mimeType = format === 'png' ? 'image/png' : 'image/jpeg';
+        const blob = await new Promise(resolve => canvas.toBlob(resolve, mimeType, format === 'jpg' ? quality/100 : undefined));
+        return blob;
+    }
+
+    async function startConversion() {
+        if(!currentPDF) return;
+        const pagesToConvert = selectedPages.size ? Array.from(selectedPages) : [...Array(pdfNumPages).keys()];
+        if(pagesToConvert.length === 0) { alert('No pages selected'); return; }
+        convertBtn.disabled = true;
+        isConverting = true;
+        processedCount = 0;
+        startTime = performance.now();
+        convertedBlobs.clear();
+        progressFill.style.width = '0%';
+        const quality = parseInt(qualitySlider.value);
+        const dpi = parseInt(dpiSlider.value);
+        const color = colorMode.value;
+        const format = outputFormat.value;
+        const total = pagesToConvert.length;
+        for(let i=0; i<total; i++) {
+            const idx = pagesToConvert[i];
+            const blob = await convertPage(idx, quality, dpi, color, format);
+            convertedBlobs.set(idx, blob);
+            processedCount++;
+            const elapsed = (performance.now() - startTime)/1000;
+            const speed = (processedCount / elapsed).toFixed(1);
+            speedInfo.innerText = `${speed} pages/sec`;
+            progressFill.style.width = (processedCount/total)*100 + '%';
+        }
+        isConverting = false;
+        convertBtn.disabled = false;
+        speedInfo.innerText = 'Done';
+        alert(`Converted ${processedCount} pages!`);
+        addToHistory(pdfName);
+        if (autoDownloadCheckbox.checked) {
+            await downloadAllZip();
+        }
+    }
+
+    function addToHistory(name) {
+        history.unshift({ name, timestamp: new Date().toLocaleTimeString() });
+        if(history.length > 5) history.pop();
+        localStorage.setItem('jpgHistory', JSON.stringify(history));
+        renderHistory();
+    }
+
+    function renderHistory() {
+        const historyDiv = document.getElementById('historyList');
+        historyDiv.innerHTML = history.map(h => `<span class="badge"><i class="fas fa-history"></i> ${h.name} · ${h.timestamp}</span>`).join('');
+    }
+
+    async function downloadSelected() {
+        if(convertedBlobs.size === 0) { alert('No converted images. Click "Convert to JPG Now" first.'); return; }
+        const selected = selectedPages.size ? Array.from(selectedPages) : Array.from(convertedBlobs.keys());
+        if(selected.length === 0) { alert('No pages selected'); return; }
+        const format = outputFormat.value;
+        for(let idx of selected) {
+            const blob = convertedBlobs.get(idx);
+            if(blob) {
+                const filename = `${pdfName}_page${idx+1}.${format}`;
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = filename;
+                a.click();
+                setTimeout(() => URL.revokeObjectURL(url), 100);
+            }
+        }
+    }
+
+    async function downloadAllZip() {
+        if(convertedBlobs.size === 0) { alert('No converted images.'); return; }
+        const zip = new JSZip();
+        const format = outputFormat.value;
+        for(let [idx, blob] of convertedBlobs.entries()) {
+            const filename = `${pdfName}_page${idx+1}.${format}`;
+            zip.file(filename, blob);
+        }
+        const zipBlob = await zip.generateAsync({ type: 'blob' });
+        const url = URL.createObjectURL(zipBlob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${pdfName}_images.zip`;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 100);
+    }
+
+    // Buttons
+    document.getElementById('selectAllBtn').addEventListener('click', () => { for(let i=0;i<pdfNumPages;i++) selectedPages.add(i); updateSelectionUI(); });
+    document.getElementById('deselectAllBtn').addEventListener('click', () => { selectedPages.clear(); updateSelectionUI(); });
+    document.getElementById('selectOddBtn').addEventListener('click', () => { selectedPages.clear(); for(let i=0;i<pdfNumPages;i+=2) selectedPages.add(i); updateSelectionUI(); });
+    document.getElementById('selectEvenBtn').addEventListener('click', () => { selectedPages.clear(); for(let i=1;i<pdfNumPages;i+=2) selectedPages.add(i); updateSelectionUI(); });
+    document.getElementById('selectFirstLastBtn').addEventListener('click', () => { selectedPages.clear(); if(pdfNumPages>0) selectedPages.add(0); if(pdfNumPages>1) selectedPages.add(pdfNumPages-1); updateSelectionUI(); });
+    document.getElementById('invertSelectionBtn').addEventListener('click', () => { const newSel = new Set(); for(let i=0;i<pdfNumPages;i++) if(!selectedPages.has(i)) newSel.add(i); selectedPages = newSel; updateSelectionUI(); });
+    convertBtn.addEventListener('click', startConversion);
+    downloadSelectedBtn.addEventListener('click', downloadSelected);
+    downloadAllZipBtn.addEventListener('click', downloadAllZip);
+    document.getElementById('clearAllBtn').addEventListener('click', () => { currentPDF = null; pdfFile = null; pdfNumPages = 0; selectedPages.clear(); convertedBlobs.clear(); renderThumbGrid(); fileNameSpan.innerText = 'No PDF loaded'; totalSpan.innerText = '0'; insightSelected.innerText = '0'; estSizeSpan.innerText = '0'; totalPagesInsight.innerText = '0'; });
+    // theme toggle
+    const themeToggle = document.getElementById('themeToggle');
+    if(localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => { document.body.classList.toggle('dark'); localStorage.setItem('darkMode', document.body.classList.contains('dark')); themeToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark'; });
+    // load history
+    const savedHistory = localStorage.getItem('jpgHistory');
+    if(savedHistory) history = JSON.parse(savedHistory); renderHistory();
+    // keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if(e.ctrlKey && e.key === 'u') { e.preventDefault(); document.getElementById('fileInput').click(); }
+        if(e.ctrlKey && e.key === 'Enter') { e.preventDefault(); startConversion(); }
+        if(e.ctrlKey && e.key === 'd') { e.preventDefault(); downloadSelected(); }
+    });
+    window.addEventListener('beforeunload', (e) => { if(currentPDF) { e.preventDefault(); e.returnValue = ''; } });
+</script>
+<!-- ========== FREE PDF TO JPG CONVERTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --pdfjpg-bg: #f0f4fa;
+        --pdfjpg-card-bg: #ffffff;
+        --pdfjpg-text: #1f3a6b;
+        --pdfjpg-text-secondary: #475569;
+        --pdfjpg-primary: #3f6ac0;
+        --pdfjpg-primary-dark: #2b4d9e;
+        --pdfjpg-border: #d0def5;
+        --pdfjpg-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --pdfjpg-radius: 1.2rem;
+        --pdfjpg-radius-lg: 1.8rem;
+        --pdfjpg-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .pdfjpg-content-section {
+        font-family: var(--pdfjpg-font);
+        background: var(--pdfjpg-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .pdfjpg-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--pdfjpg-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--pdfjpg-shadow);
+        border: 1px solid var(--pdfjpg-border);
+        color: var(--pdfjpg-text);
+        line-height: 1.7;
+    }
+
+    .pdfjpg-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--pdfjpg-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .pdfjpg-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .pdfjpg-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .pdfjpg-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--pdfjpg-text);
+        border-left: 5px solid var(--pdfjpg-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .pdfjpg-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--pdfjpg-primary-dark);
+    }
+    .pdfjpg-content-section .content-card p {
+        color: var(--pdfjpg-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .pdfjpg-content-section .content-card ul,
+    .pdfjpg-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--pdfjpg-text-secondary);
+    }
+    .pdfjpg-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .pdfjpg-content-section .content-card strong {
+        color: var(--pdfjpg-text);
+        font-weight: 600;
+    }
+
+    .pdfjpg-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .pdfjpg-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--pdfjpg-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .pdfjpg-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .pdfjpg-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pdfjpg-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .pdfjpg-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--pdfjpg-border);
+        border-radius: var(--pdfjpg-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .pdfjpg-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .pdfjpg-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--pdfjpg-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .pdfjpg-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .pdfjpg-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--pdfjpg-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .pdfjpg-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--pdfjpg-primary);
+        color: white;
+    }
+    .pdfjpg-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--pdfjpg-border);
+        color: var(--pdfjpg-text-secondary);
+        font-size: 0.96rem;
+    }
+    .pdfjpg-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .pdfjpg-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--pdfjpg-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--pdfjpg-border);
+        text-align: center;
+    }
+    .pdfjpg-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .pdfjpg-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .pdfjpg-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .pdfjpg-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="pdfjpg-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🖼️ Free PDF to JPG Converter</h2>
+            <p>Convert PDF pages into high-quality JPG images instantly – perfect for sharing, design, and content creation.</p>
+        </div>
+
+        <p>In today's digital workflow, converting documents into flexible formats is essential for sharing, design, and content creation. The <strong>Free PDF to JPG Converter</strong> from OrkaTool provides a fast, secure, and simple way to transform each PDF page into high-quality images in just a few clicks.</p>
+        <p>Whether you want to <strong>convert PDF to JPG online</strong>, extract visuals from documents, or use a reliable <strong>PDF to image converter</strong>, this tool makes the process effortless without requiring any software installation.</p>
+
+        <h2>What Is a Free PDF to JPG Converter?</h2>
+        <p>A <strong>Free PDF to JPG Converter</strong> is an online tool that converts each page of a PDF file into individual JPG images. Instead of keeping content locked inside a document format, it allows you to <strong>extract PDF pages as images</strong> that can be easily viewed, shared, or edited.</p>
+        <p>A modern <strong>PDF to JPG converter</strong> is especially useful when you need visual access to document content without using a PDF reader. It helps turn static documents into flexible image files suitable for multiple platforms.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Sharing document pages on social media</li>
+            <li>Extracting diagrams, charts, and visuals</li>
+            <li>Using PDF content in presentations</li>
+            <li>Uploading images to websites or blogs</li>
+            <li>Archiving document pages as pictures</li>
+            <li>Editing content in design software</li>
+        </ul>
+        <p>With OrkaTool, you can easily convert PDFs into images in seconds using a simple browser-based system.</p>
+
+        <h2>How to Use the Free PDF to JPG Converter</h2>
+        <p>The OrkaTool <strong>PDF to picture converter</strong> is designed for simplicity and speed.</p>
+        <ol>
+            <li>Upload your PDF file from your device.</li>
+            <li>Choose output format and image quality settings (if available).</li>
+            <li>Select page range (all pages or specific pages).</li>
+            <li>Click the convert button to start processing.</li>
+            <li>Wait a few seconds while the tool converts each page.</li>
+            <li>Download your JPG images instantly.</li>
+        </ol>
+        <p>This makes it easy to <strong>convert PDF to images online free</strong> without installing any software.</p>
+
+        <h2>Why Convert PDF to JPG?</h2>
+        <p>Converting PDF files into images offers several practical benefits for both personal and professional use.</p>
+        <ul>
+            <li><strong>Easy Image Sharing</strong> – JPG files are easier to share across platforms like WhatsApp, email, and social media.</li>
+            <li><strong>Better Compatibility</strong> – Images can be viewed on any device without requiring a PDF reader.</li>
+            <li><strong>Useful for Presentations</strong> – Converted pages can be directly inserted into slides or documents.</li>
+            <li><strong>Extract Visual Content</strong> – You can isolate charts, diagrams, and graphics from PDF files.</li>
+            <li><strong>Faster Loading</strong> – Images load faster than PDFs in web pages and apps.</li>
+            <li><strong>Social Media Friendly</strong> – JPG format is ideal for posts, stories, and digital content.</li>
+            <li><strong>No Software Required</strong> – Everything works directly in your browser.</li>
+        </ul>
+
+        <h2>Features of Our Free PDF to JPG Converter</h2>
+        <p>The OrkaTool <strong>online PDF to JPG converter</strong> is built for performance, security, and ease of use.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ No installation required</li>
+            <li>✅ Fully browser-based tool</li>
+            <li>✅ Fast conversion speed</li>
+            <li>✅ High-quality image output</li>
+            <li>✅ Supports multi-page PDFs</li>
+            <li>✅ Option to select specific pages</li>
+            <li>✅ Secure file processing</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Privacy-focused (files are not stored)</li>
+            <li>✅ Simple and beginner-friendly design</li>
+            <li>✅ Works on all modern devices</li>
+        </ul>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>PDF page to JPG tool</strong> is useful in many real-world scenarios:</p>
+        <ul>
+            <li><strong>Students</strong> – Convert notes, assignments, or lecture slides into images.</li>
+            <li><strong>Teachers</strong> – Share educational diagrams and materials visually.</li>
+            <li><strong>Designers</strong> – Convert PDF mockups into editable image assets.</li>
+            <li><strong>Developers</strong> – Extract UI designs or documentation pages.</li>
+            <li><strong>Bloggers</strong> – Use images from PDFs in articles and guides.</li>
+            <li><strong>Social Media Managers</strong> – Create visual content from PDF documents.</li>
+            <li><strong>Businesses</strong> – Share reports and presentations in image format.</li>
+            <li><strong>Content Creators</strong> – Repurpose PDF content into digital visuals.</li>
+        </ul>
+
+        <h2>PDF vs JPG – What's the Difference?</h2>
+        <p>Understanding the difference between formats helps you choose the right conversion method.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>PDF (Document Format)</th><th>JPG (Image Format)</th></tr></thead>
+            <tbody>
+                <tr><td>Purpose</td><td>Structured documents</td><td>Visual content</td></tr>
+                <tr><td>Viewing</td><td>Requires PDF reader</td><td>Viewable on all devices</td></tr>
+                <tr><td>Best For</td><td>Printing, official sharing</td><td>Web, social media, editing</td></tr>
+                <tr><td>File Type</td><td>Document</td><td>Image</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Key Difference:</strong> PDF is for document structure; JPG is for visual images. <strong>When to Use Each:</strong> Use PDF for formal documents, JPG for images, sharing, and web content.</p>
+
+        <h2>Benefits of Using PDF to JPG Conversion</h2>
+        <p>Using a <strong>PDF to JPG converter tool</strong> offers many advantages:</p>
+        <ul>
+            <li>Easier file sharing across platforms</li>
+            <li>Faster image loading on websites</li>
+            <li>Improved accessibility for users</li>
+            <li>No need for specialized software</li>
+            <li>Better content flexibility for design use</li>
+            <li>Simplified publishing and editing workflow</li>
+            <li>Enhanced compatibility with apps and tools</li>
+        </ul>
+        <p>This makes PDF-to-image conversion a valuable part of digital workflows.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>PDF to JPG free</strong> tool, follow these tips:</p>
+        <ul>
+            <li>Use high-quality PDFs for better image output</li>
+            <li>Convert only required pages to save time</li>
+            <li>Avoid heavily compressed PDFs if quality matters</li>
+            <li>Organize output images after download</li>
+            <li>Check resolution before using images</li>
+            <li>Select correct page range before converting</li>
+        </ul>
+        <p>These practices ensure clean and professional results.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools can produce poor results if used incorrectly:</p>
+        <ul>
+            <li>Converting low-quality PDF files</li>
+            <li>Selecting wrong page ranges</li>
+            <li>Ignoring output resolution settings</li>
+            <li>Uploading unnecessary or large files</li>
+            <li>Not reviewing images after conversion</li>
+            <li>Using compressed PDFs with poor source quality</li>
+        </ul>
+        <p>Avoiding these mistakes helps maintain high-quality output.</p>
+
+        <h2>Who Can Use a Free PDF to JPG Converter?</h2>
+        <p>The OrkaTool <strong>JPG converter tool</strong> is suitable for almost everyone:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, notes, and study materials.</li>
+            <li><strong>Teachers</strong> – For sharing visual learning resources.</li>
+            <li><strong>Designers</strong> – For converting layouts and mockups.</li>
+            <li><strong>Developers</strong> – For extracting design references or documentation.</li>
+            <li><strong>Bloggers</strong> – For adding visuals to articles.</li>
+            <li><strong>Social Media Managers</strong> – For creating content from documents.</li>
+            <li><strong>Office Workers</strong> – For reports and presentations.</li>
+            <li><strong>Businesses</strong> – For marketing and communication materials.</li>
+            <li><strong>Content Creators</strong> – For repurposing PDF content into visuals.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free PDF to JPG Converter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that converts each PDF page into JPG image format.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool PDF to JPG converter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can I convert all PDF pages to JPG? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can convert the entire document or select specific pages.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Does it reduce image quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, it maintains high-quality output depending on source file quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Can I select specific pages? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can choose individual pages or ranges.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Is it safe to use online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, secure browser-based tools process files safely.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works on smartphones, tablets, and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Do you store my files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any uploaded files.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. What is the output format quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Output images are high-quality JPGs optimized for clarity and usability.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Why convert PDF to JPG? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It makes documents easier to share, view, edit, and use in digital content.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Transform PDFs into shareable images</h2>
+            <p>Converting PDF files into images is an essential task for modern digital workflows. With OrkaTool's <strong>Free PDF to JPG Converter</strong>, you can <strong>convert PDF to JPG online</strong>, extract visuals, and download optimized images in seconds. Try it today for fast, secure, and high-quality conversions every time.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.pdfjpg-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE PDF TO JPG CONVERTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

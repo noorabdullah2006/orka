@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Image Compressor | Compress JPG, PNG & WebP Online | OrkaTool</title>
+
+<meta name="description" content="Compress JPG, PNG, and WebP images online for free with OrkaTool. Reduce image file size without installing software and support batch compression.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/image/image-compressor">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Image Compressor | OrkaTool">
+<meta property="og:description" content="Compress JPG, PNG, and WebP images online for free with fast and easy batch processing.">
+<meta property="og:url" content="https://orkatool.com/image/image-compressor">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Image Compressor | OrkaTool">
+<meta name="twitter:description" content="Reduce image file sizes online with OrkaTool's free Image Compressor.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- browser-image-compression -->
+<script src="https://cdn.jsdelivr.net/npm/browser-image-compression@2.0.2/dist/browser-image-compression.js"></script>
+
+<!-- JSZip -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- FileSaver.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Image Compressor",
+  "url": "https://orkatool.com/image/image-compressor",
+  "description": "Compress JPG, PNG, and WebP images online for free.",
+  "applicationCategory": "MultimediaApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      transition: background 0.3s;
+    }
+    body.dark {
+      background: #0a0e1a;
+    }
+    .compressor-card {
+      max-width: 1400px;
+      width: 100%;
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s;
+    }
+    body.dark .compressor-card {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+    /* header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.8rem;
+    }
+    h1 {
+      font-size: 2.2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+    }
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+    /* main grid */
+    .dashboard {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    @media (max-width: 900px) {
+      .dashboard {
+        grid-template-columns: 1fr;
+      }
+    }
+    /* upload area */
+    .upload-box {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 2rem;
+      border: 2px dashed #3f6ac0;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    body.dark .upload-box {
+      background: #1f2b40;
+      border-color: #6f95e5;
+    }
+    .upload-box i {
+      font-size: 3.5rem;
+      color: #3f6ac0;
+      margin-bottom: 0.5rem;
+    }
+    .upload-box p {
+      color: #2d405b;
+    }
+    body.dark .upload-box p {
+      color: #c2d2f0;
+    }
+    /* settings panel */
+    .settings-panel {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.8rem;
+    }
+    body.dark .settings-panel {
+      background: #1f2b40;
+    }
+    .setting-row {
+      margin-bottom: 1.5rem;
+    }
+    .setting-label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      color: #1f3a6b;
+      margin-bottom: 0.4rem;
+    }
+    body.dark .setting-label {
+      color: #b6caf0;
+    }
+    input[type=range] {
+      width: 100%;
+    }
+    .size-presets {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .size-preset {
+      background: white;
+      border: 1px solid #b2c9f0;
+      border-radius: 2rem;
+      padding: 0.4rem 1.2rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+    }
+    body.dark .size-preset {
+      background: #2a3852;
+      border-color: #5a78b0;
+      color: #deeaff;
+    }
+    .dual-input {
+      display: flex;
+      gap: 0.8rem;
+    }
+    .dual-input input {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 1rem;
+      border: 2px solid #d0def5;
+      background: white;
+    }
+    body.dark .dual-input input {
+      background: #253247;
+      border-color: #4c6390;
+      color: white;
+    }
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+    }
+    .output-options {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .output-options label {
+      display: flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+    .compress-btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      width: 100%;
+      padding: 1.2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 1rem 0;
+    }
+    .compress-btn:hover {
+      background: #2b4d9e;
+    }
+    /* preview area */
+    .preview-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .preview-card {
+      flex: 1 1 200px;
+      background: #f5f9ff;
+      border-radius: 1.8rem;
+      padding: 1.2rem;
+    }
+    body.dark .preview-card {
+      background: #1f2b40;
+    }
+    .preview-image {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      background: #dce6f5;
+      border-radius: 1rem;
+    }
+    .preview-info {
+      margin-top: 0.8rem;
+      font-size: 0.9rem;
+    }
+    /* improved compare slider */
+    .compare-slider {
+      position: relative;
+      width: 100%;
+      height: 250px;
+      border-radius: 1.5rem;
+      overflow: hidden;
+      margin: 1rem 0;
+      background: #dce6f5;
+      cursor: grab;
+      touch-action: none; /* prevent scrolling while dragging */
+    }
+    .compare-slider:active {
+      cursor: grabbing;
+    }
+    .compare-slider img {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      pointer-events: none; /* allow events to pass to container */
+    }
+    .compare-slider .after {
+      clip-path: inset(0 0 0 50%);
+    }
+    .slider-handle {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 6px;
+      background: white;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+      box-shadow: 0 0 10px rgba(0,0,0,0.5);
+      z-index: 10;
+    }
+    .slider-handle::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px;
+      height: 30px;
+      background: white;
+      border-radius: 50%;
+      box-shadow: 0 0 8px black;
+      border: 2px solid #3f6ac0;
+    }
+    /* batch list */
+    .batch-list {
+      max-height: 250px;
+      overflow-y: auto;
+      margin: 1rem 0;
+    }
+    .batch-item {
+      background: #eaf0fa;
+      border-radius: 2rem;
+      padding: 0.7rem 1rem;
+      margin: 0.4rem 0;
+      display: flex;
+      justify-content: space-between;
+    }
+    body.dark .batch-item {
+      background: #25344d;
+    }
+    /* progress bar */
+    .progress-bar {
+      height: 8px;
+      background: #d4e0f5;
+      border-radius: 10px;
+      margin: 1rem 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #3f6ac0;
+      transition: width 0.2s;
+    }
+    .speed-indicator {
+      text-align: right;
+      font-size: 0.8rem;
+      color: #4f658d;
+    }
+    /* result info */
+    .result-info {
+      background: #e4edfe;
+      border-radius: 1.5rem;
+      padding: 1rem;
+    }
+    body.dark .result-info {
+      background: #1f2d48;
+    }
+    .footer-note {
+      text-align: center;
+      margin-top: 2rem;
+      color: #5e729e;
+      font-size: 0.8rem;
+    }
+    /* mobile touch improvements */
+    @media (max-width: 600px) {
+      .slider-handle::after {
+        width: 40px;
+        height: 40px;
+      }
+      .compare-slider {
+        height: 200px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="compressor-card">
+  <div class="header">
+    <h1><i class="fas fa-compress-alt"></i> Image Compressor</h1>
+    <div class="mode-toggle">
+      <button class="mode-btn active" id="lightModeBtn"><i class="fas fa-sun"></i> Light</button>
+      <button class="mode-btn" id="darkModeBtn"><i class="fas fa-moon"></i> Dark</button>
+    </div>
+  </div>
+
+  <!-- Upload Area (Drag & Drop, Paste) -->
+  <div class="upload-box" id="uploadBox">
+    <i class="fas fa-cloud-upload-alt"></i>
+    <p><strong>Drag & Drop images here</strong> <br> or click to select (JPG, PNG, WEBP)</p>
+    <p style="font-size:0.9rem; margin-top:0.3rem;"><i class="fas fa-clipboard"></i> Paste from clipboard also supported</p>
+    <input type="file" id="fileInput" multiple accept="image/jpeg,image/png,image/webp" style="display: none;">
+  </div>
+
+  <div class="dashboard">
+    <!-- Left: Settings -->
+    <div>
+      <div class="settings-panel">
+        <h3 style="color:#1f3a6b; margin-bottom:1rem;">⚙️ Compression Settings</h3>
+        
+        <!-- Max File Size (KB) -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>Max File Size (KB)</span>
+            <span id="maxSizeValue">200 KB</span>
+          </div>
+          <input type="range" id="maxSizeSlider" min="10" max="2000" value="200" step="1">
+          <div class="size-presets">
+            <span class="size-preset" data-size="50">50 KB</span>
+            <span class="size-preset" data-size="100">100 KB</span>
+            <span class="size-preset" data-size="200">200 KB</span>
+            <span class="size-preset" data-size="500">500 KB</span>
+          </div>
+        </div>
+
+        <!-- Quality Slider -->
+        <div class="setting-row">
+          <div class="setting-label">
+            <span>Quality</span>
+            <span id="qualityValue">70%</span>
+          </div>
+          <input type="range" id="qualitySlider" min="1" max="100" value="70" step="1">
+        </div>
+
+        <!-- Resize Options -->
+        <div class="setting-row">
+          <div class="setting-label">Resize Image</div>
+          <div class="dual-input">
+            <input type="number" id="widthInput" placeholder="Width (px)" min="1" step="1">
+            <input type="number" id="heightInput" placeholder="Height (px)" min="1" step="1">
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" id="maintainRatio" checked> <label for="maintainRatio">Maintain Aspect Ratio</label>
+          </div>
+        </div>
+
+        <!-- Output Format -->
+        <div class="setting-row">
+          <div class="setting-label">Output Format</div>
+          <div class="output-options">
+            <label><input type="radio" name="outputFormat" value="jpeg" checked> JPG</label>
+            <label><input type="radio" name="outputFormat" value="png"> PNG</label>
+            <label><input type="radio" name="outputFormat" value="webp"> WEBP</label>
+          </div>
+        </div>
+
+        <!-- Compression Mode -->
+        <div class="setting-row">
+          <div class="setting-label">Compression Mode</div>
+          <select id="compressionMode" style="width:100%; padding:0.7rem; border-radius:1.5rem;">
+            <option value="balanced">Balanced (default)</option>
+            <option value="max">Maximum Compression</option>
+            <option value="best">Best Quality</option>
+          </select>
+        </div>
+
+        <!-- Extra Smart Features (both unchecked by default) -->
+        <div class="checkbox-row">
+          <input type="checkbox" id="removeMetadata"> <label for="removeMetadata">Remove Metadata (EXIF)</label>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="autoFormat"> <label for="autoFormat">Auto-detect best format (WEBP recommended)</label>
+        </div>
+
+        <!-- Batch info -->
+        <div style="margin-top:1rem;">
+          <span id="batchCount">0 images selected</span>
+        </div>
+
+        <button class="compress-btn" id="compressBtn"><i class="fas fa-cog"></i> Compress Images</button>
+
+        <!-- Progress & Speed -->
+        <div class="progress-bar" id="progressBar"><div class="progress-fill" id="progressFill"></div></div>
+        <div class="speed-indicator" id="speedIndicator"></div>
+      </div>
+    </div>
+
+    <!-- Right: Preview & Results -->
+    <div>
+      <!-- Improved Compare slider (before/after) for single image -->
+      <div class="compare-slider" id="compareSlider" style="display: none;">
+        <img id="compareBefore" class="before" alt="before">
+        <img id="compareAfter" class="after" alt="after">
+        <div class="slider-handle" id="sliderHandle"></div>
+      </div>
+
+      <!-- Preview cards for batch -->
+      <div class="preview-grid" id="previewGrid"></div>
+
+      <!-- Result Info Panel -->
+      <div class="result-info" id="resultInfo">
+        <p>Original Size: <span id="origSize">-</span></p>
+        <p>Compressed Size: <span id="compSize">-</span></p>
+        <p>Reduction: <span id="reduction">-</span></p>
+        <p>Format: <span id="outFormat">-</span> | Resolution: <span id="outResolution">-</span></p>
+      </div>
+
+      <!-- Download Buttons -->
+      <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap;">
+        <button class="btn" id="downloadSingleBtn" style="background:#3f6ac0; color:white; border:none; padding:1rem 2rem; border-radius:3rem; font-weight:600;"><i class="fas fa-download"></i> Download (last)</button>
+        <button class="btn" id="downloadAllBtn" style="background:#1f3a6b; color:white; border:none; padding:1rem 2rem; border-radius:3rem; font-weight:600;"><i class="fas fa-file-archive"></i> Download All as ZIP</button>
+        <button class="btn" id="shareBtn" style="background:#2b4d9e; color:white; border:none; padding:1rem 2rem; border-radius:3rem; font-weight:600;"><i class="fas fa-share-alt"></i> Share</button>
+      </div>
+
+      <!-- Batch list -->
+      <div class="batch-list" id="batchList"></div>
+    </div>
+  </div>
+  <div class="footer-note">✨ Free tool – JPG, PNG, WEBP compression. Auto format, metadata removal, batch zip.</div>
+</div>
+
+<script>
+  (function() {
+    // DOM elements
+    const uploadBox = document.getElementById('uploadBox');
+    const fileInput = document.getElementById('fileInput');
+    const maxSizeSlider = document.getElementById('maxSizeSlider');
+    const maxSizeValue = document.getElementById('maxSizeValue');
+    const qualitySlider = document.getElementById('qualitySlider');
+    const qualityValue = document.getElementById('qualityValue');
+    const widthInput = document.getElementById('widthInput');
+    const heightInput = document.getElementById('heightInput');
+    const maintainRatio = document.getElementById('maintainRatio');
+    const outputFormatRadios = document.querySelectorAll('input[name="outputFormat"]');
+    const compressionMode = document.getElementById('compressionMode');
+    const removeMetadata = document.getElementById('removeMetadata');
+    const autoFormat = document.getElementById('autoFormat');
+    const compressBtn = document.getElementById('compressBtn');
+    const progressFill = document.getElementById('progressFill');
+    const speedIndicator = document.getElementById('speedIndicator');
+    const previewGrid = document.getElementById('previewGrid');
+    const batchList = document.getElementById('batchList');
+    const batchCount = document.getElementById('batchCount');
+    const compareSlider = document.getElementById('compareSlider');
+    const compareBefore = document.getElementById('compareBefore');
+    const compareAfter = document.getElementById('compareAfter');
+    const sliderHandle = document.getElementById('sliderHandle');
+    const origSizeSpan = document.getElementById('origSize');
+    const compSizeSpan = document.getElementById('compSize');
+    const reductionSpan = document.getElementById('reduction');
+    const outFormatSpan = document.getElementById('outFormat');
+    const outResolutionSpan = document.getElementById('outResolution');
+    const downloadSingleBtn = document.getElementById('downloadSingleBtn');
+    const downloadAllBtn = document.getElementById('downloadAllBtn');
+    const shareBtn = document.getElementById('shareBtn');
+
+    // State
+    let originalFiles = [];          // raw File objects
+    let compressedResults = [];      // { file, dataUrl, originalSize, compressedSize, format, width, height }
+    let isDark = false;
+
+    // Update max size display
+    maxSizeSlider.addEventListener('input', () => {
+      maxSizeValue.innerText = maxSizeSlider.value + ' KB';
+    });
+    qualitySlider.addEventListener('input', () => {
+      qualityValue.innerText = qualitySlider.value + '%';
+    });
+    document.querySelectorAll('.size-preset').forEach(preset => {
+      preset.addEventListener('click', () => {
+        const val = parseInt(preset.dataset.size);
+        maxSizeSlider.value = val;
+        maxSizeValue.innerText = val + ' KB';
+      });
+    });
+
+    // Upload handling
+    uploadBox.addEventListener('click', () => fileInput.click());
+    uploadBox.addEventListener('dragover', (e) => e.preventDefault());
+    uploadBox.addEventListener('drop', (e) => {
+      e.preventDefault();
+      handleFiles(e.dataTransfer.files);
+    });
+    fileInput.addEventListener('change', () => handleFiles(fileInput.files));
+
+    // Paste from clipboard
+    document.addEventListener('paste', (e) => {
+      const items = e.clipboardData.items;
+      for (let item of items) {
+        if (item.type.indexOf('image') !== -1) {
+          const file = item.getAsFile();
+          handleFiles([file]);
+        }
+      }
+    });
+
+    function handleFiles(fileList) {
+      originalFiles = Array.from(fileList).filter(f => f.type.match(/image\/(jpeg|png|webp)/));
+      updateBatchList();
+    }
+
+    function updateBatchList() {
+      batchCount.innerText = originalFiles.length + ' images selected';
+      batchList.innerHTML = '';
+      originalFiles.forEach((f, idx) => {
+        const item = document.createElement('div');
+        item.className = 'batch-item';
+        item.innerHTML = `<span>${idx+1}. ${f.name}</span> <span>${(f.size/1024).toFixed(1)} KB</span>`;
+        batchList.appendChild(item);
+      });
+      // Clear previous results
+      compressedResults = [];
+      previewGrid.innerHTML = '';
+      compareSlider.style.display = 'none';
+      origSizeSpan.innerText = '-';
+      compSizeSpan.innerText = '-';
+      reductionSpan.innerText = '-';
+      outFormatSpan.innerText = '-';
+      outResolutionSpan.innerText = '-';
+    }
+
+    // Compression logic
+    async function compressImage(file, index) {
+      const maxSizeMB = maxSizeSlider.value / 1024; // in MB for library
+      const quality = parseInt(qualitySlider.value) / 100;
+      let format = 'jpeg';
+      for (let radio of outputFormatRadios) {
+        if (radio.checked) format = radio.value;
+      }
+      // Auto format suggestion (only if checkbox checked)
+      if (autoFormat.checked && file.type === 'image/png' && format !== 'webp') {
+        // suggest webp (but keep user choice if override)
+        if (confirm('PNG detected. Convert to WEBP for better compression?')) format = 'webp';
+      }
+
+      // Compression mode adjustments
+      let compressionOptions = {
+        maxSizeMB: maxSizeMB,
+        maxWidthOrHeight: Math.max(widthInput.value || 9999, heightInput.value || 9999),
+        useWebWorker: true,
+        fileType: `image/${format}`,
+        initialQuality: quality,
+        alwaysKeepResolution: false,
+      };
+      if (compressionMode.value === 'max') {
+        compressionOptions.maxSizeMB = maxSizeMB * 0.7; // more aggressive
+        compressionOptions.initialQuality = Math.min(quality, 0.5);
+      } else if (compressionMode.value === 'best') {
+        compressionOptions.initialQuality = Math.max(quality, 0.9);
+        compressionOptions.maxSizeMB = maxSizeMB * 1.5; // larger allowed
+      }
+
+      // Resize dimensions if provided
+      if (widthInput.value && heightInput.value) {
+        compressionOptions.maxWidth = parseInt(widthInput.value);
+        compressionOptions.maxHeight = parseInt(heightInput.value);
+      } else if (widthInput.value) {
+        compressionOptions.maxWidth = parseInt(widthInput.value);
+      } else if (heightInput.value) {
+        compressionOptions.maxHeight = parseInt(heightInput.value);
+      }
+
+      try {
+        const compressedFile = await imageCompression(file, compressionOptions);
+        // Remove metadata if requested (by recompressing with stripped EXIF)
+        let finalFile = compressedFile;
+        if (removeMetadata.checked) {
+          // we can strip by drawing to canvas and converting
+          const bitmap = await createImageBitmap(compressedFile);
+          const canvas = document.createElement('canvas');
+          canvas.width = bitmap.width;
+          canvas.height = bitmap.height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(bitmap, 0, 0);
+          const strippedBlob = await new Promise(resolve => canvas.toBlob(resolve, `image/${format}`, quality));
+          finalFile = new File([strippedBlob], file.name.replace(/\.[^/.]+$/, '') + '.' + format, { type: `image/${format}` });
+        }
+        const dataUrl = await imageCompression.getDataUrlFromFile(finalFile);
+        return {
+          file: finalFile,
+          dataUrl,
+          originalSize: file.size,
+          compressedSize: finalFile.size,
+          format,
+          width: 0,
+          height: 0,
+        };
+      } catch (err) {
+        console.error(err);
+        return null;
+      }
+    }
+
+    compressBtn.addEventListener('click', async () => {
+      if (originalFiles.length === 0) {
+        alert('Select images first.');
+        return;
+      }
+      compressedResults = [];
+      progressFill.style.width = '0%';
+      speedIndicator.innerText = 'Compressing...';
+      const total = originalFiles.length;
+      for (let i = 0; i < total; i++) {
+        const result = await compressImage(originalFiles[i], i);
+        if (result) {
+          compressedResults.push(result);
+        }
+        const percent = ((i + 1) / total) * 100;
+        progressFill.style.width = percent + '%';
+        speedIndicator.innerText = `Processed ${i+1}/${total}`;
+      }
+      speedIndicator.innerText = 'Done';
+      renderPreviews();
+    });
+
+    function renderPreviews() {
+      previewGrid.innerHTML = '';
+      if (compressedResults.length === 0) return;
+
+      // Show first image in compare slider
+      const first = compressedResults[0];
+      compareSlider.style.display = 'block';
+      compareBefore.src = URL.createObjectURL(originalFiles[0]);
+      compareAfter.src = first.dataUrl;
+
+      // Slider functionality (improved: drag anywhere on container)
+      let isDragging = false;
+
+      function setSliderPosition(clientX) {
+        const rect = compareSlider.getBoundingClientRect();
+        let x = clientX - rect.left;
+        x = Math.max(0, Math.min(rect.width, x));
+        const percent = (x / rect.width) * 100;
+        compareAfter.style.clipPath = `inset(0 0 0 ${percent}%)`;
+        sliderHandle.style.left = percent + '%';
+      }
+
+      function startDrag(e) {
+        e.preventDefault(); // prevent image drag
+        isDragging = true;
+        setSliderPosition(e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX);
+      }
+
+      function onDrag(e) {
+        if (!isDragging) return;
+        e.preventDefault();
+        setSliderPosition(e.type.startsWith('touch') ? e.touches[0].clientX : e.clientX);
+      }
+
+      function stopDrag() {
+        isDragging = false;
+      }
+
+      // Mouse events
+      compareSlider.addEventListener('mousedown', startDrag);
+      window.addEventListener('mousemove', onDrag);
+      window.addEventListener('mouseup', stopDrag);
+
+      // Touch events for mobile
+      compareSlider.addEventListener('touchstart', startDrag, { passive: false });
+      window.addEventListener('touchmove', onDrag, { passive: false });
+      window.addEventListener('touchend', stopDrag);
+      window.addEventListener('touchcancel', stopDrag);
+
+      // Prevent default browser drag on images
+      compareBefore.draggable = false;
+      compareAfter.draggable = false;
+
+      // Update result info
+      const origSize = first.originalSize;
+      const compSize = first.compressedSize;
+      origSizeSpan.innerText = (origSize / 1024).toFixed(1) + ' KB';
+      compSizeSpan.innerText = (compSize / 1024).toFixed(1) + ' KB';
+      const reduction = ((origSize - compSize) / origSize * 100).toFixed(1);
+      reductionSpan.innerText = reduction + '%';
+      outFormatSpan.innerText = first.format.toUpperCase();
+      // Get resolution from original image
+      const img = new Image();
+      img.onload = () => {
+        outResolutionSpan.innerText = img.width + 'x' + img.height;
+      };
+      img.src = first.dataUrl;
+
+      // Preview grid for all
+      compressedResults.forEach((res, idx) => {
+        const card = document.createElement('div');
+        card.className = 'preview-card';
+        card.innerHTML = `
+          <img src="${res.dataUrl}" class="preview-image" alt="compressed">
+          <div class="preview-info">
+            <div>Before: ${(res.originalSize/1024).toFixed(1)} KB</div>
+            <div>After: ${(res.compressedSize/1024).toFixed(1)} KB</div>
+            <div>${res.format}</div>
+          </div>
+        `;
+        previewGrid.appendChild(card);
+      });
+
+      downloadSingleBtn.onclick = () => {
+        if (compressedResults.length) {
+          const res = compressedResults[0];
+          saveAs(res.file, `compressed_${res.file.name}`);
+        }
+      };
+
+      downloadAllBtn.onclick = () => {
+        const zip = new JSZip();
+        compressedResults.forEach((res, i) => {
+          zip.file(`compressed_${i+1}_${res.file.name}`, res.file);
+        });
+        zip.generateAsync({ type: 'blob' }).then(blob => {
+          saveAs(blob, 'compressed_images.zip');
+        });
+      };
+
+      shareBtn.onclick = () => {
+        if (compressedResults.length && navigator.share) {
+          navigator.share({
+            title: 'Compressed image',
+            text: `Compressed from ${(origSize/1024).toFixed(1)} KB to ${(compSize/1024).toFixed(1)} KB`,
+          });
+        } else alert('Sharing not supported');
+      };
+    }
+
+    // Dark mode
+    const lightBtn = document.getElementById('lightModeBtn');
+    const darkBtn = document.getElementById('darkModeBtn');
+    lightBtn.addEventListener('click', () => {
+      document.body.classList.remove('dark');
+      lightBtn.classList.add('active');
+      darkBtn.classList.remove('active');
+    });
+    darkBtn.addEventListener('click', () => {
+      document.body.classList.add('dark');
+      darkBtn.classList.add('active');
+      lightBtn.classList.remove('active');
+    });
+
+    // Maintain aspect ratio logic (simplified)
+    widthInput.addEventListener('input', () => {
+      // we don't auto-update height; user can manually adjust.
+    });
+  })();
+</script>
+<!-- ========== FREE IMAGE COMPRESSOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --imgcom-bg: #f0f4fa;
+        --imgcom-card-bg: #ffffff;
+        --imgcom-text: #1f3a6b;
+        --imgcom-text-secondary: #475569;
+        --imgcom-primary: #3f6ac0;
+        --imgcom-primary-dark: #2b4d9e;
+        --imgcom-border: #d0def5;
+        --imgcom-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --imgcom-radius: 1.2rem;
+        --imgcom-radius-lg: 1.8rem;
+        --imgcom-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .imgcom-content-section {
+        font-family: var(--imgcom-font);
+        background: var(--imgcom-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .imgcom-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--imgcom-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--imgcom-shadow);
+        border: 1px solid var(--imgcom-border);
+        color: var(--imgcom-text);
+        line-height: 1.7;
+    }
+
+    .imgcom-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--imgcom-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .imgcom-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .imgcom-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .imgcom-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--imgcom-text);
+        border-left: 5px solid var(--imgcom-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .imgcom-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--imgcom-primary-dark);
+    }
+    .imgcom-content-section .content-card p {
+        color: var(--imgcom-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .imgcom-content-section .content-card ul,
+    .imgcom-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--imgcom-text-secondary);
+    }
+    .imgcom-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .imgcom-content-section .content-card strong {
+        color: var(--imgcom-text);
+        font-weight: 600;
+    }
+
+    .imgcom-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .imgcom-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--imgcom-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .imgcom-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .imgcom-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .imgcom-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .imgcom-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--imgcom-border);
+        border-radius: var(--imgcom-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .imgcom-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .imgcom-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--imgcom-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .imgcom-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .imgcom-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--imgcom-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .imgcom-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--imgcom-primary);
+        color: white;
+    }
+    .imgcom-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--imgcom-border);
+        color: var(--imgcom-text-secondary);
+        font-size: 0.96rem;
+    }
+    .imgcom-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .imgcom-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--imgcom-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--imgcom-border);
+        text-align: center;
+    }
+    .imgcom-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .imgcom-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .imgcom-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .imgcom-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="imgcom-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🖼️ Free Image Compressor</h2>
+            <p>Reduce image file sizes instantly without losing quality – optimize for websites, emails, and storage.</p>
+        </div>
+
+        <p>Large image files can slow down websites, take up valuable storage space, and make sharing files more difficult. A <strong>Free Image Compressor</strong> helps solve these issues by reducing image file size while preserving as much visual quality as possible.</p>
+        <p>Whether you're a blogger, web developer, photographer, student, designer, or business owner, OrkaTool's <strong>Free Image Compressor</strong> provides a quick and convenient way to optimize images directly in your browser without installing software.</p>
+
+        <h2>What Is a Free Image Compressor?</h2>
+        <p>A <strong>Free Image Compressor</strong> is an online tool that reduces the file size of images without significantly affecting their appearance. By compressing images, you can upload files faster, improve website performance, and save storage space.</p>
+        <p>Our <strong>image compressor</strong> supports modern optimization techniques to help you <strong>compress image online</strong> quickly and efficiently. Whether you need to <strong>compress JPG</strong>, <strong>compress PNG</strong>, or optimize other supported formats, the process is simple and beginner-friendly.</p>
+        <h3>Why use an image compressor?</h3>
+        <ul>
+            <li>Reduce image file sizes</li>
+            <li>Improve website loading speed</li>
+            <li>Save storage space</li>
+            <li>Share files more easily</li>
+            <li>Optimize images for mobile devices</li>
+            <li>Speed up uploads and downloads</li>
+        </ul>
+
+        <h2>How to Use the Free Image Compressor</h2>
+        <p>Using OrkaTool's <strong>Free Image Compressor</strong> takes only a few steps:</p>
+        <ol>
+            <li>Upload one or more images from your device.</li>
+            <li>Choose your preferred compression level or quality setting.</li>
+            <li>Click the <strong>Compress</strong> button.</li>
+            <li>Wait a few seconds while the tool processes your images.</li>
+            <li>Preview the optimized version if available.</li>
+            <li>Download the compressed image and use it wherever needed.</li>
+        </ol>
+        <p>The entire process is designed to be fast, simple, and accessible for users of all experience levels.</p>
+
+        <h2>How Image Compression Works</h2>
+        <p>Image compression reduces file size by removing unnecessary data or encoding image information more efficiently.</p>
+
+        <h3>Lossy Compression</h3>
+        <p>Lossy compression permanently removes some image data to achieve much smaller file sizes. <strong>Example:</strong> Original image: 5 MB → Compressed image: 800 KB. While some quality may be reduced, the difference is often difficult to notice during normal viewing.</p>
+
+        <h3>Lossless Compression</h3>
+        <p>Lossless compression reduces file size without permanently removing visual information. <strong>Example:</strong> Original image: 2 MB → Compressed image: 1.5 MB. This method is useful when maintaining original quality is important.</p>
+
+        <h3>Metadata Removal</h3>
+        <p>Some images contain metadata such as camera settings, GPS information, and timestamps. Removing unnecessary metadata can further reduce file size.</p>
+
+        <h3>Efficient Encoding</h3>
+        <p>Modern compression algorithms reorganize image data into more efficient formats while preserving visual appearance.</p>
+
+        <h2>Benefits of Compressing Images</h2>
+        <p>Using a <strong>Free Image Compressor</strong> offers many advantages:</p>
+        <ul>
+            <li>Faster website loading times</li>
+            <li>Reduced storage requirements</li>
+            <li>Lower bandwidth consumption</li>
+            <li>Easier sharing through email and messaging apps</li>
+            <li>Better user experience on mobile devices</li>
+            <li>Improved page performance</li>
+            <li>Potential SEO benefits from faster-loading pages</li>
+            <li>Faster uploads and downloads</li>
+            <li>Reduced hosting costs for image-heavy websites</li>
+        </ul>
+        <p>For website owners and bloggers, even small reductions in image size can noticeably improve page speed.</p>
+
+        <h2>Features of Our Free Image Compressor</h2>
+        <p>OrkaTool provides a convenient and reliable image optimization experience. Key features include:</p>
+        <ul>
+            <li>✅ Instant image compression</li>
+            <li>✅ Browser-based processing</li>
+            <li>✅ No software installation required</li>
+            <li>✅ Completely free to use</li>
+            <li>✅ Support for JPG, PNG, WebP, and other common formats where applicable</li>
+            <li>✅ Batch compression for multiple images</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Fast processing speeds</li>
+            <li>✅ Privacy-focused handling of uploaded files</li>
+            <li>✅ Easy download of optimized images</li>
+        </ul>
+        <p>Whether you need a <strong>photo compressor</strong>, <strong>image size reducer</strong>, or <strong>online image compressor</strong>, the tool is built to simplify your workflow.</p>
+
+        <h2>Lossy vs Lossless Image Compression</h2>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Lossy Compression</th><th>Lossless Compression</th></tr></thead>
+            <tbody>
+                <tr><td>File Size</td><td>Much smaller</td><td>Moderately smaller</td></tr>
+                <tr><td>Image Quality</td><td>Slight reduction possible</td><td>Original quality preserved</td></tr>
+                <tr><td>Compression Ratio</td><td>High</td><td>Moderate</td></tr>
+                <tr><td>Best For</td><td>Websites, blogs, social media</td><td>Logos, graphics, archives</td></tr>
+                <tr><td>Advantages</td><td>Maximum space savings</td><td>No quality loss</td></tr>
+                <tr><td>Limitations</td><td>May lose fine details</td><td>Less dramatic size reduction</td></tr>
+            </tbody>
+        </table>
+        <p><strong>When should you choose each?</strong> Choose <strong>lossy compression</strong> when reducing file size is the highest priority, such as for websites or online galleries. Choose <strong>lossless compression</strong> when maintaining exact image quality is more important than achieving the smallest possible file.</p>
+
+        <h2>When Should You Compress Images?</h2>
+        <p>Image compression is useful in many everyday situations.</p>
+        <h3>Website Optimization</h3>
+        <p>Smaller images help pages load faster and improve visitor experience.</p>
+        <h3>Blog Posts</h3>
+        <p>Optimized images reduce loading delays while keeping articles visually appealing.</p>
+        <h3>E-commerce Stores</h3>
+        <p>Compressed product photos improve shopping experiences without sacrificing presentation.</p>
+        <h3>Social Media</h3>
+        <p>Reduce upload times while maintaining attractive visuals.</p>
+        <h3>Email Attachments</h3>
+        <p>Smaller files are easier to send and receive.</p>
+        <h3>Cloud Storage</h3>
+        <p>Save valuable storage space by reducing file sizes.</p>
+        <h3>Online Portfolios</h3>
+        <p>Designers and photographers can showcase work more efficiently.</p>
+        <h3>Mobile Applications</h3>
+        <p>Compressed assets reduce download sizes and improve app performance.</p>
+
+        <h2>Best Practices for Image Optimization</h2>
+        <p>To achieve the best balance between quality and performance:</p>
+        <ul>
+            <li>Choose the appropriate image format for your needs.</li>
+            <li>Compress images before uploading them online.</li>
+            <li>Resize oversized images instead of uploading unnecessarily large versions.</li>
+            <li>Balance image quality with file size.</li>
+            <li>Keep original backups before heavy compression.</li>
+            <li>Test images on desktop and mobile devices.</li>
+            <li>Use responsive image sizes when building websites.</li>
+            <li>Regularly optimize older media libraries.</li>
+        </ul>
+        <p>Following these practices helps maintain professional-looking visuals while improving efficiency.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Avoid these common errors when optimizing images:</p>
+        <h3>Excessive Compression</h3>
+        <p>Over-compressing can create visible artifacts and reduce image quality.</p>
+        <h3>Uploading Oversized Images</h3>
+        <p>Using much larger dimensions than necessary wastes bandwidth and storage.</p>
+        <h3>Choosing the Wrong Format</h3>
+        <p>Photographs often perform well as JPG files, while graphics with transparency may be better suited to PNG or WebP.</p>
+        <h3>Compressing Images Multiple Times</h3>
+        <p>Repeated lossy compression can noticeably reduce quality over time.</p>
+        <h3>Ignoring Responsive Design</h3>
+        <p>Serving extremely large images to mobile devices may slow loading unnecessarily.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is a Free Image Compressor? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A Free Image Compressor is a tool that reduces image file sizes while maintaining acceptable visual quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does image compression reduce quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It depends on the compression method. Lossless compression preserves quality, while lossy compression may make minor quality reductions to achieve smaller file sizes.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is the difference between lossy and lossless compression? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Lossy compression sacrifices some image data for greater size reduction, while lossless compression preserves all visual information.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I compress JPG and PNG images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Most modern image compressors support JPG and PNG files, and many also support formats such as WebP.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool's <strong>Free Image Compressor</strong> is available for users without cost.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does the tool store uploaded images? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool is designed to process images for compression. Users should review the site's privacy practices for details on data handling.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I compress multiple images at once? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>If batch processing is supported, you can upload and compress several images together, saving time.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is image compression useful for SEO? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Faster-loading pages often provide a better user experience, and optimized images can contribute to improved website performance.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use compressed images for websites? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. Compressing website images is a common practice for improving page speed and reducing bandwidth usage.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does compression make uploads faster? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Smaller files generally upload and download more quickly than larger ones.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Should I keep the original image? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Maintaining an original copy allows you to make future edits without quality loss.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Which image format should I use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>JPG works well for photographs, PNG is useful for graphics with transparency, and WebP often provides excellent compression while maintaining good quality.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Optimize your images in seconds</h2>
+            <p>A <strong>Free Image Compressor</strong> is an essential tool for anyone who wants to optimize images for the web, reduce storage usage, or improve sharing efficiency. With OrkaTool's free compressor, you can reduce image sizes quickly, optimize files for faster loading, and maintain impressive visual quality—all directly in your browser.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.imgcom-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE IMAGE COMPRESSOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

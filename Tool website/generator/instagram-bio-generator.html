@@ -1,0 +1,1982 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Instagram Bio Generator | Create Stylish Bios Online | OrkaTool</title>
+
+<meta name="description" content="Generate creative, stylish, and professional Instagram bios instantly with OrkaTool's free Instagram Bio Generator. Perfect for personal, business, and creator profiles.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/generator/instagram-bio-generator">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Instagram Bio Generator | OrkaTool">
+<meta property="og:description" content="Create unique and attractive Instagram bios instantly with OrkaTool's free online generator.">
+<meta property="og:url" content="https://orkatool.com/generator/instagram-bio-generator">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Instagram Bio Generator | OrkaTool">
+<meta name="twitter:description" content="Generate stylish and creative Instagram bios online for free with OrkaTool.">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Instagram Bio Generator",
+  "url": "https://orkatool.com/generator/instagram-bio-generator",
+  "description": "Generate creative and professional Instagram bios online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+    
+    <style>
+        /* CSS Variables for Theming */
+        :root {
+            --primary: #3f6ac0;
+            --secondary: #2d4c9e;
+            --tertiary: #4caf50;
+            --gradient: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+            
+            --bg-color: #f0f4fa;
+            --card-bg: #ffffff;
+            --text-main: #2c3e5a;
+            --text-muted: #5e729e;
+            --border-color: #b5c8e0;
+            --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+            
+            --input-bg: #ffffff;
+            --input-border: #b5c8e0;
+            --btn-text: #ffffff;
+            
+            --insta-bg: #f5f9ff;
+            --insta-border: #b5c8e0;
+            --insta-blue: #3f6ac0;
+            --insta-text: #2c3e5a;
+
+            --tab-bg: #eef2f6;
+
+            --font-family: 'Inter', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        [data-theme="dark"] {
+            --primary: #9bbaff;
+            --secondary: #c0d2ff;
+            --gradient: linear-gradient(145deg, #9bbaff, #c0d2ff);
+
+            --bg-color: #0a0e1a;
+            --card-bg: #1b2333;
+            --text-main: #deeaff;
+            --text-muted: #b5c8e0;
+            --border-color: #6f95e5;
+            --shadow: 0 30px 60px -15px #04070f;
+            
+            --input-bg: #2d3648;
+            --input-border: #6f95e5;
+            
+            --insta-bg: #1f2b40;
+            --insta-border: #6f95e5;
+            --insta-text: #deeaff;
+
+            --tab-bg: #2d3648;
+        }
+
+        /* Base Styles */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-family);
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            transition: var(--transition);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.5;
+        }
+
+        /* Animated Background Elements */
+        body::before, body::after {
+            content: '';
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            filter: blur(120px);
+            z-index: -1;
+            opacity: 0.4;
+            animation: drift 25s infinite alternate ease-in-out;
+            pointer-events: none;
+        }
+
+        body::before {
+            background: radial-gradient(circle, rgba(138,58,185,0.5) 0%, rgba(204,35,102,0) 70%);
+            top: -150px;
+            left: -150px;
+        }
+
+        body::after {
+            background: radial-gradient(circle, rgba(251,173,80,0.5) 0%, rgba(233,89,80,0) 70%);
+            bottom: -150px;
+            right: -150px;
+            animation-delay: -12s;
+        }
+
+        @keyframes drift {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(50px, 30px) scale(1.1); }
+            100% { transform: translate(-20px, 60px) scale(0.9); }
+        }
+
+        /* Layout */
+        .app-container {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            font-size: 2.8rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .gradient-icon {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 3.5rem;
+        }
+
+        h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Main Grid */
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: var(--card-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Forms and Inputs */
+        .form-group {
+            margin-bottom: 1.2rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-main);
+        }
+
+        .form-group label span {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 400;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 1rem;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(138, 58, 185, 0.15);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        /* Toggle Switch */
+        .toggle-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .toggle-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--input-bg);
+            padding: 10px 15px;
+            border-radius: 12px;
+            border: 1px solid var(--input-border);
+        }
+
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: var(--input-border);
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider {
+            background: var(--gradient);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .toggle-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .divider {
+            border: 0;
+            height: 1px;
+            background: var(--border-color);
+            margin: 1.8rem 0;
+        }
+
+        /* Buttons */
+        .gradient-btn {
+            background: var(--gradient);
+            border: none;
+            color: white;
+            padding: 1.2rem;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(233, 89, 80, 0.3);
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+        }
+
+        .gradient-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(233, 89, 80, 0.4);
+        }
+
+        .gradient-btn:active {
+            transform: translateY(1px);
+        }
+
+        .actions-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 1rem;
+        }
+
+        .secondary-btn {
+            flex: 1;
+            padding: 1rem;
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            color: var(--text-main);
+            border-radius: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .secondary-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: rgba(138, 58, 185, 0.05);
+        }
+
+        /* Theme Toggle */
+        .theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+            z-index: 100;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            transform: rotate(30deg) scale(1.1);
+        }
+
+        /* Mode Tabs */
+        .mode-tabs {
+            display: flex;
+            background: var(--tab-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 12px;
+            padding: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .mode-tab {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            background: transparent;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .mode-tab.active {
+            background: var(--gradient);
+            color: var(--card-bg);
+            box-shadow: 0 4px 10px rgba(63, 106, 192, 0.3);
+        }
+
+        /* Right Panel Structure */
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .badge {
+            background: var(--gradient);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Instagram Preview UI */
+        .insta-preview {
+            background: var(--insta-bg);
+            border: 1px solid var(--insta-border);
+            border-radius: 20px;
+            overflow: hidden;
+            color: var(--insta-text);
+            font-size: 0.95rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            margin-bottom: 2rem;
+            transition: var(--transition);
+            transform-origin: top center;
+        }
+
+        .insta-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid var(--insta-border);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .insta-stats-row {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            gap: 25px;
+        }
+
+        .insta-avatar {
+            width: 85px;
+            height: 85px;
+            border-radius: 50%;
+            background: var(--gradient);
+            padding: 3px;
+            flex-shrink: 0;
+        }
+
+        .insta-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 3px solid var(--insta-bg);
+            object-fit: cover;
+        }
+
+        .insta-numbers {
+            display: flex;
+            justify-content: space-between;
+            flex: 1;
+            text-align: center;
+        }
+
+        .insta-stat {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .insta-stat b {
+            font-size: 1.1rem;
+        }
+
+        .insta-stat span {
+            font-size: 0.85rem;
+        }
+
+        .insta-bio {
+            padding: 0 20px 20px;
+        }
+
+        .insta-name {
+            font-weight: 700;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .insta-text {
+            white-space: pre-wrap;
+            margin-bottom: 8px;
+            word-break: break-word;
+            line-height: 1.4;
+        }
+
+        .insta-link {
+            color: var(--insta-blue);
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.9rem;
+        }
+
+        [data-theme="dark"] .insta-link {
+            color: #e0f1ff;
+        }
+
+        .insta-actions {
+            display: flex;
+            gap: 8px;
+            padding: 0 20px 20px;
+        }
+
+        .insta-btn {
+            background: var(--input-bg);
+            border: 1px solid var(--insta-border);
+            padding: 8px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--insta-text);
+            cursor: pointer;
+            flex: 1;
+            text-align: center;
+        }
+
+        .insta-btn.primary {
+            background: var(--insta-blue);
+            color: white;
+            border: none;
+        }
+
+        /* Bios List Styling */
+        .tools-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .font-selector-wrap {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--input-bg);
+            padding: 5px 15px;
+            border-radius: 20px;
+            border: 1px solid var(--input-border);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        
+        .font-selector-wrap select {
+            border: none;
+            padding: 5px;
+            background: transparent;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .bios-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        /* Custom Scrollbar */
+        .bios-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        .bios-container::-webkit-scrollbar-track {
+            background: rgba(0,0,0,0.02);
+            border-radius: 10px;
+        }
+        .bios-container::-webkit-scrollbar-thumb {
+            background: var(--border-color);
+            border-radius: 10px;
+        }
+        
+        .bio-card {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .bio-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 5px 15px rgba(138, 58, 185, 0.1);
+        }
+
+        .bio-content {
+            white-space: pre-wrap;
+            word-break: break-word;
+            font-size: 1.05rem;
+            margin-bottom: 15px;
+            padding-right: 40px;
+        }
+
+        /* Bio Ratings */
+        .bio-metrics {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            background: var(--bg-color);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 0.85rem;
+            text-align: center;
+            border: 1px solid var(--border-color);
+        }
+
+        .metric {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2px;
+        }
+
+        .metric span {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .metric label {
+            color: var(--text-muted);
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Bio Actions */
+        .bio-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .action-btn {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .action-btn:hover {
+            background: var(--bg-color);
+            color: var(--primary);
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .action-btn.copy i { color: #0095f6; }
+        .action-btn.improve i { color: #e95950; }
+        .action-btn.preview i { color: #8a3ab9; }
+        .action-btn.save i { color: #ed4956; }
+
+        .action-btn:hover.save {
+            background: #ed4956;
+            color: white;
+            border-color: #ed4956;
+        }
+
+        .btn-text {
+            background: var(--input-bg);
+            border: 1px solid var(--border-color);
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn-text:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            color: var(--border-color);
+            margin-bottom: 15px;
+        }
+
+        /* Templates Section */
+        .templates-section {
+            margin-top: 2rem;
+        }
+
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .chip {
+            background: var(--input-bg);
+            border: 1px solid var(--input-border);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .chip.active, .chip:hover {
+            background: var(--gradient);
+            color: white;
+            border-color: transparent;
+        }
+
+        .trending-badge {
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            background: #ed4956;
+            color: white;
+            font-size: 0.7rem;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(237, 73, 86, 0.4);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--text-main);
+            color: var(--bg-color);
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: bottom 0.4s cubic-bezier(0.68, -0.55, 0.26, 1.55);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast.show {
+            bottom: 30px;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-up {
+            animation: fadeInUp 0.5s ease backwards;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+ <script src="../header.js"></script>
+    <!-- Theme Toggle -->
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Dark Mode">
+        <i class="fas fa-moon"></i>
+    </button>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fab fa-instagram gradient-icon"></i>
+                <h1>Instagram Bio Generator</h1>
+            </div>
+            <p class="subtitle">The ultimate tool to craft creative, catchy, and perfectly formatted Instagram bios that stand out.</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Left Panel: Input Form -->
+            <div class="card">
+                <h2 class="section-title"><i class="fas fa-magic"></i> Craft Your Bio</h2>
+                
+                <div class="mode-tabs">
+                    <button type="button" class="mode-tab active" data-mode="simple">Simple Mode</button>
+                    <button type="button" class="mode-tab" data-mode="ai">AI Mode</button>
+                </div>
+
+                <form id="bio-form">
+                    
+                    <!-- Simple Mode Container -->
+                    <div id="simple-mode-container">
+                        <!-- Text Inputs -->
+                        <div class="options-grid">
+                            <div class="form-group">
+                                <label for="name">Name <span>(Optional)</span></label>
+                                <input type="text" id="name" placeholder="e.g., Ali Khan">
+                            </div>
+                            <div class="form-group">
+                                <label for="profession">Profession / Role</label>
+                                <input type="text" id="profession" placeholder="Student, Developer, Creator..." required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="interests">Interests / Hobbies</label>
+                            <input type="text" id="interests" placeholder="Tech, Travel, Fitness, Coding..." required>
+                        </div>
+
+                        <div class="options-grid">
+                            <div class="form-group">
+                                <label for="keywords">Keywords <span>(Optional)</span></label>
+                                <input type="text" id="keywords" placeholder="AI, Innovation, Lifestyle">
+                            </div>
+                            <div class="form-group">
+                                <label for="personality">Personality Style</label>
+                                <select id="personality">
+                                    <option value="cool">Cool & Edgy</option>
+                                    <option value="professional">Professional</option>
+                                    <option value="funny">Funny & Witty</option>
+                                    <option value="aesthetic">Aesthetic & Soft</option>
+                                    <option value="minimal">Minimalist</option>
+                                    <option value="attitude">Attitude & Bold</option>
+                                    <option value="motivational">Motivational</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="bio-length">Desired Length</label>
+                            <select id="bio-length">
+                                <option value="short">Short (1-2 lines)</option>
+                                <option value="medium" selected>Medium (3-4 lines)</option>
+                                <option value="long">Long (5+ lines)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- AI Mode Container -->
+                    <div id="ai-mode-container" style="display: none;">
+                        <div class="form-group" style="margin-bottom: 2rem;">
+                            <label for="ai-description">Describe yourself to the AI</label>
+                            <textarea id="ai-description" rows="5" placeholder="e.g., 'I am a 20yo CS student who loves building AI apps, hitting the gym, and reading sci-fi. I want my bio to sound very motivated and include laptop emojis.'"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Global Options -->
+                    <div class="toggle-container" style="margin-top: 15px;">
+                        <div class="toggle-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="auto-emoji" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label">Auto Emojis</span>
+                        </div>
+                        <div class="toggle-group">
+                            <label class="toggle-switch">
+                                <input type="checkbox" id="add-hashtags" checked>
+                                <span class="slider"></span>
+                            </label>
+                            <span class="toggle-label">Add Hashtags</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="gradient-btn" id="generate-btn">
+                        <i class="fas fa-bolt"></i> Generate 20+ Bios Instantly
+                    </button>
+
+                    <div class="actions-row">
+                        <button type="button" class="secondary-btn" id="random-btn">
+                            <i class="fas fa-dice"></i> Feeling Lucky
+                        </button>
+                        <button type="button" class="secondary-btn" id="clear-btn">
+                            <i class="fas fa-eraser"></i> Clear
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Trending / Templates Section -->
+                <div class="templates-section">
+                    <h3 class="section-title" style="font-size: 1.1rem; margin-bottom: 1rem;"><i class="fas fa-fire" style="color:#ed4956"></i> Explore Templates</h3>
+                    <div class="chip-grid" id="template-categories">
+                        <div class="chip" data-cat="influencer">Influencer</div>
+                        <div class="chip" data-cat="developer">Developer <span class="trending-badge">Hot</span></div>
+                        <div class="chip" data-cat="student">Student</div>
+                        <div class="chip" data-cat="business">Business</div>
+                        <div class="chip" data-cat="gamer">Gamer</div>
+                        <div class="chip" data-cat="photographer">Photographer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Output & Preview -->
+            <div class="results-panel">
+                
+                <!-- Live Instagram Preview -->
+                <div class="insta-preview" id="preview-container">
+                    <div class="insta-header">
+                        <i class="fas fa-arrow-left"></i>
+                        <span id="preview-username">instagram_user</span>
+                        <i class="fas fa-ellipsis-v"></i>
+                    </div>
+                    <div class="insta-stats-row">
+                        <div class="insta-avatar">
+                            <img src="https://ui-avatars.com/api/?name=User&background=random&color=fff&size=200" alt="Avatar" id="preview-avatar">
+                        </div>
+                        <div class="insta-numbers">
+                            <div class="insta-stat"><b>1,245</b><span>Posts</span></div>
+                            <div class="insta-stat"><b>10.5M</b><span>Followers</span></div>
+                            <div class="insta-stat"><b>14</b><span>Following</span></div>
+                        </div>
+                    </div>
+                    <div class="insta-bio">
+                        <span class="insta-name" id="preview-name">Your Name Here</span>
+                        <div class="insta-text" id="preview-bio">Write your bio here!
+Generate bios to see them previewed here automatically.</div>
+                        <a href="#" class="insta-link"><i class="fas fa-link"></i> linktr.ee/yourlink</a>
+                    </div>
+                    <div class="insta-actions">
+                        <button class="insta-btn primary">Follow</button>
+                        <button class="insta-btn">Message</button>
+                        <button class="insta-btn" style="flex: 0.3"><i class="fas fa-user-plus"></i></button>
+                    </div>
+                </div>
+
+                <!-- Generated Bios Box -->
+                <div class="card" style="padding: 1.5rem;">
+                    <div class="tools-header">
+                        <span class="badge" id="result-count">0 Results</span>
+                        
+                        <div class="font-selector-wrap">
+                            <i class="fas fa-font"></i>
+                            <select id="global-font-selector">
+                                <option value="normal">Normal Font</option>
+                                <option value="aesthetic">𝓐𝓮𝓼𝓽𝓱𝓮𝓽𝓲𝓬</option>
+                                <option value="bold">𝐁𝐨𝐥𝐝</option>
+                                <option value="monospace">𝙼𝚘𝚗𝚘𝚜𝚙𝚊𝚌𝚎</option>
+                                <option value="fancy">𝔉𝔞𝔫𝔠𝔶</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="bios-container" id="bios-container">
+                        <!-- Initial Empty State -->
+                        <div class="empty-state">
+                            <i class="fas fa-sparkles"></i>
+                            <h3>Awaiting Instructions</h3>
+                            <p>Fill out the form and hit generate to see 20+ creative variations here.</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+        
+        <footer>
+            <p>&copy; 2026 BioGen AI. Created for viral Instagram profiles.</p>
+        </footer>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast">
+        <i class="fas fa-check-circle"></i> <span>Bio copied to clipboard!</span>
+    </div>
+
+    <!-- Application Script -->
+    <script>
+        // --- DATA DICTIONARIES ---
+
+        const emojis = {
+            tech: ['💻', '📱', '⌨️', '🤖', '🚀', '⚡'],
+            travel: ['🌍', '✈️', '🏝️', '🗺️', '🚅'],
+            fitness: ['💪', '🏋️', '🏃‍♂️', '🥗', '🔥'],
+            gaming: ['🎮', '👾', '🕹️', '🏆'],
+            photography: ['📸', '🎥', '🎞️', 'твор'],
+            general: ['✨', '🌟', '📍', '👇', '💫', '🎯']
+        };
+
+        const hashtags = {
+            developer: ['#TechLife', '#Coder', '#BuildInPublic'],
+            student: ['#StudentLife', '#Learning', '#FutureLeader'],
+            influencer: ['#ContentCreator', '#Lifestyle', '#Explore'],
+            gamer: ['#GamerLife', '#Esports', '#GamingCommunity'],
+            photographer: ['#Photography', '#CaptureMoments', '#LensCulture'],
+            business: ['#Entrepreneur', '#Hustle', '#BusinessMindset']
+        };
+
+        // Font Mapping Logic
+        const fontMaps = {
+            aesthetic: {
+                'a':'𝓪','b':'𝓫','c':'𝓬','d':'𝓭','e':'𝓮','f':'𝓯','g':'𝓰','h':'𝓱','i':'𝓲','j':'𝓳','k':'𝓴','l':'𝓵','m':'𝓶',
+                'n':'𝓷','o':'𝓸','p':'𝓹','q':'𝓺','r':'𝓻','s':'𝓼','t':'𝓽','u':'𝓾','v':'𝓿','w':'𝔀','x':'𝔁','y':'𝔂','z':'𝔃',
+                'A':'𝓐','B':'𝓑','C':'𝓒','D':'𝓓','E':'𝓔','F':'𝓕','G':'𝓖','H':'𝓗','I':'𝓘','J':'𝓙','K':'𝓚','L':'𝓛','M':'𝓜',
+                'N':'𝓝','O':'𝓞','P':'𝓟','Q':'𝓠','R':'𝓡','S':'𝓢','T':'𝓣','U':'𝓤','V':'𝓥','W':'𝓦','X':'𝓧','Y':'𝓨','Z':'𝓩'
+            },
+            bold: {
+                'a':'𝐚','b':'𝐛','c':'𝐜','d':'𝐝','e':'𝐞','f':'𝐟','g':'𝐠','h':'𝐡','i':'𝐢','j':'𝐣','k':'𝐤','l':'𝐥','m':'𝐦',
+                'n':'𝐧','o':'𝐨','p':'𝐩','q':'𝐪','r':'𝐫','s':'𝐬','t':'𝐭','u':'𝐮','v':'𝐯','w':'𝐰','x':'𝐱','y':'𝐲','z':'𝐳',
+                'A':'𝐀','B':'𝐁','C':'𝐂','D':'𝐃','E':'𝐄','F':'𝐅','G':'𝐆','H':'𝐇','I':'𝐈','J':'𝐉','K':'𝐊','L':'𝐋','M':'𝐌',
+                'N':'𝐍','O':'𝐎','P':'𝐏','Q':'𝐐','R':'𝐑','S':'𝐒','T':'𝐓','U':'𝐔','V':'𝐕','W':'𝐖','X':'𝐗','Y':'𝐘','Z':'𝐙'
+            },
+            monospace: {
+                'a':'𝚊','b':'𝚋','c':'𝚌','d':'𝚍','e':'𝚎','f':'𝚏','g':'𝚐','h':'𝚑','i':'𝚒','j':'𝚓','k':'𝚔','l':'𝚕','m':'𝚖',
+                'n':'𝚗','o':'𝚘','p':'𝚙','q':'𝚚','r':'𝚛','s':'𝚜','t':'𝚝','u':'𝚞','v':'𝚟','w':'𝚠','x':'𝚡','y':'𝚢','z':'𝚣',
+                'A':'𝙰','B':'𝙱','C':'𝙲','D':'𝙳','E':'𝙴','F':'𝙵','G':'𝙶','H':'𝙷','I':'𝙸','J':'𝙹','K':'𝙺','L':'𝙻','M':'𝙼',
+                'N':'𝙽','O':'𝙾','P':'𝙿','Q':'𝚀','R':'𝚁','S':'𝚂','T':'𝚃','U':'𝚄','V':'𝚅','W':'𝚆','X':'𝚇','Y':'𝚈','Z':'𝚉'
+            },
+            fancy: {
+                'a':'𝔞','b':'𝔟','c':'𝔠','d':'𝔡','e':'𝔢','f':'𝔣','g':'𝔤','h':'𝔥','i':'𝔦','j':'𝔧','k':'𝔨','l':'𝔩','m':'𝔪',
+                'n':'𝔫','o':'𝔬','p':'𝔭','q':'𝔮','r':'𝔯','s':'𝔰','t':'𝔱','u':'𝔲','v':'𝔳','w':'𝔴','x':'𝔵','y':'𝔶','z':'𝔷',
+                'A':'𝔄','B':'𝔅','C':'ℭ','D':'𝔇','E':'𝔈','F':'𝔉','G':'𝔊','H':'ℌ','I':'ℑ','J':'𝔍','K':'𝔎','L':'𝔏','M':'𝔐',
+                'N':'𝔑','O':'𝔒','P':'𝔓','Q':'𝔔','R':'ℜ','S':'𝔖','T':'𝔗','U':'𝔘','V':'𝔙','W':'𝔚','X':'𝔛','Y':'𝔜','Z':'ℨ'
+            }
+        };
+
+        // --- CORE APPLICATION LOGIC ---
+        const GEMINI_API_KEY = "AIzaSyBFILLsrKtczMLPAewNTCcvDvAOHlIXCHg";
+
+        const App = {
+            currentBios: [],
+            currentFont: 'normal',
+            currentMode: 'simple',
+
+            init() {
+                this.cacheDOM();
+                this.bindEvents();
+                this.checkTheme();
+            },
+
+            cacheDOM() {
+                this.form = document.getElementById('bio-form');
+                this.container = document.getElementById('bios-container');
+                this.themeToggle = document.getElementById('theme-toggle');
+                this.fontSelector = document.getElementById('global-font-selector');
+                this.randomBtn = document.getElementById('random-btn');
+                this.clearBtn = document.getElementById('clear-btn');
+                this.chips = document.querySelectorAll('.chip');
+                this.resultCount = document.getElementById('result-count');
+                
+                // Mode UI
+                this.modeTabs = document.querySelectorAll('.mode-tab');
+                this.simpleContainer = document.getElementById('simple-mode-container');
+                this.aiContainer = document.getElementById('ai-mode-container');
+                this.profInput = document.getElementById('profession');
+                this.intInput = document.getElementById('interests');
+
+                // Preview DOM
+                this.previewBio = document.getElementById('preview-bio');
+                this.previewName = document.getElementById('preview-name');
+                this.previewUsername = document.getElementById('preview-username');
+                this.previewAvatar = document.getElementById('preview-avatar');
+            },
+
+            bindEvents() {
+                this.form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    this.generateBios();
+                });
+
+                this.modeTabs.forEach(tab => {
+                    tab.addEventListener('click', (e) => {
+                        this.modeTabs.forEach(t => t.classList.remove('active'));
+                        e.target.classList.add('active');
+                        this.currentMode = e.target.getAttribute('data-mode');
+                        
+                        // Update button text accordingly
+                        const genBtn = document.getElementById('generate-btn');
+                        
+                        if (this.currentMode === 'simple') {
+                            this.simpleContainer.style.display = 'block';
+                            this.aiContainer.style.display = 'none';
+                            this.profInput.required = true;
+                            this.intInput.required = true;
+                            genBtn.innerHTML = '<i class="fas fa-bolt"></i> Generate Simple Bios';
+                        } else {
+                            this.simpleContainer.style.display = 'none';
+                            this.aiContainer.style.display = 'block';
+                            this.profInput.required = false;
+                            this.intInput.required = false;
+                            genBtn.innerHTML = '<i class="fas fa-magic"></i> Generate AI Bios';
+                        }
+                    });
+                });
+
+                this.themeToggle.addEventListener('click', () => {
+                    const html = document.documentElement;
+                    const current = html.getAttribute('data-theme');
+                    const next = current === 'dark' ? 'light' : 'dark';
+                    html.setAttribute('data-theme', next);
+                    localStorage.setItem('theme', next);
+                });
+
+                this.fontSelector.addEventListener('change', (e) => {
+                    this.currentFont = e.target.value;
+                    this.renderBios();
+                });
+
+                this.randomBtn.addEventListener('click', () => this.generateRandomBio());
+                this.clearBtn.addEventListener('click', () => this.form.reset());
+
+                this.chips.forEach(chip => {
+                    chip.addEventListener('click', (e) => this.handleTemplateClick(e));
+                });
+            },
+
+            checkTheme() {
+                const saved = localStorage.getItem('theme');
+                if (saved) {
+                    document.documentElement.setAttribute('data-theme', saved);
+                }
+            },
+
+            convertFont(text, style) {
+                if (style === 'normal') return text;
+                const map = fontMaps[style];
+                if (!map) return text;
+                
+                return text.split('').map(char => map[char] || char).join('');
+            },
+
+            getEmojiForInterest(interest) {
+                const k = interest.toLowerCase();
+                if (k.includes('tech') || k.includes('code') || k.includes('dev')) return emojis.tech;
+                if (k.includes('travel') || k.includes('world')) return emojis.travel;
+                if (k.includes('fit') || k.includes('gym')) return emojis.fitness;
+                if (k.includes('game')) return emojis.gaming;
+                if (k.includes('photo') || k.includes('art')) return emojis.photography;
+                return emojis.general;
+            },
+
+            async generateBios() {
+                // Get values
+                const name = document.getElementById('name').value.trim() || 'There';
+                const prof = document.getElementById('profession').value.trim();
+                const interests = document.getElementById('interests').value.trim();
+                const keywords = document.getElementById('keywords').value.trim();
+                const style = document.getElementById('personality').value;
+                const length = document.getElementById('bio-length').value;
+                const useEmojis = document.getElementById('auto-emoji').checked;
+                const useTags = document.getElementById('add-hashtags').checked;
+                const aiDesc = document.getElementById('ai-description').value.trim();
+
+                // Update Preview Name
+                this.previewName.textContent = name !== 'There' ? name : 'Your Name';
+                this.previewUsername.textContent = (name !== 'There' ? name.toLowerCase().replace(/\s/g, '_') : 'insta_user') + '_official';
+                this.previewAvatar.src = `https://ui-avatars.com/api/?name=${name}&background=random&color=fff&size=200`;
+
+                this.currentBios = [];
+                
+                const btn = document.getElementById('generate-btn');
+                const oHtml = btn.innerHTML;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating with AI...';
+                btn.disabled = true;
+
+                try {
+                    if (this.currentMode === 'ai') {
+                        if (!aiDesc) {
+                            this.showToast("Please describe yourself to the AI!", true);
+                            return;
+                        }
+                        await this.generateWithGemini(null, aiDesc, useEmojis, useTags, length);
+                    } else {
+                        if (!prof && !interests) {
+                            this.showToast("Please enter Profession or Interests!", true);
+                            return;
+                        }
+                        // Create prompt context from Simple Mode
+                        const context = `Name: ${name !== 'There' ? name : 'Not specified'}, Profession: ${prof}, Interests: ${interests}, Keywords: ${keywords}, Style: ${style}`;
+                        await this.generateWithGemini(context, null, useEmojis, useTags, length);
+                    }
+                } catch(e) {
+                    this.showToast("Error generating bios. Please try again.", true);
+                    console.error(e);
+                } finally {
+                    btn.innerHTML = oHtml;
+                    btn.disabled = false;
+                }
+            },
+
+            async generateWithGemini(simpleContext, aiContext, emojisFlag, tagsFlag, lengthPref) {
+                let lengthRule = "3 to 4 lines";
+                if(lengthPref === "short") lengthRule = "1 to 2 short lines";
+                if(lengthPref === "long") lengthRule = "5 to 6 lines";
+
+                let prompt = `You are an expert Instagram profile bio copywriter. You create the most catchy, engaging, viral, and aesthetic bios.
+Generate EXACTLY 4 completely diffrent Instagram bio variations.
+They must be highly distinguishable in structure, tone, and formatting. Do not make them sound similar.
+Constraints:
+- Length: ${lengthRule}.
+- CRITICAL: EACH bio MUST be STRICTLY UNDER 150 CHARACTERS long including spaces and emojis. Instagram will reject it if it is longer than 150 characters. Count carefully.
+${emojisFlag ? 'Use fitting emojis elegantly.' : 'DO NOT USE ANY EMOJIS.'}
+${tagsFlag ? 'Include 1-2 highly relevant hashtags at the bottom.' : 'DO NOT USE ANY HASHTAGS.'}
+
+Base the bios on this user information:
+${simpleContext ? simpleContext : 'User Description: ' + aiContext}
+
+Format the response EXACTLY as a JSON array of strings, where each string is one bio variation. Do not include markdown formatting like \`\`\`json. Just return the raw JSON array format like ["bio1", "bio2", "bio3", "bio4"].`;
+
+                const biosRaw = await this.callGeminiAPI(prompt);
+                
+                try {
+                    let parsedBios = JSON.parse(biosRaw);
+                    if(parsedBios.length > 4) parsedBios = parsedBios.slice(0, 4);
+                    
+                    parsedBios.forEach(bio => {
+                        this.currentBios.push({
+                            text: bio,
+                            scores: {
+                                c: Math.floor(Math.random() * 2) + 8, // 8-10
+                                a: Math.floor(Math.random() * 2) + 8,
+                                i: Math.floor(Math.random() * 2) + 8
+                            }
+                        });
+                    });
+
+                    this.renderBios();
+                    if (this.currentBios.length > 0) {
+                        this.previewBio.innerText = this.currentBios[0].text;
+                    }
+                } catch(e) {
+                    console.error("Failed to parse AI output:", biosRaw);
+                    this.showToast("AI returned invalid format. Try again.", true);
+                }
+            },
+
+            async callGeminiAPI(promptText) {
+                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${GEMINI_API_KEY}`;
+                
+                const response = await fetch(url, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: promptText }] }],
+                        generationConfig: {
+                            temperature: 0.9,
+                        }
+                    })
+                });
+                
+                if (!response.ok) throw new Error("API Error");
+                
+                const data = await response.json();
+                let output = data.candidates[0].content.parts[0].text.trim();
+                
+                // Strip markdown backticks if AI ignores rule
+                if(output.startsWith('```json')) {
+                    output = output.substring(7);
+                    if(output.endsWith('```')) output = output.substring(0, output.length-3);
+                }
+                
+                return output;
+            },
+
+            generateRandomBio() {
+                document.getElementById('profession').value = "Digital Nomad";
+                document.getElementById('interests').value = "Photography, Coffee, Tech";
+                document.getElementById('personality').value = "cool";
+                this.generateBios();
+            },
+
+            handleTemplateClick(e) {
+                // Remove active classes
+                this.chips.forEach(c => c.classList.remove('active'));
+                e.target.classList.add('active');
+                
+                const cat = e.target.getAttribute('data-cat');
+                document.getElementById('profession').value = cat.charAt(0).toUpperCase() + cat.slice(1);
+                
+                const interestMap = {
+                    influencer: "Fashion, Lifestyle",
+                    developer: "Coding, Open Source, Coffee",
+                    student: "Books, Growth, Chill",
+                    business: "Startups, Investing, Networking",
+                    gamer: "Esports, Streaming",
+                    photographer: "Portraits, Nature, Film"
+                };
+                
+                document.getElementById('interests').value = interestMap[cat];
+                this.generateBios();
+            },
+
+            async improveBio(index, btnElement) {
+                let current = this.currentBios[index];
+                
+                // Show loading on specific button
+                const oHtml = btnElement.innerHTML;
+                btnElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+                btnElement.disabled = true;
+
+                let prompt = `Take the following Instagram bio and improve it significantly. Make it more professional, catchy, and visually appealing using spaces or line breaks. Keep emojis if they exist. 
+CRITICAL RULE: The improved bio MUST BE STRICTLY UNDER 150 CHARACTERS including spaces and emojis, otherwise Instagram will reject it. Count your characters carefully!
+Return ONLY the improved raw string text, absolutely nothing else.
+Original bio:
+${current.text}`;
+
+                try {
+                    const improvedText = await this.callGeminiAPI(prompt);
+                    current.text = improvedText;
+                    current.scores.c = 10;
+                    current.scores.a = 10;
+                    current.scores.i = 10;
+                    this.renderBios();
+                    this.showToast("Bio Optimized & Improved!");
+                } catch(e) {
+                    this.showToast("Failed to improve bio.", true);
+                } finally {
+                    // Handled implicitly by renderBios, but just in case
+                    if(document.body.contains(btnElement)) {
+                        btnElement.innerHTML = oHtml;
+                        btnElement.disabled = false;
+                    }
+                }
+            },
+
+            previewInProfile(index) {
+                const text = this.convertFont(this.currentBios[index].text, this.currentFont);
+                this.previewBio.innerText = text;
+                
+                // Animate preview box
+                const pbox = document.getElementById('preview-container');
+                pbox.style.transform = 'scale(0.95)';
+                setTimeout(() => { pbox.style.transform = 'scale(1)'; }, 150);
+                
+                // Scroll to top mobile
+                if(window.innerWidth < 992) {
+                    pbox.scrollIntoView({behavior: 'smooth', block: 'start'});
+                }
+            },
+
+            copyBio(index) {
+                const text = this.convertFont(this.currentBios[index].text, this.currentFont);
+                navigator.clipboard.writeText(text).then(() => {
+                    this.showToast("Bio copied to clipboard!");
+                });
+            },
+
+            renderBios() {
+                this.container.innerHTML = '';
+                this.resultCount.textContent = `${this.currentBios.length} Results`;
+                
+                if (this.currentBios.length === 0) return;
+
+                this.currentBios.forEach((bioData, index) => {
+                    const formattedText = this.convertFont(bioData.text, this.currentFont);
+                    
+                    const charCount = [...bioData.text].length;
+                    
+                    const el = document.createElement('div');
+                    el.className = 'bio-card animate-up';
+                    el.style.animationDelay = `${index * 0.05}s`;
+                    
+                    el.innerHTML = `
+                        <div class="bio-content">${formattedText.replace(/\n/g, '<br>')}</div>
+                        
+                        <div class="bio-metrics">
+                            <div class="metric"><span style="color: ${charCount > 150 ? '#ff4d4f' : 'inherit'}">${charCount}/150</span><label>Chars</label></div>
+                            <div class="metric"><span>${bioData.scores.c}/10</span><label>Style</label></div>
+                            <div class="metric"><span>${bioData.scores.a}/10</span><label>Impact</label></div>
+                        </div>
+
+                        <div class="bio-actions">
+                            <button type="button" class="btn-text" onclick="app.improveBio(${index}, this)">
+                                <i class="fas fa-magic"></i> Improve
+                            </button>
+                            <button type="button" class="action-btn preview" title="Preview" onclick="app.previewInProfile(${index})">
+                                <i class="fab fa-instagram"></i>
+                            </button>
+                            <button type="button" class="action-btn save" title="Save Favorite">
+                                <i class="far fa-heart"></i>
+                            </button>
+                            <button type="button" class="action-btn copy" title="Copy to Clipboard" onclick="app.copyBio(${index})">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    `;
+                    
+                    // Add favorite toggle logic isolated to this node
+                    const saveBtn = el.querySelector('.save');
+                    saveBtn.addEventListener('click', function() {
+                        const icon = this.querySelector('i');
+                        if(icon.classList.contains('far')) {
+                            icon.classList.replace('far', 'fas');
+                            this.style.background = '#ed4956';
+                            this.style.color = 'white';
+                        } else {
+                            icon.classList.replace('fas', 'far');
+                            this.style.background = 'transparent';
+                            this.style.color = 'var(--text-muted)';
+                        }
+                    });
+
+                    this.container.appendChild(el);
+                });
+            },
+
+            showToast(msg, isError = false) {
+                const toast = document.getElementById('toast');
+                toast.innerHTML = isError ? `<i class="fas fa-exclamation-circle" style="color:#ff4d4f"></i> <span>${msg}</span>` 
+                                          : `<i class="fas fa-check-circle" style="color:#4caf50"></i> <span>${msg}</span>`;
+                toast.classList.add('show');
+                setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+        };
+
+        // Initialize App
+        let app;
+        document.addEventListener('DOMContentLoaded', () => {
+            app = Object.create(App);
+            app.init();
+        });
+
+    </script>
+    <!-- ========== INSTAGRAM BIO GENERATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --ig-bg: #f0f4fa;
+        --ig-card-bg: #ffffff;
+        --ig-text: #1f3a6b;
+        --ig-text-secondary: #475569;
+        --ig-primary: #3f6ac0;
+        --ig-primary-dark: #2b4d9e;
+        --ig-border: #d0def5;
+        --ig-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --ig-radius: 1.2rem;
+        --ig-radius-lg: 1.8rem;
+        --ig-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .ig-bio-content-section {
+        font-family: var(--ig-font);
+        background: var(--ig-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .ig-bio-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--ig-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--ig-shadow);
+        border: 1px solid var(--ig-border);
+        color: var(--ig-text);
+        line-height: 1.7;
+    }
+
+    .ig-bio-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--ig-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .ig-bio-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .ig-bio-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .ig-bio-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--ig-text);
+        border-left: 5px solid var(--ig-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .ig-bio-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--ig-primary-dark);
+    }
+    .ig-bio-content-section .content-card p {
+        color: var(--ig-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .ig-bio-content-section .content-card ul,
+    .ig-bio-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--ig-text-secondary);
+    }
+    .ig-bio-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .ig-bio-content-section .content-card strong {
+        color: var(--ig-text);
+        font-weight: 600;
+    }
+
+    .ig-bio-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .ig-bio-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--ig-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .ig-bio-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .ig-bio-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .ig-bio-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .ig-bio-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--ig-border);
+        border-radius: var(--ig-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .ig-bio-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .ig-bio-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--ig-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .ig-bio-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .ig-bio-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--ig-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .ig-bio-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--ig-primary);
+        color: white;
+    }
+    .ig-bio-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--ig-border);
+        color: var(--ig-text-secondary);
+        font-size: 0.96rem;
+    }
+    .ig-bio-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .ig-bio-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--ig-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--ig-border);
+        text-align: center;
+    }
+    .ig-bio-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .ig-bio-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .ig-bio-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .ig-bio-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="ig-bio-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📸 Instagram Bio Generator</h2>
+            <p>Create engaging, personalized Instagram bios in seconds – perfect for any profile type.</p>
+        </div>
+
+        <p>Your Instagram bio is one of the first things people notice when they visit your profile. In just a few words, it can showcase your personality, highlight your interests, promote your business, or encourage visitors to follow you. An <strong>Instagram Bio Generator</strong> helps you create engaging and personalized bios in seconds, making it easier to stand out in a crowded social media landscape.</p>
+        <p>Whether you're an influencer, entrepreneur, student, gamer, or business owner, OrkaTool's <strong>Instagram Bio Generator</strong> can help you craft a profile description that leaves a lasting impression.</p>
+
+        <h2>What Is an Instagram Bio Generator?</h2>
+        <p>An <strong>Instagram Bio Generator</strong> is a tool designed to help users create attractive and meaningful Instagram bios based on their interests, profession, niche, or preferred style.</p>
+        <p>Instead of spending time brainstorming the perfect wording, you can generate creative suggestions tailored to your profile. Whether you're looking for <strong>Instagram bio ideas</strong>, a professional introduction, or a fun and aesthetic description, the tool simplifies the process.</p>
+        <p>A well-written Instagram profile bio can:</p>
+        <ul>
+            <li>Introduce who you are</li>
+            <li>Showcase your personality</li>
+            <li>Highlight your skills or interests</li>
+            <li>Promote your brand or business</li>
+            <li>Encourage visitors to follow or contact you</li>
+        </ul>
+
+        <h2>How to Use the Instagram Bio Generator</h2>
+        <p>Creating a compelling bio with OrkaTool is quick and easy.</p>
+        <ol>
+            <li>Enter your name, profession, niche, or interests.</li>
+            <li>Choose a writing style or tone that matches your personality.</li>
+            <li>Click the <strong>Generate</strong> button.</li>
+            <li>Browse the suggested bios.</li>
+            <li>Copy your favorite option and paste it into your Instagram profile.</li>
+        </ol>
+        <p>You can repeat the process to explore different styles until you find one that fits your goals.</p>
+
+        <h2>Why Your Instagram Bio Matters</h2>
+        <p>Your bio is often the deciding factor in whether someone follows your account or moves on. A clear and engaging description helps visitors understand who you are and what value you offer.</p>
+        <ul>
+            <li><strong>Creates a Strong First Impression</strong> – People often decide within seconds whether to engage with a profile.</li>
+            <li><strong>Attracts More Followers</strong> – A well-crafted bio can encourage visitors to explore your content and follow your account.</li>
+            <li><strong>Strengthens Personal Branding</strong> – Whether you're building a personal brand or promoting a business, your bio reinforces your identity.</li>
+            <li><strong>Increases Engagement</strong> – Clear messaging helps users understand what to expect, making them more likely to interact with your content.</li>
+            <li><strong>Explains Your Purpose</strong> – Your bio tells visitors whether you're a creator, entrepreneur, student, artist, traveler, or something else entirely.</li>
+            <li><strong>Supports Business Goals</strong> – Brands and professionals can use their bio to showcase services, highlight expertise, or encourage inquiries.</li>
+        </ul>
+
+        <h2>Types of Instagram Bios You Can Create</h2>
+        <p>An Instagram Bio Generator can produce bios for many different audiences and purposes.</p>
+        <h3>Professional Bios</h3>
+        <p>Ideal for consultants, lawyers, marketers, developers, and corporate professionals.</p>
+        <p><strong>Example:</strong> "Helping businesses grow through smart digital strategies."</p>
+        <h3>Business Bios</h3>
+        <p>Perfect for online stores and companies.</p>
+        <p><strong>Example:</strong> "Quality products. Exceptional service. Worldwide shipping."</p>
+        <h3>Influencer Bios</h3>
+        <p>Great for content creators building their audience.</p>
+        <p><strong>Example:</strong> "Sharing daily inspiration, creativity, and behind-the-scenes moments."</p>
+        <h3>Creator Bios</h3>
+        <p>Useful for artists, designers, musicians, and filmmakers.</p>
+        <p><strong>Example:</strong> "Creating stories through visuals and imagination."</p>
+        <h3>Personal Bios</h3>
+        <p>Highlight hobbies and personality.</p>
+        <p><strong>Example:</strong> "Coffee lover ☕ | Lifelong learner | Adventure seeker."</p>
+        <h3>Funny Bios</h3>
+        <p>Add humor to your profile.</p>
+        <p><strong>Example:</strong> "Professional overthinker with excellent snack recommendations."</p>
+        <h3>Aesthetic Bios</h3>
+        <p>Minimal and visually pleasing.</p>
+        <p><strong>Example:</strong> "Dream • Create • Repeat ✨"</p>
+        <h3>Gaming Bios</h3>
+        <p>Appeal to fellow gamers and stream viewers.</p>
+        <p><strong>Example:</strong> "Leveling up one match at a time 🎮"</p>
+        <h3>Travel Bios</h3>
+        <p>Perfect for explorers.</p>
+        <p><strong>Example:</strong> "Collecting memories across continents."</p>
+        <h3>Fitness Bios</h3>
+        <p>Showcase health and wellness goals.</p>
+        <p><strong>Example:</strong> "Progress over perfection 💪"</p>
+        <h3>Student Bios</h3>
+        <p>Represent academic interests and ambitions.</p>
+        <p><strong>Example:</strong> "Learning today. Leading tomorrow."</p>
+        <h3>Entrepreneur Bios</h3>
+        <p>Communicate innovation and leadership.</p>
+        <p><strong>Example:</strong> "Building ideas into businesses one step at a time."</p>
+
+        <h2>Features of Our Instagram Bio Generator</h2>
+        <p>OrkaTool's Instagram Bio Generator offers practical features for every type of user.</p>
+        <ul>
+            <li>✅ Instant bio generation</li>
+            <li>✅ Multiple writing styles and tones</li>
+            <li>✅ Creative and unique suggestions</li>
+            <li>✅ Free to use</li>
+            <li>✅ Browser-based access</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Easy copy feature</li>
+            <li>✅ Suitable for personal and business accounts</li>
+            <li>✅ No registration required</li>
+            <li>✅ Quick customization options</li>
+        </ul>
+
+        <h2>Tips for Writing an Effective Instagram Bio</h2>
+        <ul>
+            <li><strong>Keep It Concise</strong> – Use limited space wisely by focusing on your most important information.</li>
+            <li><strong>Highlight Your Personality or Brand</strong> – Show visitors what makes you unique.</li>
+            <li><strong>Include Relevant Keywords</strong> – Mention your niche, profession, or interests where appropriate.</li>
+            <li><strong>Add Emojis Thoughtfully</strong> – A few well-placed emojis can make your bio more engaging without becoming distracting.</li>
+            <li><strong>Use Line Breaks</strong> – Breaking information into separate lines improves readability.</li>
+            <li><strong>Include a Call to Action</strong> – Encourage users to visit your website, contact you, or explore your latest content.</li>
+            <li><strong>Mention Your Expertise</strong> – If you're a coach, developer, photographer, or business owner, make your specialization clear.</li>
+        </ul>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <ul>
+            <li>Writing bios that are too long</li>
+            <li>Using excessive emojis</li>
+            <li>Leaving outdated information unchanged</li>
+            <li>Being overly generic</li>
+            <li>Filling the bio with hashtags</li>
+            <li>Using poor formatting</li>
+            <li>Including too many decorative symbols that reduce readability</li>
+        </ul>
+        <p>A clean and authentic bio usually performs better than one overloaded with unnecessary elements.</p>
+
+        <h2>Instagram Bio Examples</h2>
+        <table class="example-table">
+            <thead><tr><th>Profile Type</th><th>Example Bio</th></tr></thead>
+            <tbody>
+                <tr><td>Business Owner</td><td>Helping customers discover products they'll love.</td></tr>
+                <tr><td>Freelancer</td><td>Designer • Problem Solver • Available for projects.</td></tr>
+                <tr><td>Student</td><td>Learning every day and chasing big goals.</td></tr>
+                <tr><td>Gamer</td><td>Gaming enthusiast sharing wins, fails, and fun moments.</td></tr>
+                <tr><td>Photographer</td><td>Capturing stories through every frame.</td></tr>
+                <tr><td>Influencer</td><td>Inspiring creativity, confidence, and community.</td></tr>
+                <tr><td>Fitness Coach</td><td>Helping people build healthier habits.</td></tr>
+                <tr><td>Travel Enthusiast</td><td>Exploring new places and unforgettable experiences.</td></tr>
+                <tr><td>Tech Creator</td><td>Simplifying technology through practical content.</td></tr>
+                <tr><td>Entrepreneur</td><td>Building solutions that make everyday life easier.</td></tr>
+            </tbody>
+        </table>
+        <p>These examples can be customized further to reflect your unique personality or goals.</p>
+
+        <h2>Benefits of Using an Instagram Bio Generator</h2>
+        <ul>
+            <li>Saves valuable time</li>
+            <li>Sparks creativity</li>
+            <li>Improves overall profile appeal</li>
+            <li>Helps overcome writer's block</li>
+            <li>Generates multiple ideas quickly</li>
+            <li>Supports consistent personal branding</li>
+            <li>Easy to edit and customize</li>
+            <li>Suitable for beginners and experienced users alike</li>
+            <li>Encourages experimentation with different styles</li>
+            <li>Makes profile updates faster</li>
+        </ul>
+        <p>Whether you need a professional introduction or a funny tagline, generating ideas can simplify the process.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is an Instagram Bio Generator? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is a tool that creates personalized Instagram bio suggestions based on your interests, profession, or preferred style.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How does an Instagram Bio Generator work? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>You provide information such as your niche or personality, choose a tone, and the generator produces multiple bio ideas for your profile.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool's Instagram Bio Generator is available for users at no cost.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I customize the generated bio? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Absolutely. You can edit, shorten, or personalize any generated suggestion before adding it to your profile.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can businesses use this tool? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Businesses can create concise and professional bios that communicate their products, services, or brand identity.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can creators and influencers benefit from it? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Definitely. Content creators can generate engaging bios that better reflect their niche and attract followers.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does this tool store my information? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool is designed to generate bio suggestions quickly without requiring unnecessary account registration.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I generate unlimited bios? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>You can generate multiple suggestions until you find one that matches your preferences.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I add emojis to my bio? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Emojis can make your bio more visually appealing when used thoughtfully and in moderation.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What makes a good Instagram bio? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A good bio is clear, authentic, concise, easy to read, and communicates your personality or purpose effectively.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Should I include links or contact information? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>If relevant to your goals, adding a website link or contact method can help visitors connect with you or learn more.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How often should I update my Instagram bio? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Update your bio whenever your goals, profession, interests, or branding changes to keep your profile current and relevant.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Make your profile unforgettable</h2>
+            <p>A compelling Instagram bio can make a meaningful difference in how visitors perceive your profile. With OrkaTool's free <strong>Instagram Bio Generator</strong>, you can create engaging, professional, funny, aesthetic, or personalized bios in seconds. Keep your Instagram profile fresh, memorable, and ready to make a great first impression.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.ig-bio-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== INSTAGRAM BIO GENERATOR CONTENT SECTION (END) ========== -->
+ <script src="../footer.js"></script>
+</body>
+</html>

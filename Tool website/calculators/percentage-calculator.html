@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+<title>Percentage Calculator – Calculate % of Number, Increase & Decrease</title>
+<meta name="description" content="Free online percentage calculator. Find percentage of a number, percentage increase, decrease, and difference. Fast and easy.">
+<meta name="keywords" content="percentage calculator, calculate percentage, percent of number, percentage increase, percentage decrease, percentage difference">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkatool.com/calculators/percentage-calculator">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Percentage Calculator",
+  "url": "https://orkatool.com/calculators/percentage-calculator",
+  "description": "Calculate percentage of a number, percentage increase, decrease and difference instantly.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.8rem;
+      transition: background 0.3s;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+    }
+
+    .card {
+      background: white;
+      max-width: 1200px;
+      width: 100%;
+      border-radius: 2.5rem;
+      padding: 1.8rem 1.5rem 2.2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .card {
+      background: #1b2333;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    /* header with dark‑mode toggle */
+    .header-flex {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+
+    h1 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.3rem;
+      line-height: 1.2;
+    }
+
+    body.dark h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    h1 i {
+      color: white;
+      background: #3f6ac0;
+      padding: 0.6rem;
+      border-radius: 1.8rem;
+      font-size: 2.2rem;
+    }
+
+    body.dark h1 i {
+      background: #1f2b40;
+      color: #9bbaff;
+    }
+
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    .sub {
+      color: #1f3a6b;
+      margin-bottom: 2rem;
+      border-left: 6px solid #3f6ac0;
+      padding-left: 1.2rem;
+      background: #f5f9ff;
+      border-radius: 0 1.5rem 1.5rem 0;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    body.dark .sub {
+      background: #1f2b40;
+      color: #b6caf0;
+      border-left-color: #6f95e5;
+    }
+
+    /* calculator rows */
+    .calc-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .calc-row {
+      background: #f5f9ff;
+      border-radius: 3rem;
+      padding: 1.2rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem 1.2rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .calc-row {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .calc-row .label {
+      font-weight: 600;
+      color: #1f3a6b;
+      white-space: nowrap;
+      font-size: 1.2rem;
+    }
+
+    body.dark .calc-row .label {
+      color: #deeaff;
+    }
+
+    .calc-row input {
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.7rem 1.4rem;
+      width: 130px;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #1f3a6b;
+      outline: none;
+    }
+
+    body.dark .calc-row input {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .calc-row input:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* answer box */
+    .answer-box {
+      background: #f5f9ff;
+      border-radius: 3rem;
+      padding: 0.7rem 1.5rem;
+      font-weight: 700;
+      color: #1f3a6b;
+      min-width: 100px;
+      text-align: center;
+      font-size: 1.3rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .answer-box {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* icon group */
+    .icon-group {
+      display: flex;
+      gap: 0.8rem;
+      align-items: center;
+      background: white;
+      padding: 0.5rem 1.2rem;
+      border-radius: 3rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .icon-group {
+      background: #253247;
+      border-color: #4c6390;
+    }
+
+    .icon-btn {
+      color: #3f6ac0;
+      cursor: pointer;
+      font-size: 1.5rem;
+      transition: color 0.1s;
+    }
+
+    .icon-btn:hover {
+      color: #2b4d9e;
+    }
+
+    /* expression row special */
+    .expr-row {
+      background: #eef2f6;
+    }
+
+    body.dark .expr-row {
+      background: #2d3648;
+    }
+
+    /* conversion card */
+    .conversion-card {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 18px -10px rgba(63, 106, 192, 0.3);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .conversion-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 8px 18px -10px #04070f;
+    }
+
+    .conversion-title {
+      font-weight: 700;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 1.3rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .conversion-title {
+      color: #deeaff;
+    }
+
+    .conv-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .conv-field {
+      flex: 1 1 150px;
+      background: #f5f9ff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 2rem;
+    }
+
+    body.dark .conv-field {
+      background: #1f2b40;
+    }
+
+    .conv-field label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: #3f6ac0;
+    }
+
+    .conv-field input {
+      width: 100%;
+      border: none;
+      background: transparent;
+      font-size: 1.2rem;
+      font-weight: 500;
+      outline: none;
+      color: #1f3a6b;
+    }
+
+    body.dark .conv-field input {
+      color: #deeaff;
+    }
+
+    /* history panel */
+    .history-card {
+      background: #f5f9ff;
+      border-radius: 2.5rem;
+      padding: 1.5rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .history-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .history-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: #1f3a6b;
+    }
+
+    body.dark .history-header {
+      color: #deeaff;
+    }
+
+    .history-list {
+      max-height: 220px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .history-item {
+      background: white;
+      padding: 0.8rem 1.4rem;
+      border-radius: 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid #d0def5;
+      font-size: 1.1rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .history-item {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* quick examples */
+    .examples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .example-btn {
+      background: #f5f9ff;
+      border: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1.1rem;
+      color: #1f3a6b;
+      border: 2px solid #3f6ac0;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    body.dark .example-btn {
+      background: #1f2b40;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .example-btn:hover {
+      background: #eef2f6;
+    }
+
+    body.dark .example-btn:hover {
+      background: #2d3648;
+    }
+
+    /* step‑by‑step card */
+    .steps-card {
+      background: #f5f9ff;
+      border-radius: 2.5rem;
+      padding: 1.8rem;
+      margin: 2rem 0 1.5rem;
+      border-left: 10px solid #3f6ac0;
+      display: none;
+      font-size: 1.2rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .steps-card {
+      background: #1f2b40;
+      border-left-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .steps-card.show {
+      display: block;
+    }
+
+    .step-formula, .step-decimal {
+      font-family: 'JetBrains Mono', monospace;
+      background: white;
+      padding: 0.8rem 1.4rem;
+      border-radius: 1.8rem;
+      margin: 0.8rem 0;
+      font-size: 1.2rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .step-formula,
+    body.dark .step-decimal {
+      background: #253247;
+      color: #deeaff;
+    }
+
+    .footnote {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #5e729e;
+      margin-top: 1.5rem;
+      border-top: 1px dashed #d0def5;
+      padding-top: 1.2rem;
+    }
+
+    body.dark .footnote {
+      color: #b6caf0;
+      border-top-color: #4c6390;
+    }
+
+    /* mobile responsiveness */
+    @media (max-width: 700px) {
+      .calc-row { flex-direction: column; align-items: stretch; }
+      .icon-group { align-self: flex-start; }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="card">
+  <h1><i class="fas fa-percent"></i> Percentage Calculator</h1>
+  <div class="sub">real‑time · answer separate · voice + visual steps per row</div>
+
+  <!-- 5 calculator rows (empty inputs) -->
+  <div class="calc-grid">
+    <!-- 1. What is X% of Y? -->
+    <div class="calc-row">
+      <span class="label">What is</span>
+      <input type="number" id="p1_percent" placeholder="%" step="any">
+      <span class="label">% of</span>
+      <input type="number" id="p1_value" placeholder="value" step="any">
+      <span class="answer-box" id="p1_answer">?</span>
+      <div class="icon-group">
+        <i class="fas fa-volume-up icon-btn" onclick="speakRow(1)"></i>
+        <i class="fas fa-eye icon-btn" onclick="showSteps(1)"></i>
+      </div>
+    </div>
+
+    <!-- 2. X is what % of Y? -->
+    <div class="calc-row">
+      <input type="number" id="p2_part" placeholder="part" step="any">
+      <span class="label">is what % of</span>
+      <input type="number" id="p2_whole" placeholder="whole" step="any">
+      <span class="answer-box" id="p2_answer">?</span>
+      <div class="icon-group">
+        <i class="fas fa-volume-up icon-btn" onclick="speakRow(2)"></i>
+        <i class="fas fa-eye icon-btn" onclick="showSteps(2)"></i>
+      </div>
+    </div>
+
+    <!-- 3. X is Y% of what? -->
+    <div class="calc-row">
+      <input type="number" id="p3_value" placeholder="value" step="any">
+      <span class="label">is</span>
+      <input type="number" id="p3_percent" placeholder="%" step="any">
+      <span class="label">% of what?</span>
+      <span class="answer-box" id="p3_answer">?</span>
+      <div class="icon-group">
+        <i class="fas fa-volume-up icon-btn" onclick="speakRow(3)"></i>
+        <i class="fas fa-eye icon-btn" onclick="showSteps(3)"></i>
+      </div>
+    </div>
+
+    <!-- 4. Percentage change from X to Y -->
+    <div class="calc-row">
+      <span class="label">Change from</span>
+      <input type="number" id="p4_from" placeholder="from" step="any">
+      <span class="label">to</span>
+      <input type="number" id="p4_to" placeholder="to" step="any">
+      <span class="answer-box" id="p4_answer">?</span>
+      <div class="icon-group">
+        <i class="fas fa-volume-up icon-btn" onclick="speakRow(4)"></i>
+        <i class="fas fa-eye icon-btn" onclick="showSteps(4)"></i>
+      </div>
+    </div>
+
+    <!-- 5. Universal expression solver -->
+    <div class="calc-row expr-row">
+      <span class="label"><i class="fas fa-calculator"></i> Expression</span>
+      <input type="text" id="expr_input" placeholder="e.g. 2*(5+3)^2" style="flex:2;">
+      <span class="answer-box" id="expr_answer">?</span>
+      <div class="icon-group">
+        <i class="fas fa-volume-up icon-btn" onclick="speakRow(5)"></i>
+        <i class="fas fa-eye icon-btn" onclick="showSteps(5)"></i>
+      </div>
+    </div>
+  </div>
+
+  <!-- quick example buttons -->
+  <div class="examples">
+    <button class="example-btn" data-example="1">20% of 500</button>
+    <button class="example-btn" data-example="2">15% of 900</button>
+    <button class="example-btn" data-example="3">35% of 1200</button>
+    <button class="example-btn" data-example="4">40 is what % of 200</button>
+  </div>
+
+  <!-- conversion (percent / fraction / decimal) -->
+  <div class="conversion-card">
+    <div class="conversion-title"><i class="fas fa-exchange-alt"></i> percent · fraction · decimal</div>
+    <div class="conv-row">
+      <div class="conv-field"><label>percent</label><input type="number" id="convP" step="any" placeholder="%"></div>
+      <div class="conv-field"><label>fraction</label><input type="text" id="convF" placeholder="a/b"></div>
+      <div class="conv-field"><label>decimal</label><input type="number" id="convD" step="any" placeholder="0.00"></div>
+    </div>
+  </div>
+
+  <!-- step‑by‑step card (shared) -->
+  <div class="steps-card" id="stepsCard">
+    <div style="font-weight:700; margin-bottom:0.8rem; font-size:1.4rem;"><i class="fas fa-lightbulb"></i> step‑by‑step explanation</div>
+    <div id="stepsContent">
+      <div class="step-formula" id="stepFormula">Formula: </div>
+      <div class="step-decimal" id="stepDecimal">Result: </div>
+    </div>
+  </div>
+
+  <!-- history panel -->
+  <div class="history-card">
+    <div class="history-header">
+      <span><i class="fas fa-history"></i> recent calculations</span>
+      <span style="font-size:1rem; cursor:pointer;" onclick="clearHistory()">clear</span>
+    </div>
+    <div class="history-list" id="historyList"></div>
+  </div>
+
+  <div class="footnote">
+    <i class="fas fa-mobile-alt"></i> answer in lilac box · tap speaker for voice, eye for visual steps
+  </div>
+</div>
+
+<script>
+  (function() {
+    // ---------- DOM elements ----------
+    const p1_percent = document.getElementById('p1_percent');
+    const p1_value = document.getElementById('p1_value');
+    const p1_answer = document.getElementById('p1_answer');
+    const p2_part = document.getElementById('p2_part');
+    const p2_whole = document.getElementById('p2_whole');
+    const p2_answer = document.getElementById('p2_answer');
+    const p3_value = document.getElementById('p3_value');
+    const p3_percent = document.getElementById('p3_percent');
+    const p3_answer = document.getElementById('p3_answer');
+    const p4_from = document.getElementById('p4_from');
+    const p4_to = document.getElementById('p4_to');
+    const p4_answer = document.getElementById('p4_answer');
+    const expr_input = document.getElementById('expr_input');
+    const expr_answer = document.getElementById('expr_answer');
+
+    const convP = document.getElementById('convP');
+    const convF = document.getElementById('convF');
+    const convD = document.getElementById('convD');
+
+    const stepsCard = document.getElementById('stepsCard');
+    const stepFormula = document.getElementById('stepFormula');
+    const stepDecimal = document.getElementById('stepDecimal');
+
+    const historyList = document.getElementById('historyList');
+    let history = [];
+
+    // ---------- helper functions ----------
+    function formatNum(n, decimals=2) {
+      if (isNaN(n) || !isFinite(n)) return '?';
+      return n.toFixed(decimals).replace(/\.?0+$/, '');
+    }
+
+    // add to history
+    function addHistory(calcText, result) {
+      history.unshift({ calcText, result });
+      if (history.length > 10) history.pop();
+      renderHistory();
+    }
+
+    function renderHistory() {
+      historyList.innerHTML = '';
+      history.forEach(item => {
+        const div = document.createElement('div');
+        div.className = 'history-item';
+        div.innerHTML = `<span>${item.calcText} = ${item.result}</span>`;
+        historyList.appendChild(div);
+      });
+    }
+
+    // ---------- voice explanation per row ----------
+    window.speakRow = function(rowId) {
+      let message = '';
+
+      switch(rowId) {
+        case 1:
+          let p1 = parseFloat(p1_percent.value) || 0;
+          let v1 = parseFloat(p1_value.value) || 0;
+          let res1 = (p1 / 100) * v1;
+          message = `Step by step: ${p1} percent of ${v1} is calculated as ${p1} divided by 100 times ${v1}, which equals ${formatNum(res1, 4)}.`;
+          break;
+        case 2:
+          let part = parseFloat(p2_part.value) || 0;
+          let whole = parseFloat(p2_whole.value) || 1;
+          let res2 = whole === 0 ? 0 : (part / whole) * 100;
+          message = `Step by step: ${part} divided by ${whole} times 100 gives ${formatNum(res2, 4)} percent.`;
+          break;
+        case 3:
+          let val3 = parseFloat(p3_value.value) || 0;
+          let p3 = parseFloat(p3_percent.value) || 0;
+          let res3 = p3 === 0 ? 0 : val3 / (p3 / 100);
+          message = `Step by step: ${val3} divided by ${p3} over 100 gives ${formatNum(res3, 4)}.`;
+          break;
+        case 4:
+          let from = parseFloat(p4_from.value) || 0;
+          let to = parseFloat(p4_to.value) || 0;
+          let res4 = from === 0 ? 0 : ((to - from) / from) * 100;
+          message = `Step by step: The change from ${from} to ${to} is ${to} minus ${from} divided by ${from} times 100, which equals ${formatNum(res4, 4)} percent.`;
+          break;
+        case 5:
+          let expr = expr_input.value;
+          try {
+            let res5 = eval(expr);
+            if (!isNaN(res5) && isFinite(res5)) {
+              message = `Expression ${expr} evaluates to ${formatNum(res5, 6)}.`;
+            } else throw new Error();
+          } catch {
+            message = `Expression ${expr} is invalid.`;
+          }
+          break;
+        default: return;
+      }
+
+      const utterance = new SpeechSynthesisUtterance(message);
+      utterance.lang = 'en-US';
+      utterance.rate = 0.9;
+      window.speechSynthesis.speak(utterance);
+    };
+
+    // ---------- visual steps per row (updates shared card) ----------
+    window.showSteps = function(rowId) {
+      stepsCard.classList.add('show');
+      let formula = '';
+      let resultVal = '';
+
+      switch(rowId) {
+        case 1:
+          let p1 = parseFloat(p1_percent.value) || 0;
+          let v1 = parseFloat(p1_value.value) || 0;
+          let res1 = (p1 / 100) * v1;
+          formula = `(${p1} / 100) × ${v1}`;
+          resultVal = formatNum(res1, 6);
+          stepFormula.innerText = `Formula: ${formula} = ${resultVal}`;
+          stepDecimal.innerText = `Result: ${formatNum(res1, 4)}`;
+          break;
+        case 2:
+          let part = parseFloat(p2_part.value) || 0;
+          let whole = parseFloat(p2_whole.value) || 1;
+          let res2 = whole === 0 ? 0 : (part / whole) * 100;
+          formula = `(${part} / ${whole}) × 100`;
+          resultVal = formatNum(res2, 4) + '%';
+          stepFormula.innerText = `Formula: ${formula} = ${resultVal}`;
+          stepDecimal.innerText = `Result: ${resultVal}`;
+          break;
+        case 3:
+          let val3 = parseFloat(p3_value.value) || 0;
+          let p3 = parseFloat(p3_percent.value) || 0;
+          let res3 = p3 === 0 ? 0 : val3 / (p3 / 100);
+          formula = `${val3} ÷ (${p3} / 100)`;
+          resultVal = formatNum(res3, 4);
+          stepFormula.innerText = `Formula: ${formula} = ${resultVal}`;
+          stepDecimal.innerText = `Result: ${resultVal}`;
+          break;
+        case 4:
+          let from = parseFloat(p4_from.value) || 0;
+          let to = parseFloat(p4_to.value) || 0;
+          let res4 = from === 0 ? 0 : ((to - from) / from) * 100;
+          formula = `((${to} - ${from}) / ${from}) × 100`;
+          resultVal = formatNum(res4, 4) + '%';
+          stepFormula.innerText = `Formula: ${formula} = ${resultVal}`;
+          stepDecimal.innerText = `Result: ${resultVal}`;
+          break;
+        case 5:
+          let expr = expr_input.value;
+          try {
+            let res5 = eval(expr);
+            if (!isNaN(res5) && isFinite(res5)) {
+              stepFormula.innerText = `Expression: ${expr} = ${formatNum(res5, 6)}`;
+              stepDecimal.innerText = `Result: ${formatNum(res5, 4)}`;
+            } else throw new Error();
+          } catch {
+            stepFormula.innerText = `Expression: ${expr} is invalid`;
+            stepDecimal.innerText = '';
+          }
+          break;
+        default: return;
+      }
+    };
+
+    // ---------- real‑time calculations (update answer boxes) ----------
+    function updateAll() {
+      // row1
+      let p1 = parseFloat(p1_percent.value) || 0;
+      let v1 = parseFloat(p1_value.value) || 0;
+      let res1 = (p1 / 100) * v1;
+      p1_answer.innerText = isNaN(res1) ? '?' : formatNum(res1, 4);
+
+      // row2
+      let part = parseFloat(p2_part.value) || 0;
+      let whole = parseFloat(p2_whole.value) || 1;
+      let res2 = whole === 0 ? 0 : (part / whole) * 100;
+      p2_answer.innerText = isNaN(res2) ? '?' : formatNum(res2, 4) + '%';
+
+      // row3
+      let val3 = parseFloat(p3_value.value) || 0;
+      let p3 = parseFloat(p3_percent.value) || 0;
+      let res3 = p3 === 0 ? 0 : val3 / (p3 / 100);
+      p3_answer.innerText = isNaN(res3) ? '?' : formatNum(res3, 4);
+
+      // row4
+      let from = parseFloat(p4_from.value) || 0;
+      let to = parseFloat(p4_to.value) || 0;
+      let res4 = from === 0 ? 0 : ((to - from) / from) * 100;
+      p4_answer.innerText = isNaN(res4) ? '?' : formatNum(res4, 4) + '%';
+
+      // row5 expression
+      let expr = expr_input.value;
+      try {
+        let res5 = eval(expr);
+        if (!isNaN(res5) && isFinite(res5)) {
+          expr_answer.innerText = formatNum(res5, 6);
+        } else throw new Error();
+      } catch {
+        expr_answer.innerText = '?';
+      }
+    }
+
+    // blur handlers to add history
+    [p1_percent, p1_value].forEach(el => el.addEventListener('blur', () => {
+      addHistory(`${p1_percent.value}% of ${p1_value.value}`, p1_answer.innerText);
+    }));
+    [p2_part, p2_whole].forEach(el => el.addEventListener('blur', () => {
+      addHistory(`${p2_part.value} is what % of ${p2_whole.value}`, p2_answer.innerText);
+    }));
+    [p3_value, p3_percent].forEach(el => el.addEventListener('blur', () => {
+      addHistory(`${p3_value.value} is ${p3_percent.value}% of what?`, p3_answer.innerText);
+    }));
+    [p4_from, p4_to].forEach(el => el.addEventListener('blur', () => {
+      addHistory(`change from ${p4_from.value} to ${p4_to.value}`, p4_answer.innerText);
+    }));
+    expr_input.addEventListener('blur', () => {
+      addHistory(expr_input.value, expr_answer.innerText);
+    });
+
+    // input events
+    p1_percent.addEventListener('input', updateAll);
+    p1_value.addEventListener('input', updateAll);
+    p2_part.addEventListener('input', updateAll);
+    p2_whole.addEventListener('input', updateAll);
+    p3_value.addEventListener('input', updateAll);
+    p3_percent.addEventListener('input', updateAll);
+    p4_from.addEventListener('input', updateAll);
+    p4_to.addEventListener('input', updateAll);
+    expr_input.addEventListener('input', updateAll);
+
+    // conversion
+    function updateFromPercent() {
+      let p = parseFloat(convP.value);
+      if (isNaN(p)) return;
+      let d = p / 100;
+      convD.value = formatNum(d, 6);
+      convF.value = decimalToFraction(d);
+    }
+    function updateFromDecimal() {
+      let d = parseFloat(convD.value);
+      if (isNaN(d)) return;
+      convP.value = formatNum(d * 100, 4);
+      convF.value = decimalToFraction(d);
+    }
+    function updateFromFraction() {
+      let frac = convF.value.trim();
+      let parts = frac.split('/');
+      if (parts.length === 2) {
+        let num = parseFloat(parts[0]), den = parseFloat(parts[1]);
+        if (!isNaN(num) && !isNaN(den) && den !== 0) {
+          let d = num / den;
+          convD.value = formatNum(d, 6);
+          convP.value = formatNum(d * 100, 4);
+        }
+      }
+    }
+    convP.addEventListener('input', updateFromPercent);
+    convD.addEventListener('input', updateFromDecimal);
+    convF.addEventListener('input', updateFromFraction);
+
+    function gcd(a,b){ while(b){ let t=b; b=a%b; a=t; } return Math.abs(a); }
+    function decimalToFraction(decimal, maxDen=1000) {
+      if (decimal===0) return '0/1';
+      let bestNum=0, bestDen=1, bestDiff=Math.abs(decimal);
+      for(let den=1; den<=maxDen; den++) {
+        let num = Math.round(decimal*den);
+        let diff = Math.abs(decimal - num/den);
+        if(diff < bestDiff) { bestDiff=diff; bestNum=num; bestDen=den; }
+      }
+      let g = gcd(bestNum, bestDen);
+      return (bestNum/g)+'/'+(bestDen/g);
+    }
+
+    // quick examples
+    document.querySelectorAll('.example-btn').forEach(btn => {
+      btn.addEventListener('click', e => {
+        let ex = e.target.dataset.example;
+        if (ex === '1') { p1_percent.value=20; p1_value.value=500; }
+        else if (ex === '2') { p1_percent.value=15; p1_value.value=900; }
+        else if (ex === '3') { p1_percent.value=35; p1_value.value=1200; }
+        else if (ex === '4') { p2_part.value=40; p2_whole.value=200; }
+        updateAll();
+      });
+    });
+
+    // initial update
+    updateAll();
+    window.clearHistory = function() { history = []; renderHistory(); };
+  })();
+</script>
+<!-- ========== PERCENTAGE CALCULATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --pct-bg: #f0f4fa;
+        --pct-card-bg: #ffffff;
+        --pct-text: #1f3a6b;
+        --pct-text-secondary: #475569;
+        --pct-primary: #3f6ac0;
+        --pct-primary-dark: #2b4d9e;
+        --pct-border: #d0def5;
+        --pct-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --pct-radius: 1.2rem;
+        --pct-radius-lg: 1.8rem;
+        --pct-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .percentage-content-section {
+        font-family: var(--pct-font);
+        background: var(--pct-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .percentage-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--pct-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--pct-shadow);
+        border: 1px solid var(--pct-border);
+        color: var(--pct-text);
+        line-height: 1.7;
+    }
+
+    .percentage-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--pct-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .percentage-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .percentage-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .percentage-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--pct-text);
+        border-left: 5px solid var(--pct-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .percentage-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--pct-primary-dark);
+    }
+    .percentage-content-section .content-card p {
+        color: var(--pct-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .percentage-content-section .content-card ul,
+    .percentage-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--pct-text-secondary);
+    }
+    .percentage-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .percentage-content-section .content-card strong {
+        color: var(--pct-text);
+        font-weight: 600;
+    }
+
+    .percentage-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .percentage-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--pct-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .percentage-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .percentage-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .percentage-content-section .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+    }
+    .percentage-content-section .feature-item {
+        background: #f8faff;
+        border-radius: var(--pct-radius);
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e0e8f8;
+        transition: all 0.2s;
+    }
+    .percentage-content-section .feature-item:hover {
+        border-color: var(--pct-primary);
+        box-shadow: 0 6px 15px rgba(63,106,192,0.08);
+    }
+    .percentage-content-section .feature-item .icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+    .percentage-content-section .feature-item h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: var(--pct-text);
+    }
+    .percentage-content-section .feature-item p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .percentage-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .percentage-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--pct-border);
+        border-radius: var(--pct-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .percentage-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .percentage-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--pct-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .percentage-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .percentage-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--pct-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .percentage-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--pct-primary);
+        color: white;
+    }
+    .percentage-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--pct-border);
+        color: var(--pct-text-secondary);
+        font-size: 0.96rem;
+    }
+    .percentage-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .percentage-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--pct-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--pct-border);
+        text-align: center;
+    }
+    .percentage-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .percentage-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .percentage-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .percentage-content-section .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .percentage-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="percentage-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📊 Percentage Calculator</h2>
+            <p>Solve percentage problems instantly – from discounts to exam scores and financial growth.</p>
+        </div>
+
+        <h2>What Is a Percentage Calculator?</h2>
+        <p>A <strong>Percentage Calculator</strong> is a simple yet powerful tool that helps you solve percentage-related calculations quickly and accurately. Whether you need to calculate a discount while shopping, determine exam scores, analyze business growth, or measure financial changes, this calculator eliminates the need for manual math and reduces the risk of errors.</p>
+        <p>Percentages are used in almost every aspect of daily life. Students calculate test results, businesses evaluate profits and losses, investors track returns, and consumers compare discounts during sales. Using a reliable <strong>percentage calculator online</strong> saves time and provides instant results for both simple and complex calculations.</p>
+        <p>Our tool supports multiple calculation types, including finding a percentage of a number, determining what percentage one value is of another, calculating percentage increases and decreases, and measuring percentage changes. It is designed to be easy for beginners while remaining useful for professionals and educators.</p>
+
+        <h2>How to Use the Percentage Calculator</h2>
+        <p>Using the calculator is straightforward and requires only a few steps.</p>
+
+        <h3>Find X% of a Number</h3>
+        <ol>
+            <li>Enter the total number.</li>
+            <li>Enter the desired percentage.</li>
+            <li>Click <strong>Calculate</strong>.</li>
+            <li>The calculator instantly displays the result.</li>
+        </ol>
+        <p><strong>Example:</strong> Find 25% of 200.<br>Result: 25% × 200 = <strong>50</strong></p>
+
+        <h3>Calculate What Percentage One Number Is of Another</h3>
+        <ol>
+            <li>Enter the part value.</li>
+            <li>Enter the whole value.</li>
+            <li>Press <strong>Calculate</strong>.</li>
+            <li>The calculator displays the corresponding percentage.</li>
+        </ol>
+        <p><strong>Example:</strong> 40 is what percentage of 160?<br>Result: <strong>25%</strong></p>
+
+        <h3>Calculate Percentage Increase</h3>
+        <ol>
+            <li>Enter the original value.</li>
+            <li>Enter the new value.</li>
+            <li>Run the calculation.</li>
+            <li>The result shows the percentage increase.</li>
+        </ol>
+
+        <h3>Calculate Percentage Decrease</h3>
+        <ol>
+            <li>Enter the original value.</li>
+            <li>Enter the reduced value.</li>
+            <li>Click <strong>Calculate</strong>.</li>
+            <li>The calculator displays the percentage decrease.</li>
+        </ol>
+        <p>These calculations are useful for salaries, prices, investments, business reports, and many other real-world situations.</p>
+
+        <h2>Percentage Formula</h2>
+        <p>The standard formula to calculate a percentage is:</p>
+        <p><strong>Percentage = (Part ÷ Whole) × 100</strong></p>
+
+        <p>For measuring growth:</p>
+        <p><strong>Percentage Increase = ((New Value − Old Value) ÷ Old Value) × 100</strong></p>
+
+        <p>For measuring reductions:</p>
+        <p><strong>Percentage Decrease = ((Old Value − New Value) ÷ Old Value) × 100</strong></p>
+
+        <h3>Example 1: Finding a Percentage</h3>
+        <p>You scored 72 marks out of 90.<br>Percentage = (72 ÷ 90) × 100 = <strong>80%</strong></p>
+
+        <h3>Example 2: Finding 15% of a Price</h3>
+        <p>A product costs $400.<br>15% of $400 = <strong>$60</strong></p>
+
+        <h3>Example 3: Percentage Increase</h3>
+        <p>A salary rises from $2,000 to $2,400.<br>Percentage Increase = ((2400 − 2000) ÷ 2000) × 100 = <strong>20%</strong></p>
+
+        <h3>Example 4: Percentage Decrease</h3>
+        <p>A laptop price drops from $1,000 to $850.<br>Percentage Decrease = ((1000 − 850) ÷ 1000) × 100 = <strong>15%</strong></p>
+
+        <h2>Features of Our Percentage Calculator</h2>
+        <p>Our Percentage Calculator is built for speed, convenience, and accuracy.</p>
+        <ul>
+            <li>✅ Instant calculations with no manual formulas required</li>
+            <li>✅ Accurate mathematical results based on your inputs</li>
+            <li>✅ Mobile-friendly design for phones, tablets, and desktops</li>
+            <li>✅ Completely free to use</li>
+            <li>✅ Supports multiple percentage calculations in one place</li>
+            <li>✅ Easy enough for students while powerful enough for professionals</li>
+            <li>✅ Helpful for finance, education, shopping, and business planning</li>
+            <li>✅ Clear interface with fast performance</li>
+        </ul>
+
+        <h2>Common Uses of a Percentage Calculator</h2>
+        <ul>
+            <li><strong>Exam Scores</strong> – Students can calculate test percentages and monitor academic performance.</li>
+            <li><strong>Shopping Discounts</strong> – Determine the sale price and total savings before making a purchase.</li>
+            <li><strong>Tax Calculations</strong> – Estimate taxes or understand tax rates applied to purchases.</li>
+            <li><strong>Salary Increases</strong> – Compare current and previous salaries to measure raises.</li>
+            <li><strong>Profit and Loss</strong> – Businesses use percentages to evaluate revenue growth and operating performance.</li>
+            <li><strong>Business Reports</strong> – Managers analyze sales trends and performance metrics using percentage changes.</li>
+            <li><strong>Financial Planning</strong> – Investors and households track returns, expenses, and budget allocations.</li>
+            <li><strong>Statistics</strong> – Researchers and analysts summarize data using percentages for easier interpretation.</li>
+        </ul>
+
+        <h2>Percentage Increase vs Percentage Decrease</h2>
+        <table class="example-table">
+            <thead><tr><th>Percentage Increase</th><th>Percentage Decrease</th></tr></thead>
+            <tbody>
+                <tr><td>Measures growth from an original value</td><td>Measures reduction from an original value</td></tr>
+                <tr><td>Used for salary raises and business growth</td><td>Used for discounts and price reductions</td></tr>
+                <tr><td>New value is higher than the old value</td><td>New value is lower than the old value</td></tr>
+                <tr><td>Indicates positive change</td><td>Indicates negative change</td></tr>
+            </tbody>
+        </table>
+
+        <h2>Tips for Calculating Percentages Accurately</h2>
+        <ul>
+            <li>Double-check the numbers you enter.</li>
+            <li>Identify which value is the whole and which is the part.</li>
+            <li>Use the correct formula for increases versus decreases.</li>
+            <li>Be careful when rounding decimals.</li>
+            <li>Verify units and currencies before comparing values.</li>
+            <li>Use a calculator for complex financial or academic calculations.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is a percentage? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>A percentage represents a value out of every 100 and is commonly expressed using the "%" symbol.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate a percentage? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Divide the part by the whole and multiply the result by 100.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I find 20% of a number? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Multiply the number by 20 and divide by 100.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate percentage increase? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Subtract the old value from the new value, divide by the old value, and multiply by 100.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I calculate percentage decrease? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Subtract the new value from the old value, divide by the old value, and multiply by 100.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is the percentage formula? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p><strong>Percentage = (Part ÷ Whole) × 100</strong></p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this Percentage Calculator free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can use it without registration or payment.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use it on mobile devices? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. It works on smartphones, tablets, laptops, and desktop computers.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is the calculator accurate? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>When you enter correct values, it performs the calculations accurately according to standard mathematical formulas.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Where are percentages used in everyday life? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Percentages are used in education, shopping, finance, banking, taxes, business reports, statistics, investments, sports analysis, and many other areas.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Make percentage problems effortless</h2>
+            <p>A reliable <strong>Percentage Calculator</strong> makes everyday mathematics faster, easier, and more accurate. Whether you need to calculate discounts, compare values, measure growth, or analyze exam results, this tool provides instant answers with minimal effort. Simple, free, and always ready to help.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.percentage-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== PERCENTAGE CALCULATOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

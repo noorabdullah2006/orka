@@ -1,0 +1,1696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Age Calculator – Calculate Exact Age in Years, Months & Days</title>
+    <meta name="description" content="Free online age calculator. Find your exact age in years, months, weeks and days from your date of birth. Instant and precise results.">
+    <meta name="keywords" content="age calculator, calculate age, date of birth calculator, exact age, age in days, how old am i, zodiac sign, generation, birthday countdown">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://orkatool.com/calculators/age-calculator">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebApplication",
+          "name": "Age Calculator",
+          "url": "https://orkatool.com/calculators/age-calculator",
+          "description": "Calculate your exact age in years, months, weeks and days from your date of birth. Also shows zodiac sign, generation, and next birthday countdown.",
+          "applicationCategory": "UtilityApplication",
+          "applicationSubCategory": "Age Calculator",
+          "operatingSystem": "All",
+          "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          "creator": {
+            "@type": "Organization",
+            "name": "OrkaTool",
+            "url": "https://orkatool.com"
+          },
+          "author": {
+            "@type": "Organization",
+            "name": "OrkaTool",
+            "url": "https://orkatool.com"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "What is an Age Calculator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "An Age Calculator is an online tool that determines a person's age based on their date of birth and a selected reference date."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I calculate age from date of birth?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Enter your birth date into the calculator — the tool automatically computes your exact age."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is this an exact age calculator?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It calculates your age in years, months, and days using precise calendar date comparisons."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I find out my zodiac sign?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Absolutely! The bonus section automatically shows your zodiac sign based on your birth date."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "What generation am I?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The calculator identifies your generation — Millennial, Gen Z, Baby Boomer, and more — based on your birth year."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does it show my next birthday countdown?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes! The countdown card shows exactly how many days until your next birthday and what age you'll turn."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is the Age Calculator Online free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. The tool is available for anyone to use without registration or payment."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I calculate someone else's age?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. You only need their date of birth to perform the calculation."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Does the calculator work internationally?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. It can be used by people from any country around the world."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I calculate my age on a future date?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. By selecting a future reference date, you can determine what your age will be on that day."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Is my information stored?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "The calculator performs date-based calculations in your browser and does not store any personal information."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can the calculator account for leap years?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Calendar-based calculations naturally consider leap years, including Feb 29 birthdays."
+              }
+            }
+          ]
+        },
+        {
+          "@type": "BreadcrumbList",
+          "itemListElement": [
+            {
+              "@type": "ListItem",
+              "position": 1,
+              "name": "Home",
+              "item": "https://orkatool.com/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 2,
+              "name": "Calculators",
+              "item": "https://orkatool.com/calculators/"
+            },
+            {
+              "@type": "ListItem",
+              "position": 3,
+              "name": "Age Calculator",
+              "item": "https://orkatool.com/calculators/age-calculator"
+            }
+          ]
+        },
+        {
+          "@type": "Organization",
+          "name": "OrkaTool",
+          "url": "https://orkatool.com",
+          "logo": "https://orkatool.com/favicon.ico"
+        },
+        {
+          "@type": "WebSite",
+          "name": "OrkaTool",
+          "url": "https://orkatool.com",
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": {
+              "@type": "EntryPoint",
+              "urlTemplate": "https://orkatool.com/search?q={search_term_string}"
+            },
+            "query-input": {
+              "@type": "PropertyValueSpecification",
+              "valueRequired": true,
+              "valueMaxlength": 100,
+              "valueName": "search_term_string"
+            }
+          }
+        },
+        {
+          "@type": "WebPage",
+          "name": "Age Calculator – Calculate Exact Age in Years, Months & Days",
+          "description": "Free online age calculator. Find your exact age in years, months, weeks and days from your date of birth. Instant and precise results.",
+          "url": "https://orkatool.com/calculators/age-calculator",
+          "isPartOf": {
+            "@type": "WebSite",
+            "name": "OrkaTool",
+            "url": "https://orkatool.com"
+          },
+          "about": {
+            "@type": "WebApplication",
+            "name": "Age Calculator"
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+
+        body {
+            background: #f0f4fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+            transition: background 0.3s;
+        }
+
+        body.dark {
+            background: #0a0e1a;
+        }
+
+        .modern-card {
+            background: white;
+            max-width: 1000px;
+            width: 100%;
+            border-radius: 2.5rem;
+            padding: 2.2rem 2rem;
+            box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+            transition: background 0.3s, box-shadow 0.3s;
+        }
+
+        body.dark .modern-card {
+            background: #1b2333;
+            box-shadow: 0 30px 60px -15px #04070f;
+        }
+
+        h1 {
+            font-size: clamp(1.6rem, 4vw, 2.2rem);
+            font-weight: 700;
+            background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 0.2rem;
+        }
+
+        body.dark h1 {
+            background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+            -webkit-background-clip: text;
+        }
+
+        .sub {
+            color: #1f3a6b;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            margin-bottom: 2.2rem;
+            border-left: 6px solid #3f6ac0;
+            padding-left: 1.2rem;
+            background: #f5f9ff;
+            border-radius: 0 1.5rem 1.5rem 0;
+            line-height: 1.5;
+        }
+
+        body.dark .sub {
+            background: #1f2b40;
+            color: #b6caf0;
+            border-left-color: #6f95e5;
+        }
+
+        .block {
+            background: #f5f9ff;
+            border-radius: 2rem;
+            padding: 1.6rem 1.5rem;
+            margin-bottom: 1.8rem;
+            border: 1px solid #d0def5;
+        }
+
+        body.dark .block {
+            background: #1f2b40;
+            border-color: #4c6390;
+        }
+
+        .block-title {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+            color: #1f3a6b;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            margin-bottom: 1.2rem;
+        }
+
+        body.dark .block-title {
+            color: #b6caf0;
+        }
+
+        .block-title i {
+            color: #3f6ac0;
+            background: #eef2f6;
+            padding: 0.3rem;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            flex-shrink: 0;
+        }
+
+        body.dark .block-title i {
+            background: #2d3648;
+            color: #9bbaff;
+        }
+
+        .flex-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: flex-end;
+            gap: 0.8rem 1rem;
+        }
+
+        .field {
+            flex: 1 1 120px;
+            min-width: 100px;
+        }
+
+        .field label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            color: #1f3a6b;
+            letter-spacing: 0.02em;
+            margin-bottom: 0.3rem;
+            display: block;
+        }
+
+        body.dark .field label {
+            color: #b6caf0;
+        }
+
+        select,
+        input[type=number] {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            background: white;
+            border: 2px solid #d0def5;
+            border-radius: 1rem;
+            font-size: 1rem;
+            font-weight: 500;
+            color: #0f172a;
+            outline: none;
+            transition: 0.15s;
+        }
+
+        body.dark select,
+        body.dark input[type=number] {
+            background: #253247;
+            border-color: #4c6390;
+            color: #f1f5f9;
+        }
+
+        select:focus,
+        input:focus {
+            border-color: #3f6ac0;
+            box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+        }
+
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+        input[type=number]::-webkit-outer-spin-button,
+        input[type=number]::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        .icon-btn {
+            background: #3f6ac0;
+            border: none;
+            width: 2.8rem;
+            height: 2.8rem;
+            min-width: 2.8rem;
+            border-radius: 1.2rem;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.15s;
+            box-shadow: 0 6px 10px -4px rgba(63, 106, 192, 0.4);
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover {
+            background: #2b4d9e;
+            transform: scale(1.02);
+        }
+
+        .today-reset {
+            background: #f5f9ff;
+            border-radius: 2rem;
+            padding: 0.6rem 1.4rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-size: 0.85rem;
+            color: #1f3a6b;
+            border: 1px dashed #3f6ac0;
+            margin-top: 1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            user-select: none;
+        }
+
+        body.dark .today-reset {
+            background: #1f2b40;
+            border-color: #6f95e5;
+            color: #b6caf0;
+        }
+
+        .today-reset:hover {
+            background: #e8f0fe;
+        }
+
+        body.dark .today-reset:hover {
+            background: #263348;
+        }
+
+        .error-badge {
+            background: #fee9e7;
+            border-left: 8px solid #ef4444;
+            color: #b91c1c;
+            padding: 1rem 1.5rem;
+            border-radius: 1.2rem;
+            margin: 1.2rem 0 0 0;
+            display: none;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .error-badge.show {
+            display: flex;
+        }
+
+        .output-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem;
+            margin-top: 2rem;
+            box-shadow: 0 20px 30px -15px rgba(30, 60, 180, 0.2);
+            border: 1px solid #d0def5;
+            transition: background 0.3s, box-shadow 0.3s, border 0.3s;
+        }
+
+        body.dark .output-card {
+            background: #1b2333;
+            border-color: #4c6390;
+            box-shadow: 0 20px 30px -15px #04070f;
+        }
+
+        .output-head {
+            font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+            font-weight: 700;
+            color: #1f3a6b;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            flex-wrap: wrap;
+        }
+
+        body.dark .output-head {
+            color: #deeaff;
+        }
+
+        .output-head span {
+            background: #3f6ac0;
+            color: white;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+        }
+
+        .age-output {
+            background: #f5f9ff;
+            border-radius: 1.5rem;
+            padding: 1.5rem 1.8rem;
+            border-left: 6px solid #3f6ac0;
+            font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+            transition: background 0.3s, border 0.3s;
+        }
+
+        body.dark .age-output {
+            background: #1f2b40;
+            border-left-color: #6f95e5;
+        }
+
+        .main-line {
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-weight: 600;
+            color: #1e293b;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.3rem 1rem;
+            margin-bottom: 1rem;
+        }
+
+        body.dark .main-line {
+            color: #deeaff;
+        }
+
+        .main-line .num {
+            color: #3f6ac0;
+        }
+
+        .main-line .unit {
+            font-size: 1rem;
+            font-weight: 400;
+            color: #475569;
+        }
+
+        body.dark .main-line .unit {
+            color: #9bbaff;
+        }
+
+        .alt-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.4rem;
+            font-size: 0.9rem;
+        }
+
+        .alt-item {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            gap: 0.3rem;
+        }
+
+        .alt-item .big {
+            font-weight: 700;
+            color: #3f6ac0;
+            font-size: 1.1rem;
+        }
+
+        .bonus-section {
+            margin-top: 1.8rem;
+            padding-top: 1.5rem;
+            border-top: 2px dashed #d0def5;
+        }
+
+        body.dark .bonus-section {
+            border-top-color: #4c6390;
+        }
+
+        .bonus-section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #1f3a6b;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.02em;
+        }
+
+        body.dark .bonus-section-title {
+            color: #b6caf0;
+        }
+
+        .bonus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .bonus-card {
+            background: #fafcff;
+            border-radius: 1.3rem;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            border: 1px solid #e0e8f8;
+            transition: all 0.25s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+        }
+
+        body.dark .bonus-card {
+            background: #1e293b;
+            border-color: #3d4f6e;
+        }
+
+        .bonus-card:hover {
+            border-color: #3f6ac0;
+            box-shadow: 0 8px 22px rgba(63, 106, 192, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .bonus-card .bonus-icon {
+            font-size: 2.2rem;
+            margin-bottom: 0.2rem;
+            line-height: 1;
+        }
+
+        .bonus-card .bonus-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #64748b;
+            font-weight: 600;
+        }
+
+        body.dark .bonus-card .bonus-label {
+            color: #94a3b8;
+        }
+
+        .bonus-card .bonus-value {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f3a6b;
+        }
+
+        body.dark .bonus-card .bonus-value {
+            color: #deeaff;
+        }
+
+        .bonus-card .bonus-sub {
+            font-size: 0.8rem;
+            color: #64748b;
+            line-height: 1.4;
+        }
+
+        body.dark .bonus-card .bonus-sub {
+            color: #94a3b8;
+        }
+
+        .bonus-card.countdown-card {
+            background: linear-gradient(135deg, #fef9f0, #fff7e6);
+            border-color: #f0c060;
+            position: relative;
+            overflow: hidden;
+        }
+
+        body.dark .bonus-card.countdown-card {
+            background: linear-gradient(135deg, #2a2218, #2f2818);
+            border-color: #b8861e;
+        }
+
+        .bonus-card.countdown-card .countdown-number {
+            font-size: 2.4rem;
+            font-weight: 900;
+            color: #e88c0e;
+            line-height: 1;
+            animation: pulse-countdown 2s ease-in-out infinite;
+        }
+
+        body.dark .bonus-card.countdown-card .countdown-number {
+            color: #fbbf24;
+        }
+
+        @keyframes pulse-countdown {
+            0%,
+            100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.06);
+            }
+        }
+
+        .bonus-card.countdown-card .countdown-label {
+            font-weight: 700;
+            color: #b85c08;
+            font-size: 0.85rem;
+        }
+
+        body.dark .bonus-card.countdown-card .countdown-label {
+            color: #fcd34d;
+        }
+
+        .bonus-card.countdown-card .birthday-date {
+            font-size: 0.8rem;
+            color: #92400e;
+            font-weight: 500;
+        }
+
+        body.dark .bonus-card.countdown-card .birthday-date {
+            color: #fde68a;
+        }
+
+        .footnote {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #5e729e;
+            margin-top: 1.5rem;
+            border-top: 1px dashed #d0def5;
+            padding-top: 1.2rem;
+        }
+
+        body.dark .footnote {
+            color: #b6caf0;
+            border-top-color: #4c6390;
+        }
+
+        .hidden-picker {
+            opacity: 0;
+            position: absolute;
+            width: 0;
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .modern-card {
+                border-radius: 1.8rem;
+                padding: 1.5rem 1.2rem;
+            }
+            .block {
+                padding: 1.2rem 1rem;
+                border-radius: 1.5rem;
+            }
+            .flex-row {
+                gap: 0.5rem 0.7rem;
+            }
+            .field {
+                flex: 1 1 90px;
+                min-width: 80px;
+            }
+            select,
+            input[type=number] {
+                padding: 0.7rem 0.8rem;
+                font-size: 0.95rem;
+                border-radius: 0.8rem;
+            }
+            .icon-btn {
+                width: 2.5rem;
+                height: 2.5rem;
+                min-width: 2.5rem;
+                border-radius: 1rem;
+                font-size: 1rem;
+            }
+            .output-card {
+                padding: 1.4rem 1rem;
+                border-radius: 1.5rem;
+            }
+            .age-output {
+                padding: 1.2rem 1.2rem;
+                border-radius: 1.2rem;
+            }
+            .bonus-grid {
+                grid-template-columns: 1fr;
+                gap: 0.8rem;
+            }
+            .bonus-card {
+                flex-direction: row;
+                text-align: left;
+                justify-content: flex-start;
+                gap: 0.8rem;
+                padding: 1rem 1.2rem;
+            }
+            .bonus-card .bonus-icon {
+                font-size: 2rem;
+                flex-shrink: 0;
+            }
+            .bonus-card .bonus-text-wrap {
+                display: flex;
+                flex-direction: column;
+                gap: 0.15rem;
+            }
+            .bonus-card.countdown-card .countdown-number {
+                font-size: 2rem;
+            }
+            .today-reset {
+                padding: 0.5rem 1rem;
+                font-size: 0.8rem;
+                gap: 0.4rem;
+            }
+            .main-line {
+                font-size: 1.05rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding: 0.4rem;
+            }
+            .modern-card {
+                border-radius: 1.3rem;
+                padding: 1.2rem 0.9rem;
+            }
+            .block {
+                padding: 1rem 0.8rem;
+                border-radius: 1.2rem;
+                margin-bottom: 1.2rem;
+            }
+            .flex-row {
+                gap: 0.4rem 0.5rem;
+            }
+            .field {
+                flex: 1 1 70px;
+                min-width: 60px;
+            }
+            .field label {
+                font-size: 0.65rem;
+            }
+            select,
+            input[type=number] {
+                padding: 0.6rem 0.6rem;
+                font-size: 0.85rem;
+                border-radius: 0.7rem;
+            }
+            .icon-btn {
+                width: 2.3rem;
+                height: 2.3rem;
+                min-width: 2.3rem;
+                border-radius: 0.9rem;
+                font-size: 0.95rem;
+            }
+            .output-card {
+                padding: 1.1rem 0.8rem;
+                border-radius: 1.2rem;
+                margin-top: 1.2rem;
+            }
+            .age-output {
+                padding: 1rem 0.9rem;
+                border-radius: 1rem;
+            }
+            .bonus-section {
+                margin-top: 1.2rem;
+                padding-top: 1rem;
+            }
+            .bonus-grid {
+                gap: 0.6rem;
+            }
+            .bonus-card {
+                padding: 0.8rem 1rem;
+                gap: 0.6rem;
+            }
+            .bonus-card .bonus-icon {
+                font-size: 1.7rem;
+            }
+            .bonus-card .bonus-value {
+                font-size: 0.95rem;
+            }
+            .bonus-card.countdown-card .countdown-number {
+                font-size: 1.7rem;
+            }
+            .alt-list {
+                font-size: 0.78rem;
+            }
+            .alt-item .big {
+                font-size: 0.95rem;
+            }
+            .today-reset {
+                font-size: 0.75rem;
+                padding: 0.4rem 0.8rem;
+                border-radius: 1.5rem;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .field {
+                flex: 1 1 55px;
+                min-width: 50px;
+            }
+            select,
+            input[type=number] {
+                padding: 0.5rem 0.4rem;
+                font-size: 0.8rem;
+            }
+            .icon-btn {
+                width: 2rem;
+                height: 2rem;
+                min-width: 2rem;
+                font-size: 0.85rem;
+            }
+            .bonus-card {
+                padding: 0.7rem 0.8rem;
+            }
+            .bonus-card .bonus-icon {
+                font-size: 1.5rem;
+            }
+            .bonus-card .bonus-value {
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <script src="../header.js"></script>
+
+    <div class="modern-card">
+        <h1>📅 Age Calculator</h1>
+        <div class="sub">dynamic days • leap‑aware • zodiac &amp; generation • birthday countdown</div>
+
+        <!-- DATE OF BIRTH -->
+        <div class="block">
+            <div class="block-title"><i class="fas fa-baby"></i> Date of birth</div>
+            <div class="flex-row">
+                <div class="field"><label>day</label><select id="dobDay" class="day-select"></select></div>
+                <div class="field"><label>month</label>
+                    <select id="dobMonth">
+                        <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option>
+                        <option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option>
+                        <option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                    </select>
+                </div>
+                <div class="field"><label>year</label><input type="number" id="dobYear" placeholder="1990" min="1800" max="2100" value="1990"></div>
+                <button class="icon-btn" id="dobCalendarBtn" aria-label="Pick birth date from calendar"><i class="fas fa-calendar-alt"></i></button>
+            </div>
+        </div>
+
+        <!-- AGE AT DATE -->
+        <div class="block" style="background: #E0E7FF30;">
+            <div class="block-title"><i class="fas fa-clock" style="background:#4F46E5; color:white;"></i> Age at the date of</div>
+            <div class="flex-row">
+                <div class="field"><label>day</label><select id="targetDay" class="day-select"></select></div>
+                <div class="field"><label>month</label>
+                    <select id="targetMonth">
+                        <option value="1">Jan</option><option value="2">Feb</option><option value="3">Mar</option><option value="4">Apr</option>
+                        <option value="5">May</option><option value="6">Jun</option><option value="7">Jul</option><option value="8">Aug</option>
+                        <option value="9">Sep</option><option value="10">Oct</option><option value="11">Nov</option><option value="12">Dec</option>
+                    </select>
+                </div>
+                <div class="field"><label>year</label><input type="number" id="targetYear" placeholder="2026" min="1800" max="2100"></div>
+                <button class="icon-btn" id="targetCalendarBtn" aria-label="Pick target date from calendar"><i class="fas fa-calendar-alt"></i></button>
+            </div>
+            <div class="today-reset" id="setToday"><i class="fas fa-sun"></i> reset to today (auto daily)</div>
+        </div>
+
+        <!-- ERROR -->
+        <div id="errorMsg" class="error-badge"><i class="fas fa-exclamation-circle"></i> <span id="errorText">Target must be after birth</span></div>
+
+        <!-- OUTPUT -->
+        <div class="output-card">
+            <div class="output-head"><i class="fas fa-badge-check" style="color:#4F46E5;"></i> your age <span>exact</span></div>
+            <div class="age-output" id="outputArea">
+                <div class="main-line">
+                    <span><span class="num" id="yearsVal">25</span> <span class="unit">years</span></span>
+                    <span><span class="num" id="monthsVal">4</span> <span class="unit">months</span></span>
+                    <span><span class="num" id="daysVal">0</span> <span class="unit">days</span></span>
+                </div>
+                <div class="alt-list">
+                    <div class="alt-item">or <span class="big" id="totalMonths">304</span> months <span id="remMonthsDays">0 days</span></div>
+                    <div class="alt-item">or <span class="big" id="totalWeeks">1321</span> weeks <span id="remWeeksDays">4 days</span></div>
+                    <div class="alt-item">or <span class="big" id="totalDays">9,251</span> days</div>
+                    <div class="alt-item">or <span class="big" id="totalHours">222,024</span> hours</div>
+                    <div class="alt-item">or <span class="big" id="totalMinutes">13,321,440</span> minutes</div>
+                    <div class="alt-item">or <span class="big" id="totalSeconds">799,286,400</span> seconds</div>
+                </div>
+            </div>
+
+            <!-- BONUS FEATURES -->
+            <div class="bonus-section">
+                <div class="bonus-section-title">✨ Bonus Insights</div>
+                <div class="bonus-grid">
+                    <div class="bonus-card" id="zodiacCard">
+                        <div class="bonus-icon" id="zodiacEmoji">♈</div>
+                        <div class="bonus-text-wrap">
+                            <div class="bonus-label">Zodiac Sign</div>
+                            <div class="bonus-value" id="zodiacName">Aries</div>
+                            <div class="bonus-sub" id="zodiacDates">Mar 21 – Apr 19</div>
+                        </div>
+                    </div>
+                    <div class="bonus-card" id="generationCard">
+                        <div class="bonus-icon" id="genEmoji">💼</div>
+                        <div class="bonus-text-wrap">
+                            <div class="bonus-label">Generation</div>
+                            <div class="bonus-value" id="genName">Millennial</div>
+                            <div class="bonus-sub" id="genYears">1981 – 1996</div>
+                        </div>
+                    </div>
+                    <div class="bonus-card countdown-card" id="countdownCard">
+                        <div class="bonus-icon">🎂</div>
+                        <div class="bonus-text-wrap">
+                            <div class="bonus-label">Next Birthday</div>
+                            <div class="countdown-number" id="countdownDays">187</div>
+                            <div class="countdown-label">days to go!</div>
+                            <div class="birthday-date" id="countdownDate">on Jan 1, 2027</div>
+                            <div class="bonus-sub" id="countdownAge">turning 37 years old</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="footnote"><i class="fas fa-regular fa-calendar-check" style="color:#3B82F6;"></i> days auto‑sync with month/year · zodiac &amp; generation based on birth date · countdown from today</div>
+    </div>
+
+    <input type="date" id="hiddenDob" class="hidden-picker">
+    <input type="date" id="hiddenTarget" class="hidden-picker">
+
+    <script>
+        (function() {
+            const dobDay = document.getElementById('dobDay');
+            const dobMonth = document.getElementById('dobMonth');
+            const dobYear = document.getElementById('dobYear');
+            const targetDay = document.getElementById('targetDay');
+            const targetMonth = document.getElementById('targetMonth');
+            const targetYear = document.getElementById('targetYear');
+            const errorDiv = document.getElementById('errorMsg');
+            const errorSpan = document.getElementById('errorText');
+            const yearsSpan = document.getElementById('yearsVal');
+            const monthsSpan = document.getElementById('monthsVal');
+            const daysSpan = document.getElementById('daysVal');
+            const totalMonthsSpan = document.getElementById('totalMonths');
+            const remMonthsDays = document.getElementById('remMonthsDays');
+            const totalWeeksSpan = document.getElementById('totalWeeks');
+            const remWeeksDays = document.getElementById('remWeeksDays');
+            const totalDaysSpan = document.getElementById('totalDays');
+            const totalHoursSpan = document.getElementById('totalHours');
+            const totalMinutesSpan = document.getElementById('totalMinutes');
+            const totalSecondsSpan = document.getElementById('totalSeconds');
+            const zodiacEmoji = document.getElementById('zodiacEmoji');
+            const zodiacName = document.getElementById('zodiacName');
+            const zodiacDates = document.getElementById('zodiacDates');
+            const genEmoji = document.getElementById('genEmoji');
+            const genName = document.getElementById('genName');
+            const genYears = document.getElementById('genYears');
+            const countdownDays = document.getElementById('countdownDays');
+            const countdownDate = document.getElementById('countdownDate');
+            const countdownAge = document.getElementById('countdownAge');
+            const dobCalBtn = document.getElementById('dobCalendarBtn');
+            const targetCalBtn = document.getElementById('targetCalendarBtn');
+            const hiddenDob = document.getElementById('hiddenDob');
+            const hiddenTarget = document.getElementById('hiddenTarget');
+            const setTodayBtn = document.getElementById('setToday');
+
+            function getDaysInMonth(month, year) {
+                if (!year || year < 1800) return 31;
+                if (month === 2) {
+                    return ((year % 4 === 0 && year % 100 !== 0) || (year % 400 === 0)) ? 29 : 28;
+                }
+                return [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1];
+            }
+
+            function refreshDayDropdown(daySelect, monthVal, yearVal) {
+                const month = parseInt(monthVal, 10);
+                const year = parseInt(yearVal, 10);
+                if (isNaN(year) || year < 1800 || year > 2100) return;
+                const maxDays = getDaysInMonth(month, year);
+                const currentDay = parseInt(daySelect.value, 10);
+                daySelect.innerHTML = '';
+                for (let d = 1; d <= maxDays; d++) {
+                    const opt = document.createElement('option');
+                    opt.value = d;
+                    opt.textContent = d;
+                    daySelect.appendChild(opt);
+                }
+                if (!isNaN(currentDay) && currentDay >= 1 && currentDay <= maxDays) {
+                    daySelect.value = currentDay;
+                } else {
+                    daySelect.value = maxDays;
+                }
+            }
+
+            function bindDayUpdater(monthEl, yearEl, dayEl) {
+                const update = () => {
+                    if (monthEl.value && yearEl.value && yearEl.value.length >= 4) {
+                        refreshDayDropdown(dayEl, monthEl.value, yearEl.value);
+                    }
+                };
+                monthEl.addEventListener('change', update);
+                yearEl.addEventListener('input', update);
+                yearEl.addEventListener('blur', update);
+            }
+
+            bindDayUpdater(dobMonth, dobYear, dobDay);
+            bindDayUpdater(targetMonth, targetYear, targetDay);
+
+            dobYear.value = '1990';
+            dobMonth.value = '1';
+            refreshDayDropdown(dobDay, 1, 1990);
+            dobDay.value = '1';
+
+            function setTargetToToday() {
+                const today = new Date();
+                const y = today.getFullYear();
+                const m = today.getMonth() + 1;
+                const d = today.getDate();
+                targetYear.value = y;
+                targetMonth.value = m;
+                refreshDayDropdown(targetDay, m, y);
+                targetDay.value = d;
+            }
+            setTargetToToday();
+            setTodayBtn.addEventListener('click', setTargetToToday);
+
+            function getDateFromFields(dayEl, monthEl, yearEl) {
+                const d = parseInt(dayEl.value, 10);
+                const m = parseInt(monthEl.value, 10) - 1;
+                const y = parseInt(yearEl.value, 10);
+                if (isNaN(y) || y < 1800 || y > 2100 || isNaN(d) || d < 1) return null;
+                return new Date(Date.UTC(y, m, d));
+            }
+
+            function formatCommas(num) {
+                return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+            }
+
+            function getZodiacInfo(month, day) {
+                const zodiacData = [
+                    { sign: 'Capricorn', emoji: '♑', start: [12, 22], end: [1, 19], dates: 'Dec 22 – Jan 19' },
+                    { sign: 'Aquarius', emoji: '♒', start: [1, 20], end: [2, 18], dates: 'Jan 20 – Feb 18' },
+                    { sign: 'Pisces', emoji: '♓', start: [2, 19], end: [3, 20], dates: 'Feb 19 – Mar 20' },
+                    { sign: 'Aries', emoji: '♈', start: [3, 21], end: [4, 19], dates: 'Mar 21 – Apr 19' },
+                    { sign: 'Taurus', emoji: '♉', start: [4, 20], end: [5, 20], dates: 'Apr 20 – May 20' },
+                    { sign: 'Gemini', emoji: '♊', start: [5, 21], end: [6, 20], dates: 'May 21 – Jun 20' },
+                    { sign: 'Cancer', emoji: '♋', start: [6, 21], end: [7, 22], dates: 'Jun 21 – Jul 22' },
+                    { sign: 'Leo', emoji: '♌', start: [7, 23], end: [8, 22], dates: 'Jul 23 – Aug 22' },
+                    { sign: 'Virgo', emoji: '♍', start: [8, 23], end: [9, 22], dates: 'Aug 23 – Sep 22' },
+                    { sign: 'Libra', emoji: '♎', start: [9, 23], end: [10, 22], dates: 'Sep 23 – Oct 22' },
+                    { sign: 'Scorpio', emoji: '♏', start: [10, 23], end: [11, 21], dates: 'Oct 23 – Nov 21' },
+                    { sign: 'Sagittarius', emoji: '♐', start: [11, 22], end: [12, 21], dates: 'Nov 22 – Dec 21' },
+                ];
+                for (const z of zodiacData) {
+                    const [sm, sd] = z.start;
+                    const [em, ed] = z.end;
+                    if (sm === 12 && em === 1) {
+                        if ((month === 12 && day >= sd) || (month === 1 && day <= ed)) return z;
+                    } else {
+                        if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
+                    }
+                }
+                return { sign: 'Capricorn', emoji: '♑', dates: 'Dec 22 – Jan 19' };
+            }
+
+            function getGenerationInfo(year) {
+                const genData = [
+                    { name: 'Greatest Gen', emoji: '🏛️', start: 1901, end: 1927, label: '1901 – 1927' },
+                    { name: 'Silent Gen', emoji: '📻', start: 1928, end: 1945, label: '1928 – 1945' },
+                    { name: 'Baby Boomer', emoji: '✌️', start: 1946, end: 1964, label: '1946 – 1964' },
+                    { name: 'Gen X', emoji: '💾', start: 1965, end: 1980, label: '1965 – 1980' },
+                    { name: 'Millennial', emoji: '📱', start: 1981, end: 1996, label: '1981 – 1996' },
+                    { name: 'Gen Z', emoji: '🚀', start: 1997, end: 2012, label: '1997 – 2012' },
+                    { name: 'Gen Alpha', emoji: '🧬', start: 2013, end: 2025, label: '2013 – 2025' },
+                    { name: 'Gen Beta', emoji: '👶', start: 2026, end: 2100, label: '2026 – 2100' },
+                ];
+                for (const g of genData) {
+                    if (year >= g.start && year <= g.end) return g;
+                }
+                return { name: 'Unknown', emoji: '🌍', label: 'Pre-1901' };
+            }
+
+            function getNextBirthdayInfo(birthMonth, birthDay, birthYear) {
+                const today = new Date();
+                const thisYear = today.getFullYear();
+                const todayMonth = today.getMonth() + 1;
+                const todayDate = today.getDate();
+                let nextBdayYear = thisYear;
+                if (birthMonth < todayMonth || (birthMonth === todayMonth && birthDay < todayDate)) {
+                    nextBdayYear = thisYear + 1;
+                }
+                if (birthMonth === todayMonth && birthDay === todayDate) {
+                    nextBdayYear = thisYear;
+                }
+                let actualDay = birthDay;
+                let actualMonth = birthMonth;
+                if (birthMonth === 2 && birthDay === 29) {
+                    const isLeap = (nextBdayYear % 4 === 0 && nextBdayYear % 100 !== 0) || (nextBdayYear % 400 === 0);
+                    if (!isLeap) {
+                        actualMonth = 3;
+                        actualDay = 1;
+                    }
+                }
+                const nextBday = new Date(nextBdayYear, actualMonth - 1, actualDay);
+                const todayMid = new Date(thisYear, todayMonth - 1, todayDate);
+                let diffMs = nextBday.getTime() - todayMid.getTime();
+                let diffDays = Math.ceil(diffMs / 86400000);
+                if (diffDays < 0) {
+                    const nextYear = thisYear + 1;
+                    let nyActualMonth = birthMonth;
+                    let nyActualDay = birthDay;
+                    if (birthMonth === 2 && birthDay === 29) {
+                        const isLeap = (nextYear % 4 === 0 && nextYear % 100 !== 0) || (nextYear % 400 === 0);
+                        if (!isLeap) { nyActualMonth = 3; nyActualDay = 1; }
+                    }
+                    const nextBday2 = new Date(nextYear, nyActualMonth - 1, nyActualDay);
+                    diffMs = nextBday2.getTime() - todayMid.getTime();
+                    diffDays = Math.ceil(diffMs / 86400000);
+                }
+                const turningAge = nextBdayYear - birthYear;
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                const dateStr = `on ${monthNames[actualMonth - 1]} ${actualDay}, ${nextBdayYear}`;
+                return {
+                    daysRemaining: diffDays,
+                    dateString: dateStr,
+                    turningAge: turningAge,
+                    isToday: (diffDays === 0),
+                };
+            }
+
+            function computeAge() {
+                errorDiv.classList.remove('show');
+                const dob = getDateFromFields(dobDay, dobMonth, dobYear);
+                const target = getDateFromFields(targetDay, targetMonth, targetYear);
+                const bDay = parseInt(dobDay.value, 10);
+                const bMonth = parseInt(dobMonth.value, 10);
+                const bYear = parseInt(dobYear.value, 10);
+                const hasValidBirth = !isNaN(bYear) && bYear >= 1800 && bYear <= 2100 && !isNaN(bMonth) && bMonth >= 1 && bMonth <= 12 && !isNaN(bDay) && bDay >= 1;
+
+                if (hasValidBirth) {
+                    const zodiac = getZodiacInfo(bMonth, bDay);
+                    zodiacEmoji.textContent = zodiac.emoji;
+                    zodiacName.textContent = zodiac.sign;
+                    zodiacDates.textContent = zodiac.dates;
+                } else {
+                    zodiacEmoji.textContent = '❓';
+                    zodiacName.textContent = '—';
+                    zodiacDates.textContent = 'Enter valid birth date';
+                }
+
+                if (hasValidBirth) {
+                    const gen = getGenerationInfo(bYear);
+                    genEmoji.textContent = gen.emoji;
+                    genName.textContent = gen.name;
+                    genYears.textContent = gen.label;
+                } else {
+                    genEmoji.textContent = '❓';
+                    genName.textContent = '—';
+                    genYears.textContent = 'Enter valid birth year';
+                }
+
+                if (hasValidBirth) {
+                    const nb = getNextBirthdayInfo(bMonth, bDay, bYear);
+                    if (nb.isToday) {
+                        countdownDays.textContent = '🎉';
+                        document.querySelector('.countdown-card .countdown-label').textContent = 'Today is your birthday!';
+                        countdownDate.textContent = '';
+                        countdownAge.textContent = 'Happy ' + nb.turningAge + ' years old! 🎂';
+                    } else {
+                        countdownDays.textContent = nb.daysRemaining;
+                        document.querySelector('.countdown-card .countdown-label').textContent = nb.daysRemaining === 1 ? 'day to go!' : 'days to go!';
+                        countdownDate.textContent = nb.dateString;
+                        countdownAge.textContent = 'turning ' + nb.turningAge + ' years old';
+                    }
+                } else {
+                    countdownDays.textContent = '—';
+                    document.querySelector('.countdown-card .countdown-label').textContent = 'days to go!';
+                    countdownDate.textContent = 'Enter valid birth date';
+                    countdownAge.textContent = '';
+                }
+
+                if (!dob || !target) return;
+
+                if (target < dob) {
+                    errorDiv.classList.add('show');
+                    errorSpan.innerText = 'Target date must be after birth';
+                    yearsSpan.innerText = '0'; monthsSpan.innerText = '0'; daysSpan.innerText = '0';
+                    totalMonthsSpan.innerText = '0'; remMonthsDays.innerText = '0 days';
+                    totalWeeksSpan.innerText = '0'; remWeeksDays.innerText = '0 days';
+                    totalDaysSpan.innerText = '0'; totalHoursSpan.innerText = '0';
+                    totalMinutesSpan.innerText = '0'; totalSecondsSpan.innerText = '0';
+                    return;
+                }
+
+                let y1 = dob.getUTCFullYear(), m1 = dob.getUTCMonth(), d1 = dob.getUTCDate();
+                let y2 = target.getUTCFullYear(), m2 = target.getUTCMonth(), d2 = target.getUTCDate();
+                let years = y2 - y1;
+                let months = m2 - m1;
+                let days = d2 - d1;
+
+                if (days < 0) {
+                    months -= 1;
+                    const prevMonthDate = new Date(Date.UTC(y2, m2, 0));
+                    days = prevMonthDate.getUTCDate() + days;
+                }
+                if (months < 0) {
+                    years -= 1;
+                    months += 12;
+                }
+
+                const diffMs = target - dob;
+                const totalDaysCalc = Math.floor(diffMs / 86400000);
+                const totalHoursCalc = totalDaysCalc * 24;
+                const totalMinutesCalc = totalHoursCalc * 60;
+                const totalSecondsCalc = totalMinutesCalc * 60;
+                const totalMonthsCalc = years * 12 + months;
+                const totalWeeksCalc = Math.floor(totalDaysCalc / 7);
+                const remWeeksCalc = totalDaysCalc % 7;
+
+                yearsSpan.innerText = years;
+                monthsSpan.innerText = months;
+                daysSpan.innerText = days;
+                totalMonthsSpan.innerText = formatCommas(totalMonthsCalc);
+                remMonthsDays.innerText = days + (days === 1 ? ' day' : ' days');
+                totalWeeksSpan.innerText = formatCommas(totalWeeksCalc);
+                remWeeksDays.innerText = remWeeksCalc + (remWeeksCalc === 1 ? ' day' : ' days');
+                totalDaysSpan.innerText = formatCommas(totalDaysCalc);
+                totalHoursSpan.innerText = formatCommas(totalHoursCalc);
+                totalMinutesSpan.innerText = formatCommas(totalMinutesCalc);
+                totalSecondsSpan.innerText = formatCommas(totalSecondsCalc);
+            }
+
+            [dobDay, dobMonth, dobYear, targetDay, targetMonth, targetYear].forEach(el => {
+                el.addEventListener('change', computeAge);
+                el.addEventListener('input', computeAge);
+            });
+
+            function setupCalendarIcon(btn, hiddenInput, dayEl, monthEl, yearEl) {
+                btn.addEventListener('click', () => {
+                    const y = yearEl.value;
+                    const m = monthEl.value.padStart(2, '0');
+                    const d = dayEl.value.padStart(2, '0');
+                    if (y && m && d && y.length >= 4) {
+                        hiddenInput.value = `${y}-${m}-${d}`;
+                    } else {
+                        const t = new Date();
+                        hiddenInput.value = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+                    }
+                    hiddenInput.showPicker();
+                });
+                hiddenInput.addEventListener('change', () => {
+                    if (!hiddenInput.value) return;
+                    const parts = hiddenInput.value.split('-');
+                    if (parts.length === 3) {
+                        const y = parts[0];
+                        const m = parseInt(parts[1], 10).toString();
+                        const d = parseInt(parts[2], 10).toString();
+                        yearEl.value = y;
+                        monthEl.value = m;
+                        refreshDayDropdown(dayEl, m, y);
+                        dayEl.value = d;
+                        computeAge();
+                    }
+                });
+            }
+
+            setupCalendarIcon(dobCalBtn, hiddenDob, dobDay, dobMonth, dobYear);
+            setupCalendarIcon(targetCalBtn, hiddenTarget, targetDay, targetMonth, targetYear);
+            computeAge();
+        })();
+    </script>
+
+    <!-- ========== CONTENT SECTION ========== -->
+    <style>
+        .age-content-section {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #f0f4fa;
+            padding: 2rem 1.5rem 3rem;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+        .age-content-section .content-card {
+            max-width: 860px;
+            width: 100%;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2.5rem 2.2rem;
+            box-shadow: 0 12px 30px rgba(30, 60, 180, 0.1);
+            border: 1px solid #d0def5;
+            color: #1f3a6b;
+            line-height: 1.7;
+        }
+        .age-content-section .content-hero {
+            background: linear-gradient(135deg, #3f6ac0, #5c8af5);
+            border-radius: 1.8rem;
+            padding: 2rem 2rem 1.6rem;
+            margin-bottom: 2rem;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 20px -8px rgba(63, 106, 192, 0.3);
+        }
+        .age-content-section .content-hero h2 {
+            font-size: clamp(1.4rem, 3vw, 1.8rem);
+            font-weight: 700;
+            margin: 0 0 0.5rem;
+            color: white;
+        }
+        .age-content-section .content-hero p {
+            margin: 0;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            opacity: 0.93;
+        }
+        .age-content-section .content-card h2 {
+            font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+            font-weight: 700;
+            margin: 2rem 0 1rem;
+            color: #1f3a6b;
+            border-left: 5px solid #3f6ac0;
+            padding-left: 1rem;
+            background: linear-gradient(to right, #f5f9ff, transparent);
+            border-radius: 0 8px 8px 0;
+        }
+        .age-content-section .content-card h3 {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            font-weight: 700;
+            margin: 1.8rem 0 0.8rem;
+            color: #2b4d9e;
+        }
+        .age-content-section .content-card p {
+            color: #475569;
+            margin-bottom: 1rem;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+        }
+        .age-content-section .content-card ul,
+        .age-content-section .content-card ol {
+            margin: 0.5rem 0 1.5rem 1.5rem;
+            color: #475569;
+            font-size: clamp(0.88rem, 2vw, 1rem);
+        }
+        .age-content-section .content-card li {
+            margin-bottom: 0.4rem;
+        }
+        .age-content-section .content-card strong {
+            color: #1f3a6b;
+            font-weight: 600;
+        }
+        .age-content-section .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0 2rem;
+        }
+        .age-content-section .feature-item {
+            background: #f8faff;
+            border-radius: 1.2rem;
+            padding: 1.2rem 1rem;
+            text-align: center;
+            border: 1px solid #e0e8f8;
+            transition: all 0.2s;
+        }
+        .age-content-section .feature-item:hover {
+            border-color: #3f6ac0;
+            box-shadow: 0 6px 15px rgba(63, 106, 192, 0.08);
+        }
+        .age-content-section .feature-item .icon {
+            font-size: 2rem;
+            margin-bottom: 0.6rem;
+        }
+        .age-content-section .feature-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 0.2rem;
+            color: #1f3a6b;
+        }
+        .age-content-section .feature-item p {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin: 0;
+        }
+        .age-content-section .faq-list {
+            margin-top: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+        }
+        .age-content-section .faq-item {
+            background: #ffffff;
+            border: 1px solid #d0def5;
+            border-radius: 1.2rem;
+            overflow: hidden;
+            transition: box-shadow 0.2s;
+        }
+        .age-content-section .faq-item.open {
+            box-shadow: 0 8px 20px rgba(63, 106, 192, 0.12);
+        }
+        .age-content-section .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.1rem 1.6rem;
+            text-align: left;
+            font-size: clamp(0.9rem, 2vw, 1rem);
+            font-weight: 600;
+            color: #1f3a6b;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.2rem;
+            font-family: inherit;
+            outline: none;
+            transition: background 0.15s;
+        }
+        .age-content-section .faq-question:hover {
+            background: #f6f9ff;
+        }
+        .age-content-section .faq-icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2rem;
+            height: 2rem;
+            background: #eef2ff;
+            border-radius: 50%;
+            color: #3f6ac0;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: transform 0.3s, background 0.2s;
+            flex-shrink: 0;
+        }
+        .age-content-section .faq-item.open .faq-icon {
+            transform: rotate(45deg);
+            background: #3f6ac0;
+            color: white;
+        }
+        .age-content-section .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 1.6rem;
+            transition: max-height 0.4s ease, padding 0.4s ease;
+            background: #f8faff;
+            border-top: 1px solid #d0def5;
+            color: #475569;
+            font-size: 0.96rem;
+        }
+        .age-content-section .faq-item.open .faq-answer {
+            max-height: 500px;
+            padding: 1rem 1.6rem 1.4rem;
+        }
+        .age-content-section .conclusion-box {
+            background: linear-gradient(120deg, #eef2ff, #ffffff);
+            border-radius: 1.8rem;
+            padding: 2rem;
+            margin-top: 2.5rem;
+            border: 1px solid #d0def5;
+            text-align: center;
+        }
+        .age-content-section .conclusion-box h2 {
+            border: none;
+            background: none;
+            padding: 0;
+            margin: 0 0 0.8rem;
+        }
+        @media (max-width: 768px) {
+            .age-content-section { padding: 1.5rem 1rem 2rem; }
+            .age-content-section .content-card { padding: 1.6rem 1.2rem; border-radius: 1.5rem; }
+            .age-content-section .content-hero { padding: 1.4rem 1.2rem; border-radius: 1.3rem; }
+            .age-content-section .features-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.7rem; }
+            .age-content-section .faq-question { padding: 0.9rem 1.2rem; }
+            .age-content-section .faq-answer { padding: 0 1.2rem; }
+            .age-content-section .faq-item.open .faq-answer { padding: 0.8rem 1.2rem 1.1rem; }
+        }
+        @media (max-width: 480px) {
+            .age-content-section { padding: 1rem 0.5rem 1.5rem; }
+            .age-content-section .content-card { padding: 1.2rem 0.9rem; border-radius: 1.2rem; }
+            .age-content-section .features-grid { grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+            .age-content-section .feature-item { padding: 0.9rem 0.7rem; border-radius: 1rem; }
+            .age-content-section .faq-question { padding: 0.8rem 1rem; font-size: 0.85rem; }
+            .age-content-section .faq-answer { padding: 0 1rem; font-size: 0.85rem; }
+            .age-content-section .faq-item.open .faq-answer { padding: 0.7rem 1rem 1rem; }
+        }
+    </style>
+
+    <section class="age-content-section">
+        <div class="content-card">
+            <div class="content-hero">
+                <h2>📅 Age Calculator</h2>
+                <p>A simple yet powerful tool to determine your exact age in years, months, and days — with zodiac, generation & birthday countdown.</p>
+            </div>
+            <h2>What is an Age Calculator?</h2>
+            <p>An <strong>Age Calculator</strong> is a simple yet powerful tool that helps you determine your exact age based on your date of birth. Whether you want to know <strong>how old am I</strong>, verify your age for official documents, or simply calculate the time between two dates, an online age calculator provides instant and accurate results.</p>
+            <p>Instead of manually counting years, months, and days, you can use our <strong>Age Calculator Online</strong> to get your age in seconds. The tool is designed for students, professionals, parents, travelers, employers, and anyone who needs a quick and reliable way to <strong>calculate age from date of birth</strong>.</p>
+            <h2>How to Use the Age Calculator</h2>
+            <p>Using this tool is easy and requires only a few steps:</p>
+            <ol>
+                <li>Enter your date of birth.</li>
+                <li>Select a reference date if you want to calculate your age on a specific day.</li>
+                <li>View your exact age in years, months, and days instantly.</li>
+                <li>Check your <strong>zodiac sign</strong>, <strong>generation</strong>, and <strong>next birthday countdown</strong> in the bonus section.</li>
+            </ol>
+            <p>For example, if your birthday is <strong>15 May 2000</strong>, the calculator will compare it with the selected date and display your precise age without requiring any manual calculations.</p>
+            <h2>Features of Our Age Calculator</h2>
+            <p>Our <strong>Age Calculator</strong> is built to provide a fast, accurate, and user-friendly experience.</p>
+            <div class="features-grid">
+                <div class="feature-item"><div class="icon">⚡</div><h4>Instant Results</h4><p>Calculate your age within seconds.</p></div>
+                <div class="feature-item"><div class="icon">🎯</div><h4>Accurate Calculations</h4><p>Carefully compares calendar dates.</p></div>
+                <div class="feature-item"><div class="icon">👆</div><h4>Easy to Use</h4><p>Simple and intuitive interface.</p></div>
+                <div class="feature-item"><div class="icon">📱</div><h4>Mobile Friendly</h4><p>Works on all devices.</p></div>
+                <div class="feature-item"><div class="icon">🔓</div><h4>No Registration</h4><p>Use instantly, no account needed.</p></div>
+                <div class="feature-item"><div class="icon">🌍</div><h4>Worldwide Access</h4><p>Available from any country.</p></div>
+                <div class="feature-item"><div class="icon">♈</div><h4>Zodiac Sign</h4><p>Discover your star sign.</p></div>
+                <div class="feature-item"><div class="icon">🎂</div><h4>Birthday Countdown</h4><p>Days until your next birthday.</p></div>
+                <div class="feature-item"><div class="icon">👥</div><h4>Generation Info</h4><p>Gen Z, Millennial & more.</p></div>
+            </div>
+            <h2>Why Use an Age Calculator Online?</h2>
+            <p>People often need to know their exact age for different reasons. Calculating age manually can become confusing because months have different lengths and leap years add extra complexity. An <strong>age calculator online</strong> eliminates these challenges by performing the calculations automatically and providing accurate results almost instantly.</p>
+            <h2>How Age Is Calculated</h2>
+            <p>Age is calculated by comparing a person's date of birth with another selected date, usually today's date. The process generally includes:</p>
+            <ul>
+                <li>Calculating completed years.</li>
+                <li>Determining whether the birthday has already occurred during the current year.</li>
+                <li>Calculating any remaining months.</li>
+                <li>Calculating the remaining days after completed months.</li>
+            </ul>
+            <p><strong>Example:</strong> Date of Birth: 10 January 2005 · Reference Date: 25 June 2026 → The calculator finds completed years first, then remaining months and days.</p>
+            <h2>Bonus Features: Zodiac, Generation & Countdown</h2>
+            <p>Our calculator goes beyond basic age calculation:</p>
+            <ul>
+                <li><strong>Zodiac Sign</strong> – Automatically determines your star sign based on your birth month and day.</li>
+                <li><strong>Generation</strong> – Identifies your generational cohort.</li>
+                <li><strong>Next Birthday Countdown</strong> – Shows exactly how many days remain until your next birthday and what age you'll be turning. If today IS your birthday, it celebrates with you! 🎉</li>
+            </ul>
+            <h2>Benefits of Calculating Your Age</h2>
+            <ul>
+                <li><strong>Official Documentation</strong> – Passports, visas, government forms.</li>
+                <li><strong>School & University Admissions</strong> – Age requirements for programs.</li>
+                <li><strong>Employment Applications</strong> – Minimum age verification for jobs.</li>
+                <li><strong>Healthcare Records</strong> – Diagnosis and treatment planning.</li>
+                <li><strong>Financial Planning</strong> – Insurance, retirement, investments.</li>
+                <li><strong>Sports Eligibility</strong> – Youth competitions with age cutoffs.</li>
+                <li><strong>Personal Milestones</strong> – Celebrating birthdays and anniversaries.</li>
+            </ul>
+            <h2>Common Uses of an Age Calculator</h2>
+            <ul>
+                <li>Calculating your current age</li>
+                <li>Determining someone else's age</li>
+                <li>Checking eligibility for schools/universities</li>
+                <li>Completing visa or immigration forms</li>
+                <li>Preparing legal documents</li>
+                <li>Applying for employment</li>
+                <li>Registering for competitions/sports events</li>
+                <li>Verifying retirement eligibility</li>
+                <li>Tracking birthdays and anniversaries</li>
+                <li>Planning future milestones</li>
+            </ul>
+            <h2>Tips for Getting Accurate Results</h2>
+            <ul>
+                <li>Enter your birth date carefully.</li>
+                <li>Double-check the day, month, and year.</li>
+                <li>Make sure the reference date is correct.</li>
+                <li>Use the proper date format.</li>
+                <li>Verify your input before calculating.</li>
+                <li>Remember that leap years may affect certain birthdays.</li>
+            </ul>
+            <p>Even a small typing mistake can produce an incorrect result, so review your information before submission.</p>
+            <h2>Why Choose Our Date of Birth Calculator?</h2>
+            <ul>
+                <li>Calculate age in seconds.</li>
+                <li>Get exact age in years, months, and days.</li>
+                <li>Discover your zodiac sign and generation.</li>
+                <li>Countdown to your next birthday.</li>
+                <li>Works on any device.</li>
+                <li>Avoid manual errors.</li>
+                <li>Accessible whenever you need it.</li>
+            </ul>
+            <p>Whether you're asking <strong>"How old am I?"</strong> or helping someone else verify their age, this tool delivers dependable results.</p>
+            <h2>Frequently Asked Questions</h2>
+            <div class="faq-list">
+                <div class="faq-item"><button class="faq-question">What is an Age Calculator? <span class="faq-icon">+</span></button><div class="faq-answer"><p>An Age Calculator is an online tool that determines a person's age based on their date of birth and a selected reference date.</p></div></div>
+                <div class="faq-item"><button class="faq-question">How do I calculate age from date of birth? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Enter your birth date into the calculator — the tool automatically computes your exact age.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Is this an exact age calculator? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. It calculates your age in years, months, and days using precise calendar date comparisons.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Can I find out my zodiac sign? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Absolutely! The bonus section automatically shows your zodiac sign based on your birth date.</p></div></div>
+                <div class="faq-item"><button class="faq-question">What generation am I? <span class="faq-icon">+</span></button><div class="faq-answer"><p>The calculator identifies your generation — Millennial, Gen Z, Baby Boomer, and more — based on your birth year.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Does it show my next birthday countdown? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes! The countdown card shows exactly how many days until your next birthday and what age you'll turn.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Is the Age Calculator Online free? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. The tool is available for anyone to use without registration or payment.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Can I calculate someone else's age? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. You only need their date of birth to perform the calculation.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Does the calculator work internationally? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. It can be used by people from any country around the world.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Can I calculate my age on a future date? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. By selecting a future reference date, you can determine what your age will be on that day.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Is my information stored? <span class="faq-icon">+</span></button><div class="faq-answer"><p>The calculator performs date-based calculations in your browser and does not store any personal information.</p></div></div>
+                <div class="faq-item"><button class="faq-question">Can the calculator account for leap years? <span class="faq-icon">+</span></button><div class="faq-answer"><p>Yes. Calendar-based calculations naturally consider leap years, including Feb 29 birthdays.</p></div></div>
+            </div>
+            <div class="conclusion-box">
+                <h2>Ready to find your exact age?</h2>
+                <p>Our <strong>Age Calculator</strong> provides a quick, accurate, and convenient way to <strong>calculate age from date of birth</strong>. Use it for official paperwork, education, or just for fun — plus discover your zodiac sign, generation, and countdown to your next birthday. Instant, reliable, and free.</p>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function() {
+            const faqItems = document.querySelectorAll('.age-content-section .faq-item');
+            faqItems.forEach(item => {
+                const btn = item.querySelector('.faq-question');
+                btn.addEventListener('click', () => {
+                    faqItems.forEach(other => {
+                        if (other !== item && other.classList.contains('open')) {
+                            other.classList.remove('open');
+                        }
+                    });
+                    item.classList.toggle('open');
+                });
+            });
+        })();
+    </script>
+
+    <script src="../footer.js"></script>
+</body>
+</html>

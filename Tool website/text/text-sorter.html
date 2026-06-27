@@ -1,0 +1,1483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Text Sorter | Sort Lines Alphabetically & Numerically | OrkaTool</title>
+
+<meta name="description" content="Sort text lines alphabetically, numerically, by length, or naturally with OrkaTool's free Text Sorter. Filter, group, and organize text instantly online.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/text-sorter">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Text Sorter | OrkaTool">
+<meta property="og:description" content="Sort text lines alphabetically, numerically, or by length online for free.">
+<meta property="og:url" content="https://orkatool.com/text/text-sorter">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Text Sorter | OrkaTool">
+<meta name="twitter:description" content="Organize and sort text lines online quickly with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Text Sorter",
+  "url": "https://orkatool.com/text/text-sorter",
+  "description": "Sort text lines alphabetically, numerically, naturally, or by length online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* dark mode toggle */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header icon buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left column (input) */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .editor-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .editor-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 350px;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* right column (output) */
+    .right-col {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-col {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .output-textarea {
+      width: 100%;
+      min-height: 300px;
+      background: #f5f9ff;
+      border: 2px solid #d0def5;
+      border-radius: 1.5rem;
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #1f3a6b;
+      resize: vertical;
+      outline: none;
+    }
+
+    body.dark .output-textarea {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .output-textarea:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* ========== PROMINENT OPTIONS PANEL ========== */
+    .options-panel {
+      background: white;
+      border-radius: 2.5rem;
+      border: 2px solid #3f6ac0;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .options-panel {
+      background: #1b2333;
+      border-color: #6f95e5;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin: 1.8rem 0 1.2rem;
+      color: #3f6ac0;
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      border-bottom: 2px solid #d0def5;
+      padding-bottom: 0.4rem;
+    }
+
+    body.dark .section-title {
+      border-bottom-color: #4c6390;
+    }
+
+    .section-title i {
+      font-size: 1.5rem;
+    }
+
+    /* mode buttons - large */
+    .sort-mode-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 0.5rem 0 2rem;
+    }
+
+    .mode-btn {
+      background: #f5f9ff;
+      border: 2px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.8rem 1.5rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    }
+
+    body.dark .mode-btn {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+      transform: scale(1.02);
+    }
+
+    .mode-btn:hover {
+      background: #eef2f6;
+      color: #1f3a6b;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+    }
+
+    body.dark .mode-btn:hover {
+      background: #2d3648;
+      color: #deeaff;
+      border-color: #6f95e5;
+    }
+
+    .mode-btn.active:hover {
+      background: #2b4d9e;
+    }
+
+    /* options grid with bigger checkboxes */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 1.1rem;
+      background: #f5f9ff;
+      padding: 0.6rem 1rem;
+      border-radius: 3rem;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+      font-weight: 500;
+    }
+
+    body.dark .option-item {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .option-item input[type="checkbox"] {
+      width: 1.3rem;
+      height: 1.3rem;
+      cursor: pointer;
+      accent-color: #3f6ac0;
+    }
+
+    .option-item input[type="radio"] {
+      width: 1.3rem;
+      height: 1.3rem;
+      cursor: pointer;
+      accent-color: #3f6ac0;
+    }
+
+    .option-item label {
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .option-item input[type="text"], .option-item input[type="number"] {
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 2rem;
+      padding: 0.3rem 0.8rem;
+      font-size: 1rem;
+      color: #1f3a6b;
+      width: 70px;
+      text-align: center;
+    }
+
+    body.dark .option-item input[type="text"],
+    body.dark .option-item input[type="number"] {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* action buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 2.5rem 0 1rem;
+    }
+
+    .btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      padding: 1rem 2.2rem;
+      border-radius: 3rem;
+      font-weight: 800;
+      font-size: 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.8rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+      letter-spacing: 0.5px;
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1f3a6b;
+      border: 2px solid #3f6ac0;
+      box-shadow: none;
+    }
+
+    body.dark .btn.secondary {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .btn.secondary:hover {
+      background: #eef2f6;
+      color: #1f3a6b;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+    }
+
+    body.dark .btn.secondary:hover {
+      background: #2d3648;
+      color: #deeaff;
+      border-color: #6f95e5;
+    }
+
+    .btn:hover {
+      background: #2b4d9e;
+      transform: scale(1.03);
+      box-shadow: 0 12px 20px rgba(63, 106, 192, 0.5);
+    }
+
+    /* stats row */
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1rem;
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    /* footer */
+    .seo-block {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .seo-block {
+      background: #1b2333;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-buttons {
+        justify-content: center;
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-arrow-up-wide-short"></i>Line Sorter</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+    <button class="tool-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left: input -->
+    <div class="left-col">
+      <div class="editor-card">
+        <textarea id="codeMirrorArea" placeholder="Enter your lines here..."></textarea>
+      </div>
+    </div>
+    <!-- right: output -->
+    <div class="right-col">
+      <h3 style="margin-bottom:1rem;">Sorted Output</h3>
+      <textarea id="outputArea" class="output-textarea" readonly placeholder="Result will appear here..."></textarea>
+      <div class="stats-row" id="stats">
+        <span>Total: <span id="totalLines">0</span></span>
+        <span>Sorted: <span id="sortedLines">0</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- sorting options panel (PROMINENT) -->
+  <div class="options-panel">
+    <h3 style="font-size:1.8rem; margin-bottom:0.5rem;"><i class="fa-solid fa-gear"></i> 🔧 Sorting Options</h3>
+
+    <!-- sorting mode -->
+    <div class="section-title"><i class="fa-solid fa-arrow-down-wide-short"></i> Mode</div>
+    <div class="sort-mode-buttons" id="modeButtons">
+      <button class="mode-btn active" data-mode="az">A → Z</button>
+      <button class="mode-btn" data-mode="za">Z → A</button>
+      <button class="mode-btn" data-mode="len-short">Length (short → long)</button>
+      <button class="mode-btn" data-mode="len-long">Length (long → short)</button>
+      <button class="mode-btn" data-mode="numeric">Numeric</button>
+      <button class="mode-btn" data-mode="natural">Natural</button>
+      <button class="mode-btn" data-mode="random">Random</button>
+      <button class="mode-btn" data-mode="first-letter">First letter</button>
+      <button class="mode-btn" data-mode="last-letter">Last letter</button>
+    </div>
+
+    <!-- advanced options -->
+    <div class="section-title"><i class="fa-solid fa-gear"></i> Advanced</div>
+    <div class="options-grid">
+      <div class="option-item"><input type="checkbox" id="ignoreCase"> <label for="ignoreCase">Ignore Case</label></div>
+      <div class="option-item"><input type="checkbox" id="removeDuplicates"> <label for="removeDuplicates">Remove Duplicates</label></div>
+      <div class="option-item"><input type="checkbox" id="reverseOrder"> <label for="reverseOrder">Reverse Order</label></div>
+      <div class="option-item"><input type="checkbox" id="groupCount"> <label for="groupCount">Group & Count</label></div>
+    </div>
+
+    <!-- column sorting -->
+    <div class="section-title"><i class="fa-solid fa-columns"></i> Column-based (for CSV/TSV)</div>
+    <div class="options-grid">
+      <div class="option-item"><input type="checkbox" id="enableColumn"> <label for="enableColumn">Enable Column Sort</label></div>
+      <div class="option-item">
+        <label>Delimiter: <input type="text" id="delimiter" value="," size="2" maxlength="2"></label>
+      </div>
+      <div class="option-item">
+        <label>Column index (0-based): <input type="number" id="columnIndex" value="0" min="0" style="width:70px;"></label>
+      </div>
+    </div>
+
+    <!-- line type filter -->
+    <div class="section-title"><i class="fa-solid fa-filter"></i> Filter by line type (only keep lines of selected types)</div>
+    <div class="options-grid">
+      <div class="option-item"><input type="checkbox" id="filterNumbers"> <label for="filterNumbers">Numbers</label></div>
+      <div class="option-item"><input type="checkbox" id="filterWords"> <label for="filterWords">Words (letters only)</label></div>
+      <div class="option-item"><input type="checkbox" id="filterEmails"> <label for="filterEmails">Emails</label></div>
+      <div class="option-item"><input type="checkbox" id="filterUrls"> <label for="filterUrls">URLs</label></div>
+    </div>
+
+    <!-- export & action buttons -->
+    <div class="section-title"><i class="fa-solid fa-download"></i> Export</div>
+    <div class="action-buttons">
+      <button class="btn" id="sortBtn"><i class="fa-solid fa-arrow-up-wide-short"></i> Sort Now</button>
+      <button class="btn secondary" id="copyOutputBtn"><i class="fa-regular fa-copy"></i> Copy Output</button>
+      <button class="btn secondary" id="exportTxtBtn"><i class="fa-solid fa-download"></i> TXT</button>
+      <button class="btn secondary" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> CSV</button>
+      <button class="btn secondary" id="exportJsonBtn"><i class="fa-solid fa-code"></i> JSON</button>
+    </div>
+  </div>
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- CodeMirror and scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  // ---- CodeMirror editor ----
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  editor.setValue(''); // start blank
+
+  // ---- Undo stack ----
+  let undoStack = [];
+  let ignoreNextChange = false;
+
+  function pushUndo() {
+    undoStack.push(editor.getValue());
+    if (undoStack.length > 30) undoStack.shift();
+  }
+
+  function undo() {
+    if (undoStack.length > 0) {
+      const previous = undoStack.pop();
+      ignoreNextChange = true;
+      editor.setValue(previous);
+      ignoreNextChange = false;
+      updateSort(); // re-sort
+    } else {
+      alert('Nothing to undo');
+    }
+  }
+
+  // ---- Helper functions ----
+  function getText() { return editor.getValue(); }
+  function setText(t) { editor.setValue(t); }
+
+  // ---- Sorting state ----
+  let currentMode = 'az'; // default
+
+  // Mode buttons
+  document.querySelectorAll('.mode-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentMode = btn.dataset.mode;
+      updateSort();
+    });
+  });
+
+  // ---- Detection helpers ----
+  function isNumberLine(line) {
+    return /^\s*\d+\s*$/.test(line);
+  }
+  function isWordLine(line) {
+    return /^[a-zA-Z]+$/.test(line.trim());
+  }
+  function isEmailLine(line) {
+    return /^\S+@\S+\.\S+$/.test(line.trim());
+  }
+  function isUrlLine(line) {
+    return /^(https?:\/\/|www\.)\S+$/.test(line.trim());
+  }
+
+  // ---- Main sort function ----
+  function sortLines(lines) {
+    // Apply filters first
+    const filterNumbers = document.getElementById('filterNumbers').checked;
+    const filterWords = document.getElementById('filterWords').checked;
+    const filterEmails = document.getElementById('filterEmails').checked;
+    const filterUrls = document.getElementById('filterUrls').checked;
+
+    if (filterNumbers || filterWords || filterEmails || filterUrls) {
+      lines = lines.filter(line => {
+        if (filterNumbers && isNumberLine(line)) return true;
+        if (filterWords && isWordLine(line)) return true;
+        if (filterEmails && isEmailLine(line)) return true;
+        if (filterUrls && isUrlLine(line)) return true;
+        return false;
+      });
+    }
+
+    // Column-based sorting preparation
+    const enableColumn = document.getElementById('enableColumn').checked;
+    const delimiter = document.getElementById('delimiter').value || ',';
+    const colIndex = parseInt(document.getElementById('columnIndex').value) || 0;
+
+    // Options
+    const ignoreCase = document.getElementById('ignoreCase').checked;
+    const removeDuplicates = document.getElementById('removeDuplicates').checked;
+    const reverseOrder = document.getElementById('reverseOrder').checked;
+    const groupCount = document.getElementById('groupCount').checked;
+
+    // If grouping, we need counts
+    if (groupCount) {
+      const counts = new Map();
+      lines.forEach(line => {
+        let key = line;
+        if (ignoreCase) key = key.toLowerCase();
+        counts.set(key, (counts.get(key) || 0) + 1);
+      });
+      // For grouping we still need to sort unique keys
+      let uniqueLines = Array.from(counts.keys());
+      // Sort uniqueLines according to current mode
+      let sortedUnique = performSort(uniqueLines, currentMode, ignoreCase, enableColumn, delimiter, colIndex);
+      // Build output lines with counts
+      const outputLines = sortedUnique.map(key => {
+        const originalLine = lines.find(l => (ignoreCase ? l.toLowerCase() === key : l === key)) || key;
+        return `${originalLine} (${counts.get(key)})`;
+      });
+      return outputLines;
+    }
+
+    // Normal sorting (with optional duplicate removal)
+    let processedLines = [...lines];
+
+    if (removeDuplicates) {
+      const seen = new Set();
+      processedLines = processedLines.filter(line => {
+        let key = line;
+        if (ignoreCase) key = key.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
+    // Perform the sort
+    let sorted = performSort(processedLines, currentMode, ignoreCase, enableColumn, delimiter, colIndex);
+
+    if (reverseOrder) {
+      sorted.reverse();
+    }
+
+    return sorted;
+  }
+
+  function performSort(lines, mode, ignoreCase, enableColumn, delimiter, colIndex) {
+    // Prepare compare functions
+    const linesCopy = [...lines];
+
+    // Column extraction helper
+    function getValue(line) {
+      if (enableColumn) {
+        const parts = line.split(delimiter);
+        return parts[colIndex] !== undefined ? parts[colIndex].trim() : '';
+      }
+      return line;
+    }
+
+    function prepareString(line) {
+      let val = getValue(line);
+      return ignoreCase ? val.toLowerCase() : val;
+    }
+
+    function compareStandard(a, b) {
+      const av = prepareString(a);
+      const bv = prepareString(b);
+      if (av < bv) return -1;
+      if (av > bv) return 1;
+      return 0;
+    }
+
+    function compareNumeric(a, b) {
+      const av = parseFloat(getValue(a)) || 0;
+      const bv = parseFloat(getValue(b)) || 0;
+      return av - bv;
+    }
+
+    function compareNatural(a, b) {
+      const av = prepareString(a);
+      const bv = prepareString(b);
+      return av.localeCompare(bv, undefined, { numeric: true, sensitivity: 'base' });
+    }
+
+    function compareLength(a, b) {
+      return getValue(a).length - getValue(b).length;
+    }
+
+    function compareFirstLetter(a, b) {
+      const av = prepareString(a).charAt(0) || '';
+      const bv = prepareString(b).charAt(0) || '';
+      if (av < bv) return -1;
+      if (av > bv) return 1;
+      return 0;
+    }
+
+    function compareLastLetter(a, b) {
+      const av = prepareString(a).slice(-1);
+      const bv = prepareString(b).slice(-1);
+      if (av < bv) return -1;
+      if (av > bv) return 1;
+      return 0;
+    }
+
+    function randomShuffle(arr) {
+      // Fisher-Yates
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    switch (mode) {
+      case 'az':
+        linesCopy.sort(compareStandard);
+        break;
+      case 'za':
+        linesCopy.sort((a, b) => -compareStandard(a, b));
+        break;
+      case 'len-short':
+        linesCopy.sort(compareLength);
+        break;
+      case 'len-long':
+        linesCopy.sort((a, b) => -compareLength(a, b));
+        break;
+      case 'numeric':
+        linesCopy.sort(compareNumeric);
+        break;
+      case 'natural':
+        linesCopy.sort(compareNatural);
+        break;
+      case 'random':
+        randomShuffle(linesCopy);
+        break;
+      case 'first-letter':
+        linesCopy.sort(compareFirstLetter);
+        break;
+      case 'last-letter':
+        linesCopy.sort(compareLastLetter);
+        break;
+      default:
+        linesCopy.sort(compareStandard);
+    }
+    return linesCopy;
+  }
+
+  // ---- Update output ----
+  function updateSort() {
+    const input = getText();
+    const lines = input.split('\n');
+    const sorted = sortLines(lines);
+    const output = sorted.join('\n');
+    document.getElementById('outputArea').value = output;
+    document.getElementById('totalLines').innerText = lines.length;
+    document.getElementById('sortedLines').innerText = sorted.length;
+  }
+
+  // ---- Event listeners for live update ----
+  editor.on('change', () => {
+    if (!ignoreNextChange) {
+      updateSort();
+    }
+  });
+
+  // Listen to all option changes
+  document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('change', updateSort);
+    if (el.type === 'text' || el.type === 'number') {
+      el.addEventListener('input', updateSort);
+    }
+  });
+
+  // ---- Toolbar actions ----
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    pushUndo();
+    setText('');
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Input copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    pushUndo();
+    setText(txt);
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushUndo();
+        setText(ev.target.result);
+      };
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'input.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('undoBtn').addEventListener('click', undo);
+
+  // Sort button (manual, though we have live)
+  document.getElementById('sortBtn').addEventListener('click', () => {
+    pushUndo(); // save state before sort? Actually sort doesn't modify input, only output.
+    updateSort();
+  });
+
+  // Copy output
+  document.getElementById('copyOutputBtn').addEventListener('click', () => {
+    const output = document.getElementById('outputArea').value;
+    navigator.clipboard.writeText(output).then(() => alert('Output copied!'));
+  });
+
+  // Export
+  function exportAs(ext, mime) {
+    const output = document.getElementById('outputArea').value;
+    const blob = new Blob([output], {type: mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `sorted.${ext}`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+  document.getElementById('exportTxtBtn').addEventListener('click', () => exportAs('txt', 'text/plain'));
+  document.getElementById('exportCsvBtn').addEventListener('click', () => exportAs('csv', 'text/csv'));
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const output = document.getElementById('outputArea').value;
+    const lines = output.split('\n');
+    const json = JSON.stringify(lines, null, 2);
+    const blob = new Blob([json], {type: 'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sorted.json';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy toggle
+  document.getElementById('privacyToggle').addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // Initial update
+  updateSort();
+})();
+</script>
+<!-- ========== FREE TEXT SORTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --sort-bg: #f0f4fa;
+        --sort-card-bg: #ffffff;
+        --sort-text: #1f3a6b;
+        --sort-text-secondary: #475569;
+        --sort-primary: #3f6ac0;
+        --sort-primary-dark: #2b4d9e;
+        --sort-border: #d0def5;
+        --sort-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --sort-radius: 1.2rem;
+        --sort-radius-lg: 1.8rem;
+        --sort-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .sort-content-section {
+        font-family: var(--sort-font);
+        background: var(--sort-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .sort-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--sort-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--sort-shadow);
+        border: 1px solid var(--sort-border);
+        color: var(--sort-text);
+        line-height: 1.7;
+    }
+
+    .sort-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--sort-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .sort-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .sort-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .sort-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--sort-text);
+        border-left: 5px solid var(--sort-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .sort-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--sort-primary-dark);
+    }
+    .sort-content-section .content-card p {
+        color: var(--sort-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .sort-content-section .content-card ul,
+    .sort-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--sort-text-secondary);
+    }
+    .sort-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .sort-content-section .content-card strong {
+        color: var(--sort-text);
+        font-weight: 600;
+    }
+
+    .sort-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .sort-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--sort-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .sort-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .sort-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .sort-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .sort-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--sort-border);
+        border-radius: var(--sort-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .sort-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .sort-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--sort-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .sort-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .sort-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--sort-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .sort-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--sort-primary);
+        color: white;
+    }
+    .sort-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--sort-border);
+        color: var(--sort-text-secondary);
+        font-size: 0.96rem;
+    }
+    .sort-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .sort-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--sort-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--sort-border);
+        text-align: center;
+    }
+    .sort-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .sort-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .sort-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .sort-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="sort-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🔠 Free Text Sorter</h2>
+            <p>Instantly organize text lines alphabetically – turn messy lists into clean, structured data with one click.</p>
+        </div>
+
+        <p>In digital work, messy and unordered text can slow down productivity and make data harder to understand. Whether you're managing keyword lists, organizing code outputs, or structuring content for SEO, sorting text properly is essential. The <strong>Free Text Sorter</strong> from OrkaTool provides a fast and reliable way to organize any list instantly.</p>
+        <p>This powerful <strong>text sorter</strong> helps you <strong>sort text online</strong>, arrange lines alphabetically, and transform disorganized data into clean, structured output in seconds.</p>
+
+        <h2>What Is a Free Text Sorter?</h2>
+        <p>A <strong>Free Text Sorter</strong> is an online tool that allows users to arrange lines of text in a specific order such as alphabetical (A–Z), reverse alphabetical (Z–A), or numerical order. Instead of manually rearranging data, the tool automatically organizes everything with a single click.</p>
+        <p>An <strong>alphabetical text sorter</strong> is especially useful for handling large lists of words, keywords, or structured data where order matters.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Organizing SEO keyword lists</li>
+            <li>Structuring blog content</li>
+            <li>Sorting programming data</li>
+            <li>Cleaning unordered text lists</li>
+            <li>Managing research data</li>
+            <li>Creating readable content structures</li>
+        </ul>
+        <p>With OrkaTool, you get a powerful <strong>online text sorting tool</strong> that works instantly in your browser.</p>
+
+        <h2>How to Use the Free Text Sorter</h2>
+        <p>The OrkaTool <strong>line sorting tool</strong> is simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste your text or list into the tool.</li>
+            <li>Choose your preferred sorting method (A–Z, Z–A, or numeric).</li>
+            <li>Click the sort button.</li>
+            <li>Instantly view sorted output.</li>
+            <li>Copy or download the final result.</li>
+        </ol>
+        <p>No manual editing is required—the tool automatically handles everything.</p>
+
+        <h2>Why Use a Text Sorter?</h2>
+        <p>Using a <strong>sort lines alphabetically</strong> tool provides several important benefits:</p>
+        <ul>
+            <li><strong>Organizes Messy Data</strong> – Unordered text becomes clean and structured instantly.</li>
+            <li><strong>Saves Time</strong> – Manual sorting is slow and inefficient for large datasets.</li>
+            <li><strong>Improves Readability</strong> – Sorted content is easier to understand and analyze.</li>
+            <li><strong>Useful for SEO Work</strong> – Helps organize keyword lists for better optimization.</li>
+            <li><strong>Helps in Programming and Data Management</strong> – Developers can sort structured data easily.</li>
+            <li><strong>Enhances Productivity</strong> – Speeds up workflow and reduces manual effort.</li>
+            <li><strong>Removes Confusion</strong> – Eliminates disorder in large lists or datasets.</li>
+        </ul>
+
+        <h2>Features of Our Free Text Sorter</h2>
+        <p>The OrkaTool <strong>text organizer tool</strong> is built for speed, accuracy, and simplicity.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ Instant sorting results</li>
+            <li>✅ No installation required</li>
+            <li>✅ Browser-based tool</li>
+            <li>✅ Supports alphabetical sorting (A–Z)</li>
+            <li>✅ Reverse sorting option (Z–A)</li>
+            <li>✅ Works with text and list data</li>
+            <li>✅ Fast and lightweight performance</li>
+            <li>✅ Mobile-friendly design</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data stored or tracked</li>
+            <li>✅ Simple copy-paste interface</li>
+        </ul>
+
+        <h2>Types of Sorting Available</h2>
+        <p>The OrkaTool <strong>sort data online free</strong> tool supports multiple sorting methods:</p>
+        <ul>
+            <li><strong>Alphabetical Sorting (A–Z)</strong> – Arranges text in ascending order from A to Z.</li>
+            <li><strong>Reverse Alphabetical Sorting (Z–A)</strong> – Arranges text in descending order from Z to A.</li>
+            <li><strong>Numeric Sorting</strong> – Sorts numbers in ascending or descending order.</li>
+            <li><strong>Custom Sorting Options</strong> – Allows flexible ordering based on user needs.</li>
+            <li><strong>Case-Sensitive Sorting (if applicable)</strong> – Considers uppercase and lowercase differences when sorting.</li>
+        </ul>
+        <p>These options make the tool flexible for different use cases.</p>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>reorder text lines</strong> tool is widely used across multiple industries:</p>
+        <ul>
+            <li><strong>Organizing SEO Keyword Lists</strong> – Sort keywords alphabetically for better optimization.</li>
+            <li><strong>Spreadsheet Data Organization</strong> – Arrange text-based data before importing into sheets.</li>
+            <li><strong>Content Structuring</strong> – Improve readability of articles and blog content.</li>
+            <li><strong>Programming and Data Processing</strong> – Sort arrays, lists, or structured data.</li>
+            <li><strong>Blog List Creation</strong> – Create ordered lists for posts or articles.</li>
+            <li><strong>Academic Work</strong> – Organize references, notes, or research data.</li>
+            <li><strong>Content Management</strong> – Keep structured content clean and readable.</li>
+        </ul>
+
+        <h2>Text Sorter vs Manual Sorting</h2>
+        <p>Manual sorting is time-consuming and error-prone compared to automated tools.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Manual Sorting</th><th>Text Sorter</th></tr></thead>
+            <tbody>
+                <tr><td>Speed</td><td>Slow</td><td>Instant</td></tr>
+                <tr><td>Accuracy</td><td>Prone to mistakes</td><td>100% consistent</td></tr>
+                <tr><td>Scalability</td><td>Difficult for large data</td><td>Handles large lists easily</td></tr>
+                <tr><td>Productivity</td><td>Low efficiency</td><td>High efficiency</td></tr>
+            </tbody>
+        </table>
+        <p>A <strong>sort text online</strong> tool clearly outperforms manual methods.</p>
+
+        <h2>Benefits of Using a Text Sorting Tool</h2>
+        <p>Using a <strong>text analyzer tool</strong> with sorting features offers many advantages:</p>
+        <ul>
+            <li>Saves time and effort</li>
+            <li>Improves data organization</li>
+            <li>Enhances readability</li>
+            <li>Reduces manual errors</li>
+            <li>Helps in SEO optimization</li>
+            <li>Makes data easier to manage</li>
+            <li>Improves workflow efficiency</li>
+            <li>Supports professional writing</li>
+        </ul>
+        <p>It is an essential tool for anyone working with structured text.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>text sorter tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Always select the correct sorting mode</li>
+            <li>Keep a backup of original data</li>
+            <li>Remove empty lines before sorting</li>
+            <li>Use consistent formatting in input</li>
+            <li>Review output after sorting</li>
+            <li>Combine sorting with cleaning tools for better results</li>
+        </ul>
+        <p>These practices ensure accurate and clean output.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools can be misused if not understood properly:</p>
+        <ul>
+            <li>Choosing wrong sorting mode</li>
+            <li>Ignoring case sensitivity effects</li>
+            <li>Losing original order without backup</li>
+            <li>Mixing numbers and text incorrectly</li>
+            <li>Not cleaning data before sorting</li>
+            <li>Overlooking formatting issues</li>
+        </ul>
+        <p>Avoiding these mistakes improves results significantly.</p>
+
+        <h2>Who Can Use a Free Text Sorter?</h2>
+        <p>The OrkaTool <strong>line sorting tool</strong> is useful for many users:</p>
+        <ul>
+            <li><strong>Students</strong> – For organizing assignments and notes.</li>
+            <li><strong>Writers</strong> – For structuring content and drafts.</li>
+            <li><strong>Bloggers</strong> – For managing post ideas and lists.</li>
+            <li><strong>Developers</strong> – For sorting data structures and code lists.</li>
+            <li><strong>SEO Specialists</strong> – For organizing keyword strategies.</li>
+            <li><strong>Data Analysts</strong> – For cleaning and sorting datasets.</li>
+            <li><strong>Researchers</strong> – For managing structured information.</li>
+            <li><strong>Content Creators</strong> – For organizing scripts and ideas.</li>
+            <li><strong>Office Workers</strong> – For reports and documentation.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Text Sorter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that arranges text lines in alphabetical or custom order.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool text sorter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can I sort text alphabetically? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it supports A–Z alphabetical sorting.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Does it support reverse sorting? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can sort from Z–A as well.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it safe to use online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it processes data securely in your browser.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works perfectly on all mobile devices.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Does it store my data? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Can it sort large text lists? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it can handle large datasets efficiently.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Is it useful for SEO? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it helps organize keyword lists and content structure.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. What types of sorting are available? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Alphabetical, reverse alphabetical, numeric, and custom sorting.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Organize your text effortlessly</h2>
+            <p>Organizing text is a crucial part of writing, coding, and data management. With OrkaTool's <strong>Free Text Sorter</strong>, you can <strong>sort text online</strong>, arrange lines alphabetically, and improve productivity without manual effort. Try it today for smarter, faster, and more organized text management.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.sort-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE TEXT SORTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

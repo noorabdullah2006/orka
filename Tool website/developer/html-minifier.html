@@ -1,0 +1,1903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTML Minifier & Beautifier – Minify, Format & Analyze HTML Online</title>
+<meta name="description" content="Free online HTML minifier and beautifier. Minify HTML to reduce file size or beautify and format HTML code instantly. Includes live preview and size comparison.">
+<meta name="keywords" content="HTML minifier, HTML beautifier, minify HTML, format HTML, HTML formatter online, compress HTML, HTML optimizer">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://orkatool.com/developer/html-minifier">
+
+<!-- CodeMirror for Editor -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/matchesonscrollbar.css">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<!-- Schema.org -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "HTML Minifier & Beautifier",
+  "url": "https://orkatool.com/developer/html-minifier-beautifier",
+  "description": "Minify or beautify HTML code online. Reduce file size, format code and preview changes instantly.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
+<style>
+    :root {
+        /* Base design tokens – unified with resizer card */
+        --bg-page: #f0f4fa;
+        --bg-card: #ffffff;
+        --bg-sub: #f5f9ff;
+        --bg-pill: #eef2f6;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --text-main: #1f3a6b;
+        --text-muted: #5e729e;
+        --border-color: #d0def5;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+        --radius-lg: 2.5rem;
+        --radius-pill: 3rem;
+        --radius-input: 1rem;
+    }
+
+    body.dark {
+        --bg-page: #0a0e1a;
+        --bg-card: #1b2333;
+        --bg-sub: #1f2b40;
+        --bg-pill: #2d3648;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --text-main: #deeaff;
+        --text-muted: #b6caf0;
+        --border-color: #4c6390;
+        --shadow: 0 30px 60px -15px #04070f;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+        background: var(--bg-page);
+        color: var(--text-main);
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* HEADER */
+    header {
+        background: var(--bg-card);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        z-index: 10;
+    }
+
+    .logo {
+        font-size: 1.5rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        color: var(--text-main);
+    }
+
+    .logo i {
+        color: var(--primary);
+        font-size: 1.8rem;
+    }
+
+    /* Replaced .theme-toggle with pill toggle group (exactly like resizer) */
+    .theme-toggle {
+        display: flex;
+        gap: 0.5rem;
+        background: var(--bg-pill);
+        padding: 0.4rem;
+        border-radius: var(--radius-pill);
+        border: none;
+    }
+
+    .theme-toggle .mode-btn {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 1.4rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    .theme-toggle .mode-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .theme-toggle .mode-btn:hover {
+        background: var(--primary-hover);
+        color: white;
+    }
+
+    /* MAIN CONTENT */
+    main {
+        flex: 1;
+        padding: 2rem;
+        max-width: 1600px;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    /* EDITOR CONTAINER */
+    .editor-container {
+        display: flex;
+        gap: 1rem;
+        height: 500px;
+    }
+
+    .editor-panel {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        position: relative;
+    }
+
+    .editor-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0.75rem 1rem;
+        background: var(--bg-sub);
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .editor-title {
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .editor-toolbar button {
+        background: transparent;
+        border: 1px solid var(--border-color);
+        color: var(--text-main);
+        padding: 0.25rem 0.5rem;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        font-size: 0.85rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+    }
+
+    .editor-toolbar button:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .CodeMirror {
+        flex: 1;
+        height: auto !important;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 14px;
+        background: var(--bg-card);
+        color: var(--text-main);
+    }
+
+    /* ACTION PANEL */
+    .action-panel {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 1rem;
+        width: 160px;
+    }
+
+    .btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1rem;
+        border: none;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        font-family: inherit;
+        font-size: 0.95rem;
+        cursor: pointer;
+        color: white;
+        transition: transform 0.1s, filter 0.2s;
+        text-align: center;
+        box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn:hover {
+        filter: brightness(1.1);
+    }
+
+    .btn:active {
+        transform: scale(0.97);
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+    }
+
+    .btn-secondary {
+        background-color: var(--primary-hover);
+    }
+
+    .btn-outline {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--text-main);
+        box-shadow: none;
+    }
+
+    .btn-outline:hover {
+        background: var(--bg-pill);
+        color: var(--text-main);
+        filter: none;
+    }
+
+    /* SETTINGS & STATS ROW */
+    .bottom-panels {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+    }
+
+    .panel {
+        background: var(--bg-card);
+        border-radius: var(--radius-lg);
+        padding: 1.5rem;
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 1.25rem;
+        color: var(--text-main);
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    /* TOGGLES */
+    .settings-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 1rem;
+    }
+
+    .setting-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.9rem;
+        color: var(--text-muted);
+    }
+
+    .toggle-switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+    }
+
+    .toggle-switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+    }
+
+    .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-color: var(--border-color);
+        transition: .3s;
+        border-radius: 24px;
+    }
+
+    .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: white;
+        transition: .3s;
+        border-radius: 50%;
+    }
+
+    input:checked + .slider {
+        background-color: var(--primary);
+    }
+
+    input:checked + .slider:before {
+        transform: translateX(20px);
+    }
+
+    /* SIZE & STATS */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-box {
+        background: var(--bg-sub);
+        padding: 1rem;
+        border-radius: var(--radius-input);
+        text-align: center;
+        border: 1px solid var(--border-color);
+    }
+
+    .stat-box .value {
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary);
+        margin-bottom: 0.25rem;
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-box .label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+    }
+
+    .progress-container {
+        width: 100%;
+        height: 10px;
+        background-color: var(--border-color);
+        border-radius: 5px;
+        margin-top: 1rem;
+        overflow: hidden;
+    }
+
+    .progress-bar {
+        height: 100%;
+        background-color: var(--success);
+        width: 0%;
+        transition: width 0.5s ease-out;
+    }
+
+    .detailed-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.75rem;
+        margin-top: 1.5rem;
+        padding-top: 1.5rem;
+        border-top: 1px solid var(--border-color);
+    }
+
+    .detailed-stat {
+        display: flex;
+        justify-content: space-between;
+        font-size: 0.85rem;
+    }
+
+    .detailed-stat .label {
+        color: var(--text-muted);
+    }
+
+    .detailed-stat .value {
+        font-weight: 600;
+        color: var(--text-main);
+        font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* WARNING BANNER */
+    .warning-banner {
+        background-color: rgba(245, 158, 11, 0.1);
+        color: var(--warning);
+        padding: 0.5rem 1rem;
+        font-size: 0.85rem;
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+    }
+
+    .warning-banner.active {
+        display: flex;
+    }
+
+    /* LIVE PREVIEW */
+    .preview-panel {
+        grid-column: 1 / -1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preview-frame {
+        width: 100%;
+        height: 400px;
+        border: 1px solid var(--border-color);
+        border-radius: var(--radius-input);
+        background-color: #ffffff; /* Always white for accurate preview */
+    }
+
+    /* DRAG DROP OVERLAY */
+    .drag-overlay {
+        position: absolute;
+        inset: 0;
+        background-color: rgba(63, 106, 192, 0.9);
+        color: white;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        z-index: 20;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+        border-radius: var(--radius-lg);
+    }
+
+    .drag-overlay i {
+        font-size: 4rem;
+        margin-bottom: 1rem;
+    }
+
+    .drag-active .drag-overlay {
+        opacity: 1;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 1024px) {
+        .editor-container {
+            flex-direction: column;
+            height: auto;
+        }
+        .editor-panel {
+            height: 400px;
+        }
+        .action-panel {
+            flex-direction: row;
+            width: 100%;
+            flex-wrap: wrap;
+        }
+        .bottom-panels {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @media (max-width: 600px) {
+        main {
+            padding: 1rem;
+        }
+        .action-panel {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+        .stats-grid, .detailed-stats {
+            grid-template-columns: 1fr;
+        }
+        .editor-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.5rem;
+        }
+        .editor-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.2rem;
+        }
+        .editor-toolbar button {
+            padding: 0.4rem;
+            font-size: 0.8rem;
+        }
+        .modal-content {
+            width: 90%;
+        }
+    }
+
+    /* CUSTOM SEARCH MODAL */
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0,0,0,0.6);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .modal-content {
+        background: var(--bg-card);
+        padding: 1.5rem;
+        border-radius: var(--radius-lg);
+        width: 400px;
+        box-shadow: var(--shadow);
+        border: 1px solid var(--border-color);
+    }
+
+    .modal-content h3 {
+        margin-bottom: 1rem;
+        color: var(--text-main);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .close-modal {
+        background: none;
+        border: none;
+        color: var(--text-muted);
+        cursor: pointer;
+        font-size: 1.2rem;
+    }
+
+    .close-modal:hover {
+        color: var(--text-main);
+    }
+
+    .modal-input {
+        width: 100%;
+        padding: 0.75rem;
+        margin-bottom: 1rem;
+        border: 2px solid var(--border-color);
+        background: var(--bg-sub);
+        color: var(--text-main);
+        border-radius: var(--radius-input);
+        font-family: inherit;
+        font-size: 1rem;
+    }
+
+    .modal-input:focus {
+        outline: none;
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    .modal-footer {
+        display: flex;
+        gap: 0.5rem;
+        justify-content: flex-end;
+        margin-top: 0.5rem;
+    }
+
+    .btn-sm {
+        padding: 0.5rem 0.75rem;
+        font-size: 0.85rem;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        border: none;
+        color: white;
+    }
+
+    .btn-sm-outline {
+        background: transparent;
+        border: 2px solid var(--primary);
+        color: var(--text-main);
+    }
+
+    .btn-sm-primary {
+        background: var(--primary);
+    }
+
+    .btn-sm-secondary {
+        background: var(--primary-hover);
+    }
+
+    /* OVERLAY NAV BAR AFTER SEARCH CLOSES */
+    .search-nav-overlay {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        background: var(--bg-card);
+        border: 1px solid var(--border-color);
+        box-shadow: var(--shadow);
+        border-radius: var(--radius-pill);
+        display: none;
+        align-items: center;
+        padding: 0.5rem;
+        gap: 0.5rem;
+        z-index: 50;
+    }
+
+    .search-nav-overlay button {
+        background: transparent;
+        border: none;
+        color: var(--text-main);
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+    }
+
+    .search-nav-overlay button:hover {
+        background: var(--border-color);
+    }
+
+    .search-nav-overlay .search-stats {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin: 0 0.5rem;
+        font-family: inherit;
+    }
+
+    /* HIGHLIGHT CLASS FOR SEARCH MATCHES */
+    .cm-searching {
+        background-color: var(--warning);
+        color: #000 !important;
+    }
+
+    .cm-searching.current-match {
+        background-color: var(--danger);
+        color: #fff !important;
+    }
+</style>
+</head>
+<body data-theme="dark">
+<script src="../header.js"></script>
+    <header>
+        <div class="logo">
+            <i class="fa-solid fa-code"></i> HTML Optimizer Tool
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Toggle Light/Dark Mode">
+            <i class="fa-solid fa-sun"></i>
+        </button>
+    </header>
+
+    <main>
+        <div class="editor-container" id="dropZone">
+            <div class="drag-overlay">
+                <i class="fa-solid fa-file-import"></i>
+                <span>Drop HTML file here</span>
+            </div>
+
+            <!-- Left Panel: Input -->
+            <div class="editor-panel left" id="leftPanel">
+                <div class="editor-header">
+                    <span class="editor-title">Original HTML</span>
+                    <div class="editor-toolbar">
+                        <button onclick="findInEditor(inputEditor, 'leftPanel')"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
+                        <button onclick="replaceInEditor(inputEditor, 'leftPanel')"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+                        <button onclick="copyEditor(inputEditor)"><i class="fa-solid fa-copy"></i> Copy</button>
+                        <button onclick="clearEditor(inputEditor)"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                    </div>
+                </div>
+                <div class="warning-banner" id="inputWarnings">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span id="warningText"></span>
+                </div>
+                <!-- Textarea for CodeMirror -->
+                <textarea id="input-editor"></textarea>
+                
+                <!-- Floating Nav for Search/Replace -->
+                <div id="searchNav-leftPanel" class="search-nav-overlay">
+                    <span class="search-stats" id="searchStats-leftPanel">0/0</span>
+                    <button onclick="navPrevMatch('leftPanel')" title="Previous Match"><i class="fa-solid fa-chevron-up"></i></button>
+                    <button onclick="navNextMatch('leftPanel')" title="Next Match"><i class="fa-solid fa-chevron-down"></i></button>
+                    <button onclick="navReplaceMatch('leftPanel')" id="navBtnReplace-leftPanel" title="Replace Current" style="display:none;"><i class="fa-solid fa-exchange"></i></button>
+                    <button onclick="navReplaceAll('leftPanel')" id="navBtnReplaceAll-leftPanel" title="Replace All" style="display:none;"><i class="fa-solid fa-check-double"></i></button>
+                    <button onclick="closeSearchNav('leftPanel')" title="Close Search"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+
+            <!-- Action Panel -->
+            <div class="action-panel">
+                <button class="btn btn-primary" onclick="minifyCode()" title="Ctrl + Enter">
+                    <i class="fa-solid fa-compress"></i> Minify
+                </button>
+                <button class="btn btn-secondary" onclick="beautifyCode()" title="Ctrl + Shift + B">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> Beautify
+                </button>
+                <input type="file" id="fileInput" accept=".html,.htm" style="display: none;" onchange="handleFileUpload(event)">
+                <button class="btn btn-outline" onclick="document.getElementById('fileInput').click()">
+                    <i class="fa-solid fa-file-arrow-up"></i> Upload
+                </button>
+                <button class="btn btn-outline" onclick="downloadCode()">
+                    <i class="fa-solid fa-file-arrow-down"></i> Download
+                </button>
+            </div>
+
+            <!-- Right Panel: Output -->
+            <div class="editor-panel right" id="rightPanel">
+                <div class="editor-header">
+                    <span class="editor-title">Output HTML</span>
+                    <div class="editor-toolbar">
+                        <button onclick="findInEditor(outputEditor, 'rightPanel')"><i class="fa-solid fa-magnifying-glass"></i> Find</button>
+                        <button onclick="replaceInEditor(outputEditor, 'rightPanel')"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+                        <button onclick="copyEditor(outputEditor)"><i class="fa-solid fa-copy"></i> Copy</button>
+                        <button onclick="clearEditor(outputEditor)"><i class="fa-solid fa-trash-can"></i> Clear</button>
+                    </div>
+                </div>
+                <textarea id="output-editor"></textarea>
+                
+                <!-- Floating Nav for Search/Replace -->
+                <div id="searchNav-rightPanel" class="search-nav-overlay">
+                    <span class="search-stats" id="searchStats-rightPanel">0/0</span>
+                    <button onclick="navPrevMatch('rightPanel')" title="Previous Match"><i class="fa-solid fa-chevron-up"></i></button>
+                    <button onclick="navNextMatch('rightPanel')" title="Next Match"><i class="fa-solid fa-chevron-down"></i></button>
+                    <button onclick="navReplaceMatch('rightPanel')" id="navBtnReplace-rightPanel" title="Replace Current" style="display:none;"><i class="fa-solid fa-exchange"></i></button>
+                    <button onclick="navReplaceAll('rightPanel')" id="navBtnReplaceAll-rightPanel" title="Replace All" style="display:none;"><i class="fa-solid fa-check-double"></i></button>
+                    <button onclick="closeSearchNav('rightPanel')" title="Close Search"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="bottom-panels">
+            <!-- Settings Panel -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-gear"></i> Smart Minification Options
+                </div>
+                <div class="settings-grid">
+                    <label class="setting-item">
+                        Remove HTML Comments
+                        <label class="toggle-switch"><input type="checkbox" id="removeComments" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Whitespace
+                        <label class="toggle-switch"><input type="checkbox" id="collapseWhitespace" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Collapse Boolean Attributes
+                        <label class="toggle-switch"><input type="checkbox" id="collapseBooleanAttributes" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Empty Attributes
+                        <label class="toggle-switch"><input type="checkbox" id="removeEmptyAttributes" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Redundant Attributes
+                        <label class="toggle-switch"><input type="checkbox" id="removeRedundantAttributes" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Optional Tags
+                        <label class="toggle-switch"><input type="checkbox" id="removeOptionalTags" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Script Type Attributes
+                        <label class="toggle-switch"><input type="checkbox" id="removeScriptTypeAttributes" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Remove Style Type Attributes
+                        <label class="toggle-switch"><input type="checkbox" id="removeStyleLinkTypeAttributes" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Minify Inline CSS
+                        <label class="toggle-switch"><input type="checkbox" id="minifyCSS" checked><span class="slider"></span></label>
+                    </label>
+                    <label class="setting-item">
+                        Minify Inline JS
+                        <label class="toggle-switch"><input type="checkbox" id="minifyJS" checked><span class="slider"></span></label>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-chart-pie"></i> Size Analyzer & Statistics
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="value" id="originalSize">0 KB</div>
+                        <div class="label">Original Size</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="value" id="minifiedSize">0 KB</div>
+                        <div class="label">Output Size</div>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted);">
+                    <span>Compression Ratio</span>
+                    <span id="savedPercentage" style="color: var(--success); font-weight: 600;">0% Saved</span>
+                </div>
+                <div class="progress-container">
+                    <div class="progress-bar" id="compressionBar"></div>
+                </div>
+
+                <div class="detailed-stats">
+                    <div class="detailed-stat"><span class="label">Total Lines:</span> <span class="value" id="statLines">0</span></div>
+                    <div class="detailed-stat"><span class="label">Total Tags:</span> <span class="value" id="statTags">0</span></div>
+                    <div class="detailed-stat"><span class="label">Elements:</span> <span class="value" id="statElements">0</span></div>
+                    <div class="detailed-stat"><span class="label">Classes:</span> <span class="value" id="statClasses">0</span></div>
+                    <div class="detailed-stat"><span class="label">IDs:</span> <span class="value" id="statIDs">0</span></div>
+                    <div class="detailed-stat"><span class="label">Scripts/Styles:</span> <span class="value" id="statScripts">0</span></div>
+                </div>
+            </div>
+
+            <!-- Live Preview Panel -->
+            <div class="panel preview-panel">
+                <div class="panel-title">
+                    <i class="fa-solid fa-laptop-code"></i> Live Preview
+                </div>
+                <iframe class="preview-frame" id="livePreview" sandbox="allow-scripts allow-same-origin"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Find/Replace Modal -->
+    <div id="searchModal" class="modal-overlay">
+        <div class="modal-content">
+            <h3><span id="searchModalTitle">Find</span> <button class="close-modal" onclick="closeSearchModal()"><i class="fa-solid fa-xmark"></i></button></h3>
+            <div class="modal-body">
+                <input type="text" id="findInput" class="modal-input" placeholder="Find what..." onkeydown="if(event.key === 'Enter') executeFind()" />
+                <input type="text" id="replaceInput" class="modal-input" placeholder="Replace with..." style="display: none;" onkeydown="if(event.key === 'Enter') executeReplace()" />
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-sm" onclick="closeSearchModal()">Cancel</button>
+                <button class="btn btn-secondary btn-sm" id="btnReplaceAll" onclick="executeReplaceAll()" style="display: none;">Replace All</button>
+                <button class="btn btn-secondary btn-sm" id="btnReplace" onclick="executeReplace()" style="display: none;">Replace</button>
+                <button class="btn btn-primary btn-sm" id="btnFindNext" onclick="executeFind()">Find Next</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <!-- CodeMirror Core -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+    <!-- CodeMirror Modes -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/xml/xml.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/javascript/javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/htmlmixed/htmlmixed.min.js"></script>
+    <!-- CodeMirror Search Addons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/edit/matchbrackets.min.js"></script>
+    
+    <!-- HTML Minifier (Kangax) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html-minifier/4.0.0/htmlminifier.min.js"></script>
+    
+    <!-- JS Beautify (HTML) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/js-beautify/1.14.9/beautify-html.min.js"></script>
+
+    <script>
+        // Theme Management
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        let isDark = true;
+
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            body.setAttribute('data-theme', isDark ? 'dark' : 'light');
+            themeToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+            const cmTheme = isDark ? 'material-darker' : 'neo';
+            inputEditor.setOption("theme", cmTheme);
+            outputEditor.setOption("theme", cmTheme);
+        });
+
+        // Initialize CodeMirror Editors
+        const commonOptions = {
+            mode: "htmlmixed",
+            lineNumbers: true,
+            theme: "material-darker",
+            matchBrackets: true,
+            indentUnit: 4,
+            indentWithTabs: false,
+            lineWrapping: true
+        };
+
+        const inputEditor = CodeMirror.fromTextArea(document.getElementById("input-editor"), {
+            ...commonOptions,
+            autofocus: true
+        });
+
+        const outputEditor = CodeMirror.fromTextArea(document.getElementById("output-editor"), {
+            ...commonOptions,
+            readOnly: false // Allow editing output if user wants
+        });
+
+        // Update stats and preview on input change
+        inputEditor.on("change", debounce(() => {
+            analyzeCode();
+            checkErrors();
+        }, 500));
+
+        // Editor Toolbar Functions
+        let searchState = {
+            editor: null,
+            panelId: null,
+            mode: 'find',
+            query: '',
+            replaceWith: '',
+            matches: [],
+            currentIndex: -1,
+            overlayMarks: []
+        };
+
+        function openSearchModal(editor, panelId, mode) {
+            closeSearchNav(searchState.panelId || panelId); // Clear old states
+            
+            searchState.editor = editor;
+            searchState.panelId = panelId;
+            searchState.mode = mode;
+
+            const modal = document.getElementById('searchModal');
+            if (modal) {
+                modal.style.display = 'flex';
+                document.getElementById('searchModalTitle').textContent = mode === 'find' ? 'Find' : 'Find & Replace';
+                
+                const replaceInput = document.getElementById('replaceInput');
+                // Hiding extra buttons from modal, we just use a primary "Execute/Start" button now to dismiss modal
+                document.getElementById('btnReplace').style.display = 'none';
+                document.getElementById('btnReplaceAll').style.display = 'none';
+                const btnStart = document.getElementById('btnFindNext');
+                btnStart.textContent = mode === 'find' ? 'Find Data' : 'Start Replace';
+
+                if (mode === 'replace') {
+                    replaceInput.style.display = 'block';
+                } else {
+                    replaceInput.style.display = 'none';
+                }
+                
+                const selection = editor.getSelection();
+                if (selection) {
+                    document.getElementById('findInput').value = selection;
+                }
+                
+                setTimeout(() => {
+                    const findInp = document.getElementById('findInput');
+                    findInp.focus();
+                    findInp.select();
+                }, 50);
+            }
+        }
+
+        function closeSearchModal() {
+            document.getElementById('searchModal').style.display = 'none';
+            if (searchState.editor) searchState.editor.focus();
+        }
+
+        function clearSearchMarks() {
+            if (searchState.overlayMarks) {
+                searchState.overlayMarks.forEach(mark => mark.clear());
+            }
+            searchState.overlayMarks = [];
+        }
+
+        function highlightAllMatches() {
+            clearSearchMarks();
+            searchState.matches = [];
+            if (!searchState.query || !searchState.editor) return;
+
+            const cursor = searchState.editor.getSearchCursor(searchState.query);
+            while (cursor.findNext()) {
+                searchState.matches.push({ from: cursor.from(), to: cursor.to() });
+                const mark = searchState.editor.markText(
+                    cursor.from(), cursor.to(), 
+                    { className: 'cm-searching' }
+                );
+                searchState.overlayMarks.push(mark);
+            }
+            
+            if (searchState.matches.length > 0) {
+                searchState.currentIndex = 0;
+                applyCurrentMatchStyle();
+            }
+        }
+
+        function applyCurrentMatchStyle() {
+            if (searchState.matches.length === 0 || searchState.currentIndex < 0) return;
+            
+            // Re-render marks to highlight current specifically
+            clearSearchMarks();
+            searchState.matches.forEach((m, idx) => {
+                const mark = searchState.editor.markText(m.from, m.to, {
+                    className: idx === searchState.currentIndex ? 'cm-searching current-match' : 'cm-searching'
+                });
+                searchState.overlayMarks.push(mark);
+            });
+
+            // Update UI count
+            const panel = searchState.panelId;
+            document.getElementById(`searchStats-${panel}`).textContent = `${searchState.currentIndex + 1}/${searchState.matches.length}`;
+            
+            // Scroll into view
+            const match = searchState.matches[searchState.currentIndex];
+            searchState.editor.scrollIntoView({from: match.from, to: match.to}, 100);
+            
+            // Set selection on the editor itself for native replace ops context
+            searchState.editor.setSelection(match.from, match.to);
+        }
+
+        function executeFind() {
+            searchState.query = document.getElementById('findInput').value;
+            if (searchState.mode === 'replace') {
+                searchState.replaceWith = document.getElementById('replaceInput').value;
+            }
+            
+            closeSearchModal();
+            
+            if (!searchState.query) return;
+
+            highlightAllMatches();
+
+            if (searchState.matches.length > 0) {
+                // Open floating overlay
+                const panelId = searchState.panelId;
+                document.getElementById(`searchNav-${panelId}`).style.display = 'flex';
+                
+                if (searchState.mode === 'replace') {
+                    document.getElementById(`navBtnReplace-${panelId}`).style.display = 'block';
+                    document.getElementById(`navBtnReplaceAll-${panelId}`).style.display = 'block';
+                } else {
+                    document.getElementById(`navBtnReplace-${panelId}`).style.display = 'none';
+                    document.getElementById(`navBtnReplaceAll-${panelId}`).style.display = 'none';
+                }
+            } else {
+                alert('No matches found.');
+            }
+        }
+
+        function navNextMatch(panelId) {
+            if (searchState.panelId !== panelId || searchState.matches.length === 0) return;
+            searchState.currentIndex = (searchState.currentIndex + 1) % searchState.matches.length;
+            applyCurrentMatchStyle();
+        }
+
+        function navPrevMatch(panelId) {
+            if (searchState.panelId !== panelId || searchState.matches.length === 0) return;
+            searchState.currentIndex = (searchState.currentIndex - 1 + searchState.matches.length) % searchState.matches.length;
+            applyCurrentMatchStyle();
+        }
+
+        function navReplaceMatch(panelId) {
+            if (searchState.panelId !== panelId || searchState.matches.length === 0 || searchState.currentIndex < 0) return;
+            
+            const match = searchState.matches[searchState.currentIndex];
+            searchState.editor.replaceRange(searchState.replaceWith, match.from, match.to);
+            
+            // Recompute matches after modification
+            highlightAllMatches();
+        }
+
+        function navReplaceAll(panelId) {
+            if (searchState.panelId !== panelId || !searchState.query) return;
+            
+            const cursor = searchState.editor.getSearchCursor(searchState.query);
+            let count = 0;
+            // Batch operation
+            searchState.editor.operation(() => {
+                while (cursor.findNext()) {
+                    cursor.replace(searchState.replaceWith);
+                    count++;
+                }
+            });
+            
+            alert(`Replaced ${count} occurrences.`);
+            closeSearchNav(panelId);
+        }
+
+        function closeSearchNav(panelId) {
+            if(!panelId) return;
+            const el = document.getElementById(`searchNav-${panelId}`);
+            if(el) el.style.display = 'none';
+            if (searchState.panelId === panelId) {
+                clearSearchMarks();
+                searchState.editor.setCursor(searchState.editor.getCursor()); // deselect
+                searchState.matches = [];
+                searchState.currentIndex = -1;
+            }
+        }
+
+        // Dummy executeReplace/All inside modal no longer used, tied to overlay now
+        function executeReplace() { executeFind(); }
+        function executeReplaceAll() { executeFind(); }
+
+        function findInEditor(editor, panelId) {
+            openSearchModal(editor, panelId, 'find');
+        }
+        function replaceInEditor(editor, panelId) { 
+            openSearchModal(editor, panelId, 'replace'); 
+        }
+        function copyEditor(editor) {
+            navigator.clipboard.writeText(editor.getValue()).then(() => {
+                alert('Copied to clipboard!');
+            });
+        }
+        function clearEditor(editor) { editor.setValue(''); }
+
+        // Core Functions
+        function getMinifierOptions() {
+            return {
+                removeComments: document.getElementById('removeComments').checked,
+                collapseWhitespace: document.getElementById('collapseWhitespace').checked,
+                collapseBooleanAttributes: document.getElementById('collapseBooleanAttributes').checked,
+                removeEmptyAttributes: document.getElementById('removeEmptyAttributes').checked,
+                removeRedundantAttributes: document.getElementById('removeRedundantAttributes').checked,
+                removeOptionalTags: document.getElementById('removeOptionalTags').checked,
+                removeScriptTypeAttributes: document.getElementById('removeScriptTypeAttributes').checked,
+                removeStyleLinkTypeAttributes: document.getElementById('removeStyleLinkTypeAttributes').checked,
+                minifyCSS: document.getElementById('minifyCSS').checked,
+                minifyJS: document.getElementById('minifyJS').checked,
+                ignoreCustomComments: [/^!/],
+                processScripts: ['text/template']
+            };
+        }
+
+        function minifyCode() {
+            try {
+                const input = inputEditor.getValue();
+                if (!input.trim()) return;
+                
+                const options = getMinifierOptions();
+                const minified = require('html-minifier').minify(input, options);
+                
+                outputEditor.setValue(minified);
+                updateSizes(input, minified);
+                updatePreview(minified);
+            } catch (err) {
+                alert("Minification Error: " + err.message);
+                console.error(err);
+            }
+        }
+
+        function beautifyCode() {
+            try {
+                const input = inputEditor.getValue();
+                if (!input.trim()) return;
+
+                const beautified = html_beautify(input, {
+                    indent_size: 4,
+                    indent_char: ' ',
+                    max_preserve_newlines: 1,
+                    preserve_newlines: true,
+                    keep_array_indentation: false,
+                    break_chained_methods: false,
+                    indent_scripts: 'normal',
+                    brace_style: 'collapse',
+                    space_before_conditional: true,
+                    unescape_strings: false,
+                    jslint_happy: false,
+                    end_with_newline: false,
+                    wrap_line_length: 120,
+                    indent_inner_html: true,
+                    comma_first: false,
+                    e4x: false,
+                    indent_empty_lines: false
+                });
+
+                outputEditor.setValue(beautified);
+                updateSizes(input, beautified);
+                updatePreview(beautified);
+            } catch (err) {
+                alert("Beautification Error: " + err.message);
+            }
+        }
+
+        // Statistics & Analysis
+        function analyzeCode() {
+            const code = inputEditor.getValue();
+            
+            // Basic line count
+            document.getElementById('statLines').textContent = code.split('\n').length;
+            
+            // Try to parse Document for deeper stats
+            try {
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(code, 'text/html');
+                
+                const allElements = doc.querySelectorAll('*');
+                document.getElementById('statElements').textContent = allElements.length;
+                
+                let classes = new Set();
+                let ids = new Set();
+                let scripts = 0;
+                let styles = 0;
+                let numTags = 0;
+
+                allElements.forEach(el => {
+                    numTags++;
+                    if(el.id) ids.add(el.id);
+                    if(el.classList && el.classList.length > 0) {
+                        el.classList.forEach(c => classes.add(c));
+                    }
+                    if(el.tagName.toLowerCase() === 'script') scripts++;
+                    if(el.tagName.toLowerCase() === 'style' || el.tagName.toLowerCase() === 'link') styles++;
+                });
+
+                // Get simple regex tag count for raw HTML as parsed dom adds html/head/body implicitly
+                const rawTags = (code.match(/<[a-zA-Z1-6-]+(?!\/)/g) || []).length;
+                document.getElementById('statTags').textContent = rawTags;
+                
+                document.getElementById('statClasses').textContent = classes.size;
+                document.getElementById('statIDs').textContent = ids.size;
+                document.getElementById('statScripts').textContent = `${scripts} / ${styles}`;
+
+            } catch(e) {
+                console.warn("Could not parse stats", e);
+            }
+            
+            // Initial size calc assuming no output yet
+            updateSizes(code, outputEditor.getValue() || code);
+            updatePreview(code); // Update preview on input naturally
+        }
+
+        function checkErrors() {
+            const code = inputEditor.getValue();
+            const warningBanner = document.getElementById('inputWarnings');
+            const warningText = document.getElementById('warningText');
+            let warnings = [];
+
+            // Simple basic check for potentially unclosed tags
+            const openTags = (code.match(/<([a-zA-Z1-6]+)(?![^>]*\/>)[^>]*>/g) || []).length;
+            const closeTags = (code.match(/<\/[a-zA-Z1-6]+>/g) || []).length;
+            const selfClosing = ['img', 'br', 'hr', 'input', 'meta', 'link', 'col', 'base', 'area', 'param', 'source', 'track', 'wbr'];
+            
+            // This is a rough estimation since some tags are optional closing
+            if (openTags > closeTags + 15) { // Threshold for optional tags
+                warnings.push(`Possible missing closing tags detected.`);
+            }
+
+            // Check deprecated
+            if (/<(center|font|marquee|blink|strike|u)\b/i.test(code)) {
+                warnings.push("Deprecated tags found (e.g. font, center, marquee).");
+            }
+
+            if (warnings.length > 0) {
+                warningText.textContent = warnings.join(" | ");
+                warningBanner.classList.add('active');
+            } else {
+                warningBanner.classList.remove('active');
+            }
+        }
+
+        function updateSizes(orig, modified) {
+            const origBytes = new Blob([orig]).size;
+            const modBytes = new Blob([modified]).size;
+            
+            document.getElementById('originalSize').textContent = (origBytes / 1024).toFixed(2) + ' KB';
+            document.getElementById('minifiedSize').textContent = (modBytes / 1024).toFixed(2) + ' KB';
+
+            let saved = 0;
+            if (origBytes > 0) {
+                saved = ((origBytes - modBytes) / origBytes) * 100;
+            }
+            
+            // If beautified, mod might be > orig
+            if (saved < 0) {
+                document.getElementById('savedPercentage').textContent = `Size Increased (+${Math.abs(saved).toFixed(1)}%)`;
+                document.getElementById('savedPercentage').style.color = 'var(--text-muted)';
+                document.getElementById('compressionBar').style.width = '0%';
+            } else {
+                document.getElementById('savedPercentage').textContent = `${saved.toFixed(1)}% Saved`;
+                document.getElementById('savedPercentage').style.color = 'var(--success)';
+                document.getElementById('compressionBar').style.width = `${Math.min(saved, 100)}%`;
+            }
+        }
+
+        function updatePreview(html) {
+            const preview = document.getElementById('livePreview');
+            const iframeDoc = preview.contentDocument || preview.contentWindow.document;
+            iframeDoc.open();
+            iframeDoc.write(html);
+            iframeDoc.close();
+        }
+
+        // File Operations
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                inputEditor.setValue(e.target.result);
+                analyzeCode();
+                checkErrors();
+            };
+            reader.readAsText(file);
+        }
+
+        function downloadCode() {
+            const content = outputEditor.getValue();
+            if (!content) {
+                alert("Nothing to download!");
+                return;
+            }
+            const blob = new Blob([content], { type: "text/html" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "output.html";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // Drag & Drop
+        const dropZone = document.getElementById('dropZone');
+        dropZone.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            dropZone.classList.add('drag-active');
+        });
+        dropZone.addEventListener('dragleave', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-active');
+        });
+        dropZone.addEventListener('drop', (e) => {
+            e.preventDefault();
+            dropZone.classList.remove('drag-active');
+            
+            if (e.dataTransfer.files.length) {
+                const file = e.dataTransfer.files[0];
+                if (file.name.endsWith('.html') || file.name.endsWith('.htm')) {
+                    const reader = new FileReader();
+                    reader.onload = function(evt) {
+                        inputEditor.setValue(evt.target.result);
+                        analyzeCode();
+                    };
+                    reader.readAsText(file);
+                } else {
+                    alert('Please drop an HTML file.');
+                }
+            }
+        });
+
+        // Keyboard Shortcuts
+        window.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'Enter') {
+                e.preventDefault();
+                minifyCode();
+            }
+            if (e.ctrlKey && e.shiftKey && (e.key === 'B' || e.key === 'b')) {
+                e.preventDefault();
+                beautifyCode();
+            }
+        });
+
+        // Utility: Debounce
+        function debounce(func, wait) {
+            let timeout;
+            return function executedFunction(...args) {
+                const later = () => {
+                    clearTimeout(timeout);
+                    func(...args);
+                };
+                clearTimeout(timeout);
+                timeout = setTimeout(later, wait);
+            };
+        }
+
+        // Initial Run
+        setTimeout(() => {
+            analyzeCode();
+            checkErrors();
+            updatePreview(inputEditor.getValue());
+        }, 500);
+
+    </script>
+    <!-- ========== HTML MINIFIER & BEAUTIFIER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --html-bg: #f0f4fa;
+        --html-card-bg: #ffffff;
+        --html-text: #1f3a6b;
+        --html-text-secondary: #475569;
+        --html-primary: #3f6ac0;
+        --html-primary-dark: #2b4d9e;
+        --html-border: #d0def5;
+        --html-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --html-radius: 1.2rem;
+        --html-radius-lg: 1.8rem;
+        --html-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .html-tool-content-section {
+        font-family: var(--html-font);
+        background: var(--html-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .html-tool-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--html-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--html-shadow);
+        border: 1px solid var(--html-border);
+        color: var(--html-text);
+        line-height: 1.7;
+    }
+
+    .html-tool-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--html-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .html-tool-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .html-tool-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .html-tool-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--html-text);
+        border-left: 5px solid var(--html-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .html-tool-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--html-primary-dark);
+    }
+    .html-tool-content-section .content-card p {
+        color: var(--html-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .html-tool-content-section .content-card ul,
+    .html-tool-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--html-text-secondary);
+    }
+    .html-tool-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .html-tool-content-section .content-card strong {
+        color: var(--html-text);
+        font-weight: 600;
+    }
+
+    .html-tool-content-section .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-radius: 1rem;
+        padding: 1.2rem 1.5rem;
+        margin: 1rem 0 1.5rem;
+        font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+    }
+
+    .html-tool-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .html-tool-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--html-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .html-tool-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .html-tool-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .html-tool-content-section .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+    }
+    .html-tool-content-section .feature-item {
+        background: #f8faff;
+        border-radius: var(--html-radius);
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e0e8f8;
+        transition: all 0.2s;
+    }
+    .html-tool-content-section .feature-item:hover {
+        border-color: var(--html-primary);
+        box-shadow: 0 6px 15px rgba(63,106,192,0.08);
+    }
+    .html-tool-content-section .feature-item .icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+    .html-tool-content-section .feature-item h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: var(--html-text);
+    }
+    .html-tool-content-section .feature-item p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .html-tool-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .html-tool-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--html-border);
+        border-radius: var(--html-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .html-tool-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .html-tool-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--html-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .html-tool-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .html-tool-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--html-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .html-tool-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--html-primary);
+        color: white;
+    }
+    .html-tool-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--html-border);
+        color: var(--html-text-secondary);
+        font-size: 0.96rem;
+    }
+    .html-tool-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .html-tool-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--html-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--html-border);
+        text-align: center;
+    }
+    .html-tool-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .html-tool-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .html-tool-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .html-tool-content-section .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .html-tool-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+        .html-tool-content-section .code-block {
+            padding: 1rem;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<section class="html-tool-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🧱 HTML Minifier & Beautifier</h2>
+            <p>Compress HTML for production or beautify compressed code for easy editing – instantly in your browser.</p>
+        </div>
+
+        <h2>What Is an HTML Minifier & Beautifier?</h2>
+        <p>An <strong>HTML Minifier & Beautifier</strong> is a tool that helps optimize and format HTML code for different purposes. HTML (HyperText Markup Language) is the foundation of most web pages, defining their structure and content.</p>
+        <p>During development, HTML is often written with indentation, comments, and line breaks to make it easier to read and maintain. Before publishing a website, developers frequently use an <strong>HTML minifier</strong> to remove unnecessary whitespace and comments, reducing file size and improving loading performance.</p>
+        <p>On the other hand, an <strong>HTML beautifier</strong> formats compressed or poorly structured HTML into clean, readable code with proper indentation and spacing. This makes editing, debugging, and collaboration much easier.</p>
+        <p>Whether you want to <strong>minify HTML online</strong>, <strong>beautify HTML code</strong>, or use an <strong>online HTML formatter</strong>, this tool provides a fast and convenient solution.</p>
+
+        <h2>How to Use the HTML Minifier & Beautifier</h2>
+        <p>Using the tool is simple:</p>
+        <ol>
+            <li>Paste or upload your HTML code.</li>
+            <li>Choose <strong>Minify</strong> to compress the code or <strong>Beautify</strong> to format it.</li>
+            <li>Click the process button.</li>
+            <li>Review the generated output.</li>
+            <li>Copy or download the result for your project.</li>
+        </ol>
+        <p>The tool works directly in your browser and requires no installation.</p>
+
+        <h2>What Is HTML Minification?</h2>
+        <p>HTML minification is the process of removing unnecessary characters from an HTML document without affecting how browsers display it.</p>
+        <p>Typical optimizations include:</p>
+        <ul>
+            <li>Removing extra spaces</li>
+            <li>Removing line breaks</li>
+            <li>Eliminating unnecessary indentation</li>
+            <li>Removing optional comments</li>
+            <li>Compressing redundant formatting</li>
+        </ul>
+
+        <h3>Before Minification</h3>
+        <div class="code-block"><!DOCTYPE html>
+<html>
+  <body>
+    <h1>Hello World</h1>
+  </body>
+</html></div>
+
+        <h3>After Minification</h3>
+        <div class="code-block"><!DOCTYPE html><html><body><h1>Hello World</h1></body></html></div>
+
+        <p>The webpage looks the same, but the file size is smaller and can load more efficiently.</p>
+
+        <h2>What Is HTML Beautification?</h2>
+        <p>HTML beautification reorganizes code to make it easier for humans to read and edit. It adds:</p>
+        <ul>
+            <li>Consistent indentation</li>
+            <li>Proper line breaks</li>
+            <li>Logical nesting</li>
+            <li>Improved spacing</li>
+        </ul>
+
+        <h3>Before Beautification</h3>
+        <div class="code-block"><html><body><div><p>Hello</p></div></body></html></div>
+
+        <h3>After Beautification</h3>
+        <div class="code-block"><html>
+  <body>
+    <div>
+      <p>Hello</p>
+    </div>
+  </body>
+</html></div>
+
+        <p>Beautified HTML is especially useful for debugging, code reviews, and team collaboration.</p>
+
+        <h2>HTML Minifier vs HTML Beautifier</h2>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>HTML Minifier</th><th>HTML Beautifier</th></tr></thead>
+            <tbody>
+                <tr><td>Main Purpose</td><td>Reduce file size</td><td>Improve readability</td></tr>
+                <tr><td>Output</td><td>Compressed HTML</td><td>Well-formatted HTML</td></tr>
+                <tr><td>Readability</td><td>Lower</td><td>Higher</td></tr>
+                <tr><td>File Size</td><td>Smaller</td><td>Larger</td></tr>
+                <tr><td>Best Used For</td><td>Production websites</td><td>Development and editing</td></tr>
+            </tbody>
+        </table>
+        <p>Many developers maintain beautified source files while deploying minified versions in production.</p>
+
+        <h2>Benefits of Using Our HTML Minifier & Beautifier</h2>
+        <p>Our tool offers several advantages:</p>
+        <ul>
+            <li>✅ Instant processing</li>
+            <li>✅ Free to use</li>
+            <li>✅ Browser-based operation</li>
+            <li>✅ No software installation required</li>
+            <li>✅ Faster website optimization</li>
+            <li>✅ Easier code maintenance</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Quick copy-and-paste support</li>
+            <li>✅ Works with large HTML documents</li>
+            <li>✅ Suitable for beginners and experienced developers</li>
+        </ul>
+
+        <h2>Why Minifying HTML Improves Website Performance</h2>
+        <p>Minified HTML files contain fewer unnecessary characters, helping browsers download and process pages more efficiently.</p>
+        <ul>
+            <li><strong>Faster page loading</strong> – Smaller files reduce transfer time.</li>
+            <li><strong>Reduced bandwidth usage</strong> – Less data is transmitted over the network.</li>
+            <li><strong>Smaller file transfers</strong> – Compact files improve server response.</li>
+            <li><strong>Improved website responsiveness</strong> – Pages render quickly.</li>
+            <li><strong>Better user experience</strong> – Visitors enjoy faster navigation.</li>
+            <li><strong>Potential performance improvements</strong> that can support overall SEO efforts.</li>
+        </ul>
+        <p>While minification alone does not guarantee higher search rankings, it contributes to better technical optimization.</p>
+
+        <h2>Best Practices for Working with HTML</h2>
+        <ul>
+            <li>Write readable source code during development.</li>
+            <li>Keep properly formatted files in version control.</li>
+            <li>Minify HTML before deployment.</li>
+            <li>Use comments only where helpful during development.</li>
+            <li>Validate your HTML regularly.</li>
+            <li>Remove unused or obsolete markup.</li>
+            <li>Organize sections logically.</li>
+            <li>Test pages after optimization.</li>
+            <li>Maintain backups of original files.</li>
+            <li>Follow semantic HTML practices whenever possible.</li>
+        </ul>
+
+        <h2>Common Use Cases</h2>
+        <p>An HTML formatter or compressor is useful for:</p>
+        <ul>
+            <li>Website development</li>
+            <li>Landing pages</li>
+            <li>Blog templates</li>
+            <li>Email templates</li>
+            <li>Static websites</li>
+            <li>Educational projects</li>
+            <li>Code reviews</li>
+            <li>Performance optimization</li>
+            <li>Debugging third-party code</li>
+            <li>Preparing production builds</li>
+        </ul>
+
+        <h2>Example Workflow</h2>
+        <p>A common workflow is:</p>
+        <ol>
+            <li>Write clean, readable HTML.</li>
+            <li>Test the webpage.</li>
+            <li>Beautify code when reviewing or debugging.</li>
+            <li>Minify the final version before deployment.</li>
+            <li>Publish the optimized files.</li>
+        </ol>
+        <p>This approach balances maintainability and performance.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is HTML minification? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>HTML minification removes unnecessary whitespace, comments, and formatting while preserving the page's functionality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is HTML beautification? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>HTML beautification formats code with indentation and spacing to improve readability and maintainability.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does minifying HTML change how a webpage works? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>When done correctly, no. It only removes unnecessary formatting and does not alter the displayed content.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I restore minified HTML? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. An HTML beautifier can reformat compressed code into a more readable structure.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can use the HTML Minifier & Beautifier without any cost.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does this tool store my HTML? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool is designed for browser-based processing, allowing you to format or compress code conveniently.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I process large HTML files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Most modern browsers can handle large HTML documents efficiently, depending on available system resources.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I use the tool on mobile devices? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. It works on desktops, tablets, and smartphones.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Why should I minify HTML before publishing a website? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Minification reduces unnecessary characters, helping pages load faster and use less bandwidth.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is HTML minification good for SEO? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>While it does not directly improve rankings, better page performance and faster loading can contribute to a stronger user experience and technical optimization.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Keep your HTML clean and performant</h2>
+            <p>An <strong>HTML Minifier & Beautifier</strong> is an essential utility for web developers, designers, and anyone working with HTML code. Whether you want to compress files for production or format markup for easier editing, our free online tool helps you work faster and more efficiently – directly in your browser.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.html-tool-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== HTML MINIFIER & BEAUTIFIER CONTENT SECTION (END) ========== -->
+    <script src="../footer.js"></script>
+</body>
+</html>

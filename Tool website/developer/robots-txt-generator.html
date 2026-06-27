@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Robots.txt Generator & Tester | OrkaTool</title>
+
+<meta name="description" content="Create and test robots.txt files online for free. Generate SEO-friendly robots.txt files for your website with OrkaTool.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/developer/robots-txt-generator">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Robots.txt Generator & Tester | OrkaTool">
+<meta property="og:description" content="Generate and test robots.txt files online with OrkaTool's free SEO tool.">
+<meta property="og:url" content="https://orkatool.com/developer/robots-txt-generator">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Robots.txt Generator & Tester | OrkaTool">
+<meta name="twitter:description" content="Generate SEO-friendly robots.txt files quickly and easily with OrkaTool.">
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Robots.txt Generator & Tester",
+  "url": "https://orkatool.com/developer/robots-txt-generator",
+  "description": "Generate and test robots.txt files online for free.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+   <style>
+    :root {
+        /* Base design tokens – unified with resizer card */
+        --bg-body: #f0f4fa;
+        --bg-panel: #ffffff;
+        --text-main: #1f3a6b;
+        --text-muted: #5e729e;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --border: #d0def5;
+        --code-bg: #f5f9ff;
+        --toolbar-bg: #ffffff;
+        --radius: 1.5rem;
+        --radius-pill: 3rem;
+        --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+        --transition: all 0.2s ease-in-out;
+    }
+
+    body.dark {
+        --bg-body: #0a0e1a;
+        --bg-panel: #1b2333;
+        --text-main: #deeaff;
+        --text-muted: #b6caf0;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --success: #10b981;
+        --danger: #ef4444;
+        --warning: #f59e0b;
+        --border: #4c6390;
+        --code-bg: #1f2b40;
+        --toolbar-bg: #1b2333;
+        --shadow: 0 30px 60px -15px #04070f;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+    }
+
+    body {
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        line-height: 1.6;
+        transition: var(--transition);
+        min-height: 100vh;
+    }
+
+    /* Top Toolbar */
+    .toolbar {
+        background-color: var(--toolbar-bg);
+        padding: 1rem 2rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        box-shadow: var(--shadow);
+    }
+
+    .toolbar h1 {
+        font-size: 1.25rem;
+        font-weight: 700;
+        background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .toolbar h1 {
+        background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+        -webkit-background-clip: text;
+    }
+
+    .toolbar-actions {
+        display: flex;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* Dark mode pill toggle (like resizer) */
+    .mode-toggle {
+        display: flex;
+        gap: 0.5rem;
+        background: #eef2f6;
+        padding: 0.4rem;
+        border-radius: var(--radius-pill);
+        border: none;
+    }
+
+    body.dark .mode-toggle {
+        background: #2d3648;
+    }
+
+    .mode-btn {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 1.4rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        color: #2c3e5a;
+        cursor: pointer;
+        transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+        color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .btn {
+        background-color: var(--bg-panel);
+        color: var(--text-main);
+        border: 2px solid var(--primary);
+        padding: 0.5rem 1rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.875rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: var(--transition);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn:hover {
+        background-color: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    .btn-primary {
+        background-color: var(--primary);
+        color: #fff;
+        border-color: var(--primary);
+        box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn-primary:hover {
+        background-color: var(--primary-hover);
+        border-color: var(--primary-hover);
+    }
+
+    .btn-danger {
+        background-color: transparent;
+        color: var(--danger);
+        border-color: var(--danger);
+    }
+
+    .btn-danger:hover {
+        background-color: var(--danger);
+        color: #fff;
+    }
+
+    /* Main Grid Layout */
+    .container {
+        max-width: 1400px;
+        margin: 2rem auto;
+        padding: 0 1rem;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .panel {
+        background-color: var(--bg-panel);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.5rem;
+        box-shadow: var(--shadow);
+    }
+
+    .panel-header {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 1rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0.75rem;
+    }
+
+    /* Form Elements */
+    .form-group {
+        margin-bottom: 1rem;
+    }
+
+    .form-group label {
+        display: block;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        background-color: var(--bg-body);
+        color: var(--text-main);
+        border: 2px solid var(--border);
+        padding: 0.75rem;
+        border-radius: var(--radius);
+        font-family: inherit;
+        font-size: 0.875rem;
+        transition: var(--transition);
+        outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* Visual Builder Toggles */
+    .visual-builder {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+        flex-wrap: wrap;
+    }
+
+    .badge-btn {
+        background-color: var(--bg-body);
+        border: 2px solid var(--border);
+        color: var(--text-main);
+        padding: 0.4rem 0.8rem;
+        border-radius: var(--radius-pill);
+        font-size: 0.8rem;
+        cursor: pointer;
+        transition: var(--transition);
+        font-weight: 500;
+    }
+
+    .badge-btn:hover {
+        border-color: var(--primary);
+        color: var(--primary);
+        background-color: var(--bg-panel);
+    }
+
+    /* Rules Builder */
+    .rule-row {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        align-items: center;
+        animation: slideIn 0.3s ease-out;
+    }
+
+    @keyframes slideIn {
+        from { opacity: 0; transform: translateY(-10px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .rule-type {
+        width: 120px;
+    }
+
+    .rule-path {
+        flex-grow: 1;
+    }
+
+    .remove-btn {
+        background: none;
+        border: none;
+        color: var(--danger);
+        cursor: pointer;
+        font-size: 1.2rem;
+        opacity: 0.7;
+        transition: var(--transition);
+    }
+    
+    .remove-btn:hover {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+
+    /* Preview Panel */
+    .preview-area {
+        background-color: var(--code-bg);
+        border: 2px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1rem;
+        font-family: 'JetBrains Mono', 'Courier New', monospace;
+        font-size: 0.9rem;
+        white-space: pre-wrap;
+        min-height: 300px;
+        color: var(--text-main);
+        overflow-x: auto;
+        position: relative;
+    }
+
+    /* Syntax highlighting classes */
+    .syntax-comment { color: var(--text-muted); }
+    .syntax-directive { color: var(--primary); font-weight: bold; }
+    .syntax-value { color: var(--success); }
+    .syntax-error { text-decoration: underline wavy var(--danger); }
+
+    /* Explanation & Validation */
+    .explanation-box {
+        margin-top: 1.5rem;
+        padding: 1rem;
+        background-color: rgba(63, 106, 192, 0.08);
+        border-left: 6px solid var(--primary);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        font-size: 0.875rem;
+    }
+
+    .validation-errors {
+        margin-top: 1rem;
+        padding: 1rem;
+        background-color: rgba(248, 113, 113, 0.1);
+        border-left: 6px solid var(--danger);
+        border-radius: 0 var(--radius) var(--radius) 0;
+        color: var(--danger);
+        font-size: 0.875rem;
+        display: none;
+    }
+
+    .validation-errors ul {
+        margin-left: 1.5rem;
+        margin-top: 0.5rem;
+    }
+
+    /* Tester & SEO Tips */
+    .bottom-grid {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.5rem;
+    }
+
+    .tester-result {
+        margin-top: 1rem;
+        padding: 1rem;
+        border-radius: var(--radius);
+        font-weight: 600;
+        text-align: center;
+        display: none;
+    }
+
+    .result-allowed {
+        background-color: rgba(16, 185, 129, 0.1);
+        color: var(--success);
+        border: 1px solid var(--success);
+    }
+
+    .result-blocked {
+        background-color: rgba(239, 68, 68, 0.1);
+        color: var(--danger);
+        border: 1px solid var(--danger);
+    }
+
+    .seo-ul {
+        list-style: none; margin-top: 1rem;
+    }
+    
+    .seo-ul li {
+        margin-bottom: 0.75rem;
+        display: flex;
+        align-items: start;
+        gap: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+    .seo-ul li::before {
+        content: "💡";
+    }
+
+    /* AI Suggestions */
+    .ai-suggestions {
+        margin-top: 1rem;
+        padding: 1rem;
+        background: linear-gradient(135deg, rgba(63, 106, 192, 0.05), rgba(111, 149, 229, 0.08));
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+    }
+
+    .privacy-badge {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: flex;
+        align-items: center;
+        gap: 0.25rem;
+        justify-content: center;
+        margin-top: 2rem;
+        padding-bottom: 2rem;
+    }
+
+    /* Hidden file input for import */
+    #fileInput { display: none; }
+
+    /* Mobile Optimization */
+    @media (max-width: 900px) {
+        .container { grid-template-columns: 1fr; }
+        .bottom-grid { grid-template-columns: 1fr; }
+        .toolbar { flex-direction: column; gap: 1rem; align-items: stretch; }
+        .toolbar-actions { justify-content: center; }
+    }
+</style>
+</head>
+<body>
+<script src="../header.js"></script>
+    <!-- Toolbar -->
+    <div class="toolbar">
+        <h1> Robots.txt Generator </h1>
+        <div class="toolbar-actions">
+            <button class="btn" onclick="app.createNew()"><i class="icon">📄</i> New</button>
+            <select class="btn" id="templateSelect" onchange="app.loadTemplate(this.value)">
+                <option value="">Load Template...</option>
+                <option value="allow_all">✔ Allow All</option>
+                <option value="block_all">❌ Block All</option>
+                <option value="wordpress">WordPress Default</option>
+                <option value="ecommerce">eCommerce (Shopify-like)</option>
+            </select>
+            <button class="btn" onclick="document.getElementById('fileInput').click()">📥 Upload</button>
+            <input type="file" id="fileInput" accept=".txt" onchange="app.handleFileUpload(event)">
+            <button class="btn btn-primary" onclick="app.copyToClipboard()">📋 Copy</button>
+            <button class="btn btn-primary" onclick="app.downloadFile()">⬇ Download</button>
+            <button class="btn" onclick="app.toggleTheme()">🌙 Theme</button>
+            <button class="btn btn-danger" onclick="app.clearAll()">🗑 Clear</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Settings Panel -->
+        <div class="panel">
+            <div class="panel-header">Settings</div>
+            
+            <div class="form-group">
+                <label>Target User-Agent</label>
+                <select id="userAgentSelect" onchange="app.switchUserAgent(this.value)">
+                    <option value="*">* (All Bots)</option>
+                    <option value="Googlebot">Googlebot</option>
+                    <option value="Bingbot">Bingbot</option>
+                    <option value="Slurp">Yahoo! Slurp</option>
+                    <option value="DuckDuckBot">DuckDuckBot</option>
+                    <option value="Baiduspider">Baiduspider</option>
+                    <option value="YandexBot">YandexBot</option>
+                </select>
+                <div style="margin-top: 0.5rem;">
+                    <button class="badge-btn" onclick="app.promptNewBot()">+ Add Custom Bot</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Visual Rule Builder (Beginner Friendly)</label>
+                <div class="visual-builder">
+                    <button class="badge-btn" onclick="app.addVisualRule('Disallow', '/admin/')">Block Admin Folder</button>
+                    <button class="badge-btn" onclick="app.addVisualRule('Disallow', '/*?*')">Block URL Parameters</button>
+                    <button class="badge-btn" onclick="app.addVisualRule('Allow', '/public/images/')">Allow Images</button>
+                    <button class="badge-btn" onclick="app.addVisualRule('Disallow', '/*.pdf$')">Block PDFs</button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Allow / Disallow Rules</label>
+                <div id="rulesContainer">
+                    <!-- Rules rows will be injected here -->
+                </div>
+                <button class="btn" style="margin-top: 0.5rem; width: 100%; justify-content: center;" onclick="app.addEmptyRule()">+ Add Rule</button>
+            </div>
+
+            <div class="form-group" style="display: flex; gap: 1rem;">
+                <div style="flex: 1;">
+                    <label>Crawl-Delay (seconds)</label>
+                    <input type="number" id="crawlDelay" placeholder="e.g. 10" min="1" oninput="app.updateGlobalSetting('crawlDelay', this.value)">
+                </div>
+                <div style="flex: 2;">
+                    <label>Sitemap URL</label>
+                    <input type="url" id="sitemapUrl" placeholder="https://example.com/sitemap.xml" oninput="app.updateGlobalSetting('sitemap', this.value)">
+                </div>
+            </div>
+            
+            <div class="form-group" style="margin-top: 1.5rem; border-top: 1px solid var(--border); padding-top: 1rem;">
+                <label>Version History</label>
+                <div style="display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.5rem;" id="historyContainer">
+                    <span style="color: var(--text-muted); font-size: 0.8rem;">Changes auto-save automatically.</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Preview Panel -->
+        <div class="panel">
+            <div class="panel-header">Real-Time Preview</div>
+            <div id="previewArea" class="preview-area"></div>
+
+            <div id="validationErrors" class="validation-errors">
+                <strong>⚠ Syntax Warnings Found:</strong>
+                <ul id="errorList"></ul>
+            </div>
+
+            <div class="explanation-box" id="explanationBox">
+                <strong>Explanation Mode</strong><br>
+                <div id="explanationContent" style="margin-top: 0.5rem; color: var(--text-muted);">
+                    Start adding rules to see explanations here.
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Grid: Tester & Extras -->
+        <div class="bottom-grid">
+            <!-- Tester Section -->
+            <div class="panel">
+                <div class="panel-header">Robots.txt Tester 🔥</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 1rem;">
+                    Test if a specific URL is blocked by your current rules.
+                </p>
+                
+                <div class="form-group">
+                    <label>Test URL Path</label>
+                    <input type="text" id="testerUrl" placeholder="e.g. /admin/dashboard.html">
+                </div>
+                
+                <div class="form-group">
+                    <label>Test As User-Agent</label>
+                    <select id="testerBot">
+                        <option value="Googlebot">Googlebot</option>
+                        <option value="Bingbot">Bingbot</option>
+                        <option value="*">* (All Bots)</option>
+                    </select>
+                </div>
+
+                <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="app.testUrl()">Run Test</button>
+                
+                <div id="testerResult" class="tester-result"></div>
+            </div>
+
+            <!-- AI Suggestions & Tips -->
+            <div class="panel">
+                <div class="panel-header">AI Domain Suggestion 🚀</div>
+                <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 0.5rem;">
+                    Enter your domain platform to get smart rule suggestions.
+                </p>
+                <div style="display: flex; gap: 0.5rem;">
+                    <input type="text" id="aiDomain" placeholder="e.g. yoursite.com or 'wordpress'">
+                    <button class="btn" onclick="app.getAiSuggestions()">Analyze</button>
+                </div>
+                <div id="aiSuggestionBox" class="ai-suggestions" style="display: none;"></div>
+
+                <div class="panel-header" style="margin-top: 2rem; border-bottom: none;">SEO Tips</div>
+                <ul class="seo-ul">
+                    <li>Never block CSS or JS files! Search engines need them to render your page properly.</li>
+                    <li>Always include a Sitemap URL at the bottom to help discoverability.</li>
+                    <li>Use '*' to apply rules to all bots, but you can override specific bots.</li>
+                    <li>Googlebot ignores Crawl-delay. You manage its crawl rate in Search Console.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="privacy-badge">
+        🔒 100% Privacy Mode Active - All processing happens in your browser. No data is sent to any server.
+    </div>
+
+    <script>
+        const app = {
+            state: {
+                bots: {
+                    '*': { rules: [], crawlDelay: '', sitemap: '' }
+                },
+                currentBot: '*',
+                history: []
+            },
+
+            init() {
+                // Load active bots into tester
+                this.updateTesterBots();
+                this.renderRules();
+                this.generatePreview();
+                this.loadHistoryFromStorage();
+                
+                // Set light/dark mode based on system pref initially
+                if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                    document.body.classList.add('light-mode');
+                }
+            },
+
+            // --- UI Actions & State Management ---
+
+            switchUserAgent(botName) {
+                this.state.currentBot = botName;
+                if (!this.state.bots[botName]) {
+                    this.state.bots[botName] = { rules: [], crawlDelay: '', sitemap: '' };
+                }
+                
+                // Sync global settings inputs if viewing '*'
+                const sitemapInput = document.getElementById('sitemapUrl');
+                const delayInput = document.getElementById('crawlDelay');
+                sitemapInput.value = this.state.bots['*'].sitemap || '';
+                delayInput.value = this.state.bots['*'].crawlDelay || '';
+                
+                this.renderRules();
+                this.generatePreview();
+            },
+
+            promptNewBot() {
+                const botName = prompt("Enter User-Agent name (e.g., Applebot):");
+                if (botName && botName.trim()) {
+                    const cleanName = botName.trim();
+                    if (!this.state.bots[cleanName]) {
+                        this.state.bots[cleanName] = { rules: [], crawlDelay: '', sitemap: '' };
+                        
+                        // Add to UI selector
+                        const select = document.getElementById('userAgentSelect');
+                        const option = document.createElement('option');
+                        option.value = cleanName;
+                        option.text = cleanName;
+                        select.appendChild(option);
+                    }
+                    document.getElementById('userAgentSelect').value = cleanName;
+                    this.switchUserAgent(cleanName);
+                    this.updateTesterBots();
+                }
+            },
+
+            addEmptyRule() {
+                this.state.bots[this.state.currentBot].rules.push({ type: 'Disallow', path: '/' });
+                this.renderRules();
+                this.onStateChange();
+                
+                // Focus the newly added input
+                const inputs = document.querySelectorAll('.rule-path');
+                if(inputs.length > 0) inputs[inputs.length - 1].focus();
+            },
+
+            addVisualRule(type, path) {
+                this.state.bots[this.state.currentBot].rules.push({ type, path });
+                this.renderRules();
+                this.onStateChange();
+            },
+
+            updateRuleType(index, type) {
+                this.state.bots[this.state.currentBot].rules[index].type = type;
+                this.onStateChange();
+            },
+
+            updateRulePath(index, path) {
+                this.state.bots[this.state.currentBot].rules[index].path = path;
+                this.onStateChange();
+            },
+
+            removeRule(index) {
+                this.state.bots[this.state.currentBot].rules.splice(index, 1);
+                this.renderRules();
+                this.onStateChange();
+            },
+
+            updateGlobalSetting(key, value) {
+                // Sitemap & Crawl-Delay usually apply globally but can be per-bot. 
+                // We'll store them on '*' for global.
+                this.state.bots['*'][key] = value;
+                this.onStateChange();
+            },
+
+            renderRules() {
+                const container = document.getElementById('rulesContainer');
+                container.innerHTML = '';
+                const currentRules = this.state.bots[this.state.currentBot].rules;
+
+                if (currentRules.length === 0) {
+                    container.innerHTML = '<p style="color: var(--text-muted); font-size: 0.875rem; text-align: center; padding: 1rem; border: 1px dashed var(--border); border-radius: var(--radius)">No rules for this bot yet. Click Add Rule.</p>';
+                }
+
+                currentRules.forEach((rule, index) => {
+                    const row = document.createElement('div');
+                    row.className = 'rule-row';
+                    
+                    const select = document.createElement('select');
+                    select.className = 'rule-type';
+                    select.innerHTML = `
+                        <option value="Disallow" ${rule.type === 'Disallow' ? 'selected' : ''}>Disallow:</option>
+                        <option value="Allow" ${rule.type === 'Allow' ? 'selected' : ''}>Allow:</option>
+                    `;
+                    select.onchange = (e) => this.updateRuleType(index, e.target.value);
+
+                    const input = document.createElement('input');
+                    input.className = 'rule-path';
+                    input.type = 'text';
+                    input.value = rule.path;
+                    input.placeholder = '/path-to-block/';
+                    input.oninput = (e) => this.updateRulePath(index, e.target.value);
+
+                    const removeBtn = document.createElement('button');
+                    removeBtn.className = 'remove-btn';
+                    removeBtn.innerHTML = '×';
+                    removeBtn.title = 'Remove rule';
+                    removeBtn.onclick = () => this.removeRule(index);
+
+                    row.appendChild(select);
+                    row.appendChild(input);
+                    row.appendChild(removeBtn);
+                    container.appendChild(row);
+                });
+            },
+
+            onStateChange() {
+                this.generatePreview();
+                this.saveToHistory();
+            },
+
+            // --- Generation & Parsing ---
+
+            generateRobotsTxtText() {
+                let output = '';
+                const bots = Object.keys(this.state.bots);
+                
+                // Make sure '*' is printed first if it has rules
+                bots.sort(a => a === '*' ? -1 : 1).forEach(botName => {
+                    const botObj = this.state.bots[botName];
+                    if (botObj.rules.length > 0) {
+                        output += `User-agent: ${botName}\n`;
+                        botObj.rules.forEach(r => {
+                            if (r.path.trim()) {
+                                output += `${r.type}: ${r.path}\n`;
+                            }
+                        });
+                        output += '\n';
+                    }
+                });
+
+                // Global Settings stored in '*'
+                const globalBot = this.state.bots['*'];
+                if (globalBot.crawlDelay) {
+                    output += `Crawl-delay: ${globalBot.crawlDelay}\n`;
+                }
+                if (globalBot.sitemap) {
+                    output += `Sitemap: ${globalBot.sitemap}\n`;
+                }
+
+                return output.trim();
+            },
+
+            generatePreview() {
+                const text = this.generateRobotsTxtText();
+                const previewElement = document.getElementById('previewArea');
+                
+                if (!text) {
+                    previewElement.innerHTML = '<span class="syntax-comment"># Your generated robots.txt will appear here...</span>';
+                    this.updateExplanation([]);
+                    this.validateSyntax([]);
+                    return;
+                }
+
+                // Add Syntax Highlighting
+                const highlighted = text.split('\n').map(line => {
+                    if (line.startsWith('#')) return `<span class="syntax-comment">${line}</span>`;
+                    
+                    const colonIndex = line.indexOf(':');
+                    if (colonIndex > -1) {
+                        const directive = line.substring(0, colonIndex);
+                        const val = line.substring(colonIndex + 1);
+                        return `<span class="syntax-directive">${directive}:</span><span class="syntax-value">${val}</span>`;
+                    }
+                    return line;
+                }).join('\n');
+
+                previewElement.innerHTML = highlighted;
+
+                // Sync extra features
+                this.validateSyntax(this.state.bots[this.state.currentBot].rules);
+                this.updateExplanation(this.state.bots[this.state.currentBot].rules);
+            },
+
+            validateSyntax(rules) {
+                const errors = [];
+                const errorBox = document.getElementById('validationErrors');
+                const errorList = document.getElementById('errorList');
+
+                rules.forEach((r, i) => {
+                    const val = r.path.trim();
+                    if (val && !val.startsWith('/') && val !== '*' && !val.startsWith('http')) {
+                        errors.push(`Rule ${i+1} (${r.type}): Path "${val}" should usually start with a slash (/).`);
+                    }
+                    if (val.includes('//')) {
+                        errors.push(`Rule ${i+1}: Path contains double slashes "//" which might be invalid.`);
+                    }
+                });
+
+                if (errors.length > 0) {
+                    errorList.innerHTML = errors.map(e => `<li>${e}</li>`).join('');
+                    errorBox.style.display = 'block';
+                } else {
+                    errorBox.style.display = 'none';
+                }
+            },
+
+            updateExplanation(rules) {
+                const expContent = document.getElementById('explanationContent');
+                if (rules.length === 0) {
+                    expContent.innerHTML = 'Showing explanation for active User-Agent. Add rules to see details.';
+                    return;
+                }
+
+                let html = '<ul>';
+                rules.forEach(r => {
+                    if (!r.path.trim()) return;
+                    let explanation = '';
+                    if (r.path === '/') explanation = `All pages on the site`;
+                    else if (r.path.endsWith('/')) explanation = `The entire directory <code>${r.path}</code> and its contents`;
+                    else if (r.path.includes('*')) explanation = `Paths matching the wildcard pattern <code>${r.path}</code>`;
+                    else explanation = `The exact path or prefix <code>${r.path}</code>`;
+
+                    const actionStr = r.type === 'Allow' 
+                        ? `<span style="color:var(--success)">Allows</span> bots to crawl`
+                        : `<span style="color:var(--danger)">Blocks</span> bots from crawling`;
+
+                    html += `<li style="margin-bottom:0.5rem"><strong>${r.type}: ${r.path}</strong> → ${actionStr} ${explanation}.</li>`;
+                });
+                html += '</ul>';
+                
+                expContent.innerHTML = html;
+            },
+
+            // --- History Management ---
+            
+            saveToHistory() {
+                // Throttle / debounce logic (basic)
+                const snapshot = JSON.stringify(this.state.bots);
+                if (this.history.length > 0 && this.history[this.history.length-1] === snapshot) return;
+                
+                this.history.push(snapshot);
+                if (this.history.length > 10) this.history.shift(); // Keep last 10
+                
+                try {
+                    localStorage.setItem('robotstxt_history', JSON.stringify(this.history));
+                } catch(e){}
+                
+                this.renderHistoryButtons();
+            },
+
+            loadHistoryFromStorage() {
+                try {
+                    const raw = localStorage.getItem('robotstxt_history');
+                    if (raw) {
+                        this.history = JSON.parse(raw);
+                        if (this.history.length > 0) {
+                            this.state.bots = JSON.parse(this.history[this.history.length - 1]);
+                            this.renderHistoryButtons();
+                        }
+                    }
+                }catch(e){}
+            },
+
+            renderHistoryButtons() {
+                const container = document.getElementById('historyContainer');
+                container.innerHTML = '';
+                if(this.history.length === 0) {
+                    container.innerHTML = '<span style="color: var(--text-muted); font-size: 0.8rem;">No history yet.</span>';
+                    return;
+                }
+                
+                this.history.forEach((_, index) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'badge-btn';
+                    btn.innerText = `v${index + 1}`;
+                    btn.onclick = () => {
+                        this.state.bots = JSON.parse(this.history[index]);
+                        this.switchUserAgent('*'); // reset view
+                    };
+                    container.appendChild(btn);
+                });
+            },
+
+            // --- Templates ---
+            
+            loadTemplate(type) {
+                if (!type) return;
+                this.clearAll(false); // don't confirm
+                
+                const bots = this.state.bots['*'];
+
+                switch(type) {
+                    case 'allow_all':
+                        bots.rules = [];
+                        break;
+                    case 'block_all':
+                        bots.rules = [{ type: 'Disallow', path: '/' }];
+                        break;
+                    case 'wordpress':
+                        bots.rules = [
+                            { type: 'Disallow', path: '/wp-admin/' },
+                            { type: 'Allow', path: '/wp-admin/admin-ajax.php' },
+                            { type: 'Disallow', path: '/wp-includes/' }
+                        ];
+                        bots.sitemap = 'https://example.com/sitemap_index.xml';
+                        break;
+                    case 'ecommerce':
+                        bots.rules = [
+                            { type: 'Disallow', path: '/cart/' },
+                            { type: 'Disallow', path: '/checkout/' },
+                            { type: 'Disallow', path: '/orders/' },
+                            { type: 'Disallow', path: '/*?sort=' }
+                        ];
+                        break;
+                }
+                
+                document.getElementById('templateSelect').value = ""; // reset
+                this.switchUserAgent('*');
+                this.onStateChange();
+            },
+
+            // --- File Actions ---
+
+            createNew() {
+                if(confirm("Clear current progress and start fresh?")) {
+                    this.clearAll(false);
+                }
+            },
+
+            clearAll(ask = true) {
+                if (ask && !confirm("Are you sure you want to clear all rules?")) return;
+                this.state.bots = { '*': { rules: [], crawlDelay: '', sitemap: '' } };
+                document.getElementById('userAgentSelect').value = '*';
+                document.getElementById('sitemapUrl').value = '';
+                document.getElementById('crawlDelay').value = '';
+                this.switchUserAgent('*');
+            },
+
+            copyToClipboard() {
+                const text = this.generateRobotsTxtText();
+                if (!text) return alert('Nothing to copy!');
+                navigator.clipboard.writeText(text).then(() => {
+                    alert('Copied to clipboard!');
+                });
+            },
+
+            downloadFile() {
+                const text = this.generateRobotsTxtText();
+                if (!text) return alert('Nothing to download!');
+                const blob = new Blob([text], { type: 'text/plain' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'robots.txt';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            },
+
+            handleFileUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    this.parseRobotsTxtText(e.target.result);
+                };
+                reader.readAsText(file);
+                event.target.value = ''; // reset
+            },
+
+            parseRobotsTxtText(text) {
+                this.clearAll(false);
+                const lines = text.split(/\r?\n/);
+                let currentAgents = ['*'];
+
+                lines.forEach(line => {
+                    const cleanLine = line.split('#')[0].trim(); // Remove comments
+                    if (!cleanLine) return;
+
+                    const colonIdx = cleanLine.indexOf(':');
+                    if (colonIdx === -1) return;
+
+                    const directive = cleanLine.substring(0, colonIdx).trim().toLowerCase();
+                    const value = cleanLine.substring(colonIdx + 1).trim();
+
+                    if (!value) return;
+
+                    if (directive === 'user-agent') {
+                        // Handle multiple grouped user-agents
+                        // For simplicity, we assign the next rules to the last seen user-agent
+                        // Proper parser handles grouping, but here we simply switch current agent.
+                        const agent = value;
+                        currentAgents = [agent];
+                        if (!this.state.bots[agent]) {
+                            this.state.bots[agent] = { rules: [], crawlDelay: '', sitemap: '' };
+                            
+                            // add to selector if not exist
+                            const select = document.getElementById('userAgentSelect');
+                            if(!Array.from(select.options).some(o => o.value === agent)) {
+                                select.add(new Option(agent, agent));
+                            }
+                        }
+                    } else if (directive === 'disallow' || directive === 'allow') {
+                        const type = directive === 'allow' ? 'Allow' : 'Disallow';
+                        currentAgents.forEach(agent => {
+                            // Only add if it's not empty, Disallow: (empty) means allow all.
+                            if (value) {
+                                this.state.bots[agent].rules.push({ type, path: value });
+                            }
+                        });
+                    } else if (directive === 'sitemap') {
+                        this.state.bots['*'].sitemap = value;
+                    } else if (directive === 'crawl-delay') {
+                        this.state.bots['*'].crawlDelay = value;
+                    }
+                });
+
+                this.switchUserAgent('*');
+                alert('File imported successfully!');
+            },
+
+            // --- Theme ---
+
+            toggleTheme() {
+                document.body.classList.toggle('light-mode');
+            },
+
+            // --- Tester 🔥 ---
+
+            updateTesterBots() {
+                const select = document.getElementById('testerBot');
+                const currentVals = Array.from(select.options).map(o => o.value);
+                
+                Object.keys(this.state.bots).forEach(bot => {
+                    if (!currentVals.includes(bot)) {
+                        select.add(new Option(bot, bot));
+                    }
+                });
+            },
+
+            testUrl() {
+                const url = document.getElementById('testerUrl').value.trim();
+                const bot = document.getElementById('testerBot').value;
+                const resultDiv = document.getElementById('testerResult');
+
+                if (!url) {
+                    alert("Please enter a URL path to test.");
+                    return;
+                }
+
+                // 1. Get rules for specific bot. If none, fallback to '*'
+                let activeRules = [];
+                if (bot !== '*' && this.state.bots[bot] && this.state.bots[bot].rules.length > 0) {
+                    activeRules = this.state.bots[bot].rules;
+                } else {
+                    activeRules = this.state.bots['*'].rules || [];
+                }
+
+                let isAllowed = true;
+                let matchingRule = null;
+                let bestMatchLength = -1;
+
+                // Simple robots.txt matching logic implementation
+                // Longer path match wins. If tie, Allow wins.
+                activeRules.forEach(rule => {
+                    const rulePath = rule.path;
+                    // very basic regex conversion for wildcards
+                    let regexStr = '^' + rulePath.replace(/\*/g, '.*');
+                    if (!regexStr.endsWith('$') && !regexStr.endsWith('.*')) {
+                        // Exact ending matcher if ends in $ 
+                        if (regexStr.endsWith('$')) {
+                            // it implicitly matches end.
+                        } else {
+                            regexStr += '.*';
+                        }
+                    }
+                    
+                    try {
+                        const regex = new RegExp(regexStr);
+                        if (regex.test(url)) {
+                            // Path matches. Check specificity length (standard robots logic relies on string length)
+                            if (rulePath.length > bestMatchLength || (rulePath.length === bestMatchLength && rule.type === 'Allow')) {
+                                bestMatchLength = rulePath.length;
+                                isAllowed = (rule.type === 'Allow');
+                                matchingRule = rule;
+                            }
+                        }
+                    } catch(e) {
+                         // invalid regex from weird input skip
+                    }
+                });
+
+                resultDiv.style.display = 'block';
+                resultDiv.className = `tester-result ${isAllowed ? 'result-allowed' : 'result-blocked'}`;
+                
+                if (matchingRule) {
+                    resultDiv.innerHTML = `${isAllowed ? '✅ ALLOWED' : '❌ BLOCKED'} <br>
+                    <span style="font-size:0.8rem; font-weight:normal;">Matched rule: ${matchingRule.type}: ${matchingRule.path}</span>`;
+                } else {
+                    resultDiv.innerHTML = `✅ ALLOWED <br>
+                    <span style="font-size:0.8rem; font-weight:normal;">(No blocking rules matched)</span>`;
+                }
+            },
+
+            // --- AI Suggestions ---
+
+            getAiSuggestions() {
+                const domain = document.getElementById('aiDomain').value.toLowerCase();
+                const box = document.getElementById('aiSuggestionBox');
+                box.style.display = 'block';
+                
+                if (!domain) {
+                    box.innerHTML = '<span style="color:var(--danger)">Please enter a platform or domain name.</span>';
+                    return;
+                }
+
+                let suggestions = '';
+                
+                if (domain.includes('wp') || domain.includes('wordpress')) {
+                    suggestions = `
+                        <strong>WordPress Detected!</strong> Recommended Rules:<br>
+                        ✔ Disallow <code>/wp-admin/</code><br>
+                        ✔ Allow <code>/wp-admin/admin-ajax.php</code><br>
+                        ✔ Disallow <code>/wp-includes/</code><br>
+                        <button class="btn btn-primary" style="margin-top:0.5rem; padding:0.2rem 0.5rem; font-size:0.8rem" onclick="app.loadTemplate('wordpress'); document.getElementById('aiSuggestionBox').style.display='none';">Apply WordPress Template</button>
+                    `;
+                } else if (domain.includes('shop') || domain.includes('store') || domain.includes('cart')) {
+                    suggestions = `
+                        <strong>eCommerce Detected!</strong> Recommended Rules:<br>
+                        ✔ Disallow <code>/cart/</code><br>
+                        ✔ Disallow <code>/checkout/</code><br>
+                        ✔ Disallow parameterized sorting URLs like <code>/*?sort=</code><br>
+                        <button class="btn btn-primary" style="margin-top:0.5rem; padding:0.2rem 0.5rem; font-size:0.8rem" onclick="app.loadTemplate('ecommerce'); document.getElementById('aiSuggestionBox').style.display='none';">Apply eCommerce Template</button>
+                    `;
+                } else {
+                    suggestions = `
+                        <strong>General Website</strong> Recommended Setup:<br>
+                        ✔ <strong>Add Sitemap:</strong> Provide full URL to your sitemap (e.g. /sitemap.xml).<br>
+                        ✔ <strong>Protect Private Data:</strong> Disallow admin panels or user account pages.<br>
+                        ✔ <strong>Allow Assets:</strong> Ensure CSS/JS/Images are completely allowed.
+                    `;
+                }
+
+                box.innerHTML = suggestions;
+            }
+
+        };
+
+        // Initialize App
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+    </script>
+
+    <!-- ========== ROBOTS.TXT GENERATOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --rt-bg: #f0f4fa;
+        --rt-card-bg: #ffffff;
+        --rt-text: #1f3a6b;
+        --rt-text-secondary: #475569;
+        --rt-primary: #3f6ac0;
+        --rt-primary-dark: #2b4d9e;
+        --rt-border: #d0def5;
+        --rt-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --rt-radius: 1.2rem;
+        --rt-radius-lg: 1.8rem;
+        --rt-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .robots-content-section {
+        font-family: var(--rt-font);
+        background: var(--rt-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .robots-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--rt-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--rt-shadow);
+        border: 1px solid var(--rt-border);
+        color: var(--rt-text);
+        line-height: 1.7;
+    }
+
+    .robots-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--rt-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .robots-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .robots-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .robots-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--rt-text);
+        border-left: 5px solid var(--rt-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .robots-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--rt-primary-dark);
+    }
+    .robots-content-section .content-card p {
+        color: var(--rt-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .robots-content-section .content-card ul,
+    .robots-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--rt-text-secondary);
+    }
+    .robots-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .robots-content-section .content-card strong {
+        color: var(--rt-text);
+        font-weight: 600;
+    }
+
+    .robots-content-section .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-radius: 1rem;
+        padding: 1.2rem 1.5rem;
+        margin: 1rem 0 1.5rem;
+        font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+    }
+
+    .robots-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .robots-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--rt-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .robots-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .robots-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .robots-content-section .features-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 1rem;
+        margin: 1.5rem 0 2rem;
+    }
+    .robots-content-section .feature-item {
+        background: #f8faff;
+        border-radius: var(--rt-radius);
+        padding: 1.2rem 1rem;
+        text-align: center;
+        border: 1px solid #e0e8f8;
+        transition: all 0.2s;
+    }
+    .robots-content-section .feature-item:hover {
+        border-color: var(--rt-primary);
+        box-shadow: 0 6px 15px rgba(63,106,192,0.08);
+    }
+    .robots-content-section .feature-item .icon {
+        font-size: 2rem;
+        margin-bottom: 0.6rem;
+    }
+    .robots-content-section .feature-item h4 {
+        font-size: 1rem;
+        font-weight: 700;
+        margin-bottom: 0.2rem;
+        color: var(--rt-text);
+    }
+    .robots-content-section .feature-item p {
+        font-size: 0.85rem;
+        color: #64748b;
+        margin: 0;
+    }
+
+    .robots-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .robots-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--rt-border);
+        border-radius: var(--rt-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .robots-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .robots-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--rt-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .robots-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .robots-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--rt-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .robots-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--rt-primary);
+        color: white;
+    }
+    .robots-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--rt-border);
+        color: var(--rt-text-secondary);
+        font-size: 0.96rem;
+    }
+    .robots-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .robots-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--rt-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--rt-border);
+        text-align: center;
+    }
+    .robots-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .robots-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .robots-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .robots-content-section .features-grid {
+            grid-template-columns: 1fr;
+        }
+        .robots-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+        .robots-content-section .code-block {
+            padding: 1rem;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<section class="robots-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🤖 Robots.txt Generator</h2>
+            <p>Generate properly formatted robots.txt files instantly – control crawler access and include your sitemap with ease.</p>
+        </div>
+
+        <p>A <strong>Robots.txt Generator</strong> helps website owners create a properly formatted <code>robots.txt</code> file without manually writing code. This small but important file tells search engine crawlers which parts of a website they are allowed or not allowed to crawl. Whether you run a personal blog, an online store, or a business website, using a reliable robots.txt generator online can simplify website management and support your overall SEO strategy.</p>
+        <p>With OrkaTool's free <strong>Robots.txt Generator</strong>, you can quickly generate robots.txt files, customize crawler rules, and include your sitemap for better search engine guidance.</p>
+
+        <h2>What Is a Robots.txt Generator?</h2>
+        <p>A <strong>Robots.txt Generator</strong> is an online utility that creates a valid <code>robots.txt</code> file based on your preferences. Instead of memorizing syntax or manually editing directives, you simply choose which sections of your website should be accessible to search engine bots.</p>
+        <p>The generated file follows the <strong>Robots Exclusion Protocol</strong>, making it easier to guide compliant web crawlers while reducing configuration errors.</p>
+        <p>A robots.txt file generator is especially useful for:</p>
+        <ul>
+            <li>Website owners</li>
+            <li>Bloggers</li>
+            <li>SEO professionals</li>
+            <li>Developers</li>
+            <li>E-commerce businesses</li>
+            <li>Beginners learning technical SEO</li>
+        </ul>
+
+        <h2>What Is a Robots.txt File?</h2>
+        <p>A <code>robots.txt</code> file is a plain text document placed in the root directory of a website. It provides instructions to search engine crawlers about which URLs or folders they may crawl.</p>
+        <h3>Key Facts</h3>
+        <ul>
+            <li>Uses the <strong>Robots Exclusion Protocol</strong></li>
+            <li>Typically located at: <code>https://yourdomain.com/robots.txt</code></li>
+            <li>Helps control crawler access to certain sections</li>
+            <li>Can include sitemap locations</li>
+            <li>Is publicly accessible</li>
+        </ul>
+        <p>Common crawlers that may read robots.txt include search engines and other automated bots.</p>
+        <p>Main purposes include:</p>
+        <ul>
+            <li>Preventing unnecessary crawling</li>
+            <li>Organizing crawler behavior</li>
+            <li>Reducing wasted crawl resources</li>
+            <li>Indicating sitemap locations</li>
+            <li>Managing access to development or administrative areas</li>
+        </ul>
+        <p>Remember that robots.txt is intended to guide crawlers—it is <strong>not</strong> a security feature.</p>
+
+        <h2>How to Use the Robots.txt Generator</h2>
+        <p>Creating a robots.txt file with OrkaTool is simple.</p>
+        <ol>
+            <li>Enter your website URL.</li>
+            <li>Select folders or pages you want to allow or disallow.</li>
+            <li>Add your XML sitemap URL if available.</li>
+            <li>Click <strong>Generate</strong>.</li>
+            <li>Copy or download the generated file.</li>
+            <li>Upload the file to your website's root directory.</li>
+        </ol>
+        <p>After deployment, verify that the file is accessible at: <code>https://yourdomain.com/robots.txt</code></p>
+
+        <h2>Example of a Basic Robots.txt File</h2>
+        <h3>Example 1: Allow all crawling</h3>
+        <div class="code-block">User-agent: *
+Disallow:
+
+Sitemap: https://example.com/sitemap.xml</div>
+        <p>Explanation:</p>
+        <ul>
+            <li><code>User-agent: *</code> targets all crawlers.</li>
+            <li>Empty <code>Disallow:</code> means all pages may be crawled.</li>
+            <li><code>Sitemap:</code> provides the location of the XML sitemap.</li>
+        </ul>
+
+        <h3>Example 2: Block selected folders</h3>
+        <div class="code-block">User-agent: *
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://example.com/sitemap.xml</div>
+        <p>In this example:</p>
+        <ul>
+            <li>Crawlers are asked not to crawl <code>/admin/</code>.</li>
+            <li>Crawlers are asked not to crawl <code>/private/</code>.</li>
+            <li>The sitemap remains available for discovery.</li>
+        </ul>
+        <p>These robots.txt examples demonstrate how easy it is to create robots.txt rules using an automated tool.</p>
+
+        <h2>Common Robots.txt Directives</h2>
+        <table class="example-table">
+            <thead><tr><th>Directive</th><th>Purpose</th><th>Example</th></tr></thead>
+            <tbody>
+                <tr><td>User-agent</td><td>Specifies which crawler the rule applies to</td><td><code>User-agent: *</code></td></tr>
+                <tr><td>Allow</td><td>Explicitly allows crawling of a path</td><td><code>Allow: /images/</code></td></tr>
+                <tr><td>Disallow</td><td>Requests crawlers not crawl a path</td><td><code>Disallow: /admin/</code></td></tr>
+                <tr><td>Sitemap</td><td>Provides the sitemap location</td><td><code>Sitemap: https://example.com/sitemap.xml</code></td></tr>
+                <tr><td>Crawl-delay</td><td>Suggests delays between requests (limited support)</td><td><code>Crawl-delay: 5</code></td></tr>
+                <tr><td>Wildcards</td><td>Matches patterns for flexible rules where supported</td><td><code>Disallow: /*.pdf$</code></td></tr>
+            </tbody>
+        </table>
+        <p>Not every search engine supports every directive, so always verify compatibility before relying on advanced rules.</p>
+
+        <h2>Why Robots.txt Matters for SEO</h2>
+        <p>A properly configured <code>robots.txt</code> file can help improve website management and make crawling more efficient.</p>
+        <ul>
+            <li>Guides search engine crawler rules.</li>
+            <li>Helps avoid crawling unnecessary pages.</li>
+            <li>Conserves crawl budget on larger sites.</li>
+            <li>Directs crawlers toward important content.</li>
+            <li>Works alongside XML sitemaps.</li>
+            <li>Reduces accidental crawling of temporary or duplicate sections.</li>
+        </ul>
+
+        <h3>Crawling vs. Indexing</h3>
+        <p>One common misconception is that blocking crawling also blocks indexing.</p>
+        <table class="example-table">
+            <thead><tr><th>Crawling</th><th>Indexing</th></tr></thead>
+            <tbody>
+                <tr><td>Determines whether a bot accesses a page</td><td>Determines whether a page appears in search results</td></tr>
+                <tr><td>Controlled partly through robots.txt</td><td>Often controlled using meta robots directives or HTTP headers</td></tr>
+                <tr><td>May prevent content discovery</td><td>Does not always prevent listing in search results</td></tr>
+            </tbody>
+        </table>
+        <p>A blocked page may still appear in search results if other signals point to it, even if the crawler cannot access its contents.</p>
+
+        <h2>Robots.txt vs Meta Robots Tag</h2>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Robots.txt</th><th>Meta Robots Tag</th></tr></thead>
+            <tbody>
+                <tr><td>Purpose</td><td>Controls crawler access</td><td>Controls indexing behavior for individual pages</td></tr>
+                <tr><td>Scope</td><td>Site-wide or directory-level</td><td>Per page</td></tr>
+                <tr><td>Location</td><td>Root directory</td><td>Inside HTML <code>&lt;head&gt;</code></td></tr>
+                <tr><td>Best Use</td><td>Managing crawl paths</td><td>Managing indexing and follow links</td></tr>
+                <tr><td>Affects Crawling</td><td>Yes</td><td>No (page usually must be crawled first)</td></tr>
+                <tr><td>Affects Indexing</td><td>Not directly</td><td>Yes</td></tr>
+            </tbody>
+        </table>
+        <p>Many websites use both methods together for better control.</p>
+
+        <h2>Best Practices for Robots.txt Files</h2>
+        <ul>
+            <li>Keep the syntax simple and valid.</li>
+            <li>Test the file before publishing.</li>
+            <li>Avoid blocking essential pages by mistake.</li>
+            <li>Include your sitemap URL.</li>
+            <li>Review the file whenever your site structure changes.</li>
+            <li>Use robots.txt together with proper indexing controls where appropriate.</li>
+            <li>Keep comments clear if you document your rules.</li>
+            <li>Verify crawler behavior periodically.</li>
+        </ul>
+        <p>Following these practices helps ensure that your robots.txt for SEO supports rather than hinders search visibility.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even experienced website owners sometimes make configuration errors.</p>
+        <h3>1. Blocking the Entire Website</h3>
+        <p>Using:</p>
+        <div class="code-block">User-agent: *
+Disallow: /</div>
+        <p>will request that crawlers avoid your entire site.</p>
+        <h3>2. Incorrect Syntax</h3>
+        <p>Misspelled directives or formatting mistakes can produce unintended results.</p>
+        <h3>3. Uploading to the Wrong Location</h3>
+        <p>The file should be placed in the website's root directory rather than a subfolder.</p>
+        <h3>4. Forgetting the Sitemap</h3>
+        <p>Including a sitemap helps search engines discover important URLs more efficiently.</p>
+        <h3>5. Using Robots.txt for Security</h3>
+        <p>Sensitive files should be protected through authentication or proper server permissions, not by robots.txt alone.</p>
+        <h3>6. Assuming Blocked Pages Cannot Appear in Search Results</h3>
+        <p>Blocking crawling does not guarantee that a URL will never be indexed.</p>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is a robots.txt file? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is a text file that provides crawling instructions to compliant web crawlers using the Robots Exclusion Protocol.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What does a Robots.txt Generator do? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It automatically creates correctly formatted crawler directives so you do not have to write them manually.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Where should robots.txt be uploaded? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Upload it to your website's root directory so it can be accessed at <code>yourdomain.com/robots.txt</code>.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does robots.txt improve SEO? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It can support SEO by helping search engines focus crawling on the most useful parts of your website, but it does not directly improve rankings.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can robots.txt hide private pages? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. Since the file is publicly accessible, it should not be relied upon to protect confidential information.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can Google ignore robots.txt? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Most major search engines respect robots.txt directives, but compliance depends on the crawler. Malicious bots may ignore the file.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Should every website have a robots.txt file? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Many websites benefit from having one, especially if they want to provide crawler guidance or reference an XML sitemap.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">How do I add a sitemap? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Include a line such as <code>Sitemap: https://yourdomain.com/sitemap.xml</code> inside the robots.txt file.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I edit robots.txt later? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can update or regenerate the file whenever your website structure or SEO requirements change.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this Robots.txt Generator free to use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool's Robots.txt Generator is available to help users create and customize robots.txt files quickly.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does robots.txt stop pages from being indexed? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Not necessarily. A page may still appear in search results if other websites link to it or if search engines discover it through other means.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I create different rules for different bots? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. You can specify separate <code>User-agent</code> sections to apply different instructions to different crawlers.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Generate your robots.txt with confidence</h2>
+            <p>A properly configured <strong>Robots.txt Generator</strong> makes it easy to create valid crawler rules without manual coding. Whether you want to guide search engine bots, include your sitemap, or manage crawler access to selected directories, a well-structured robots.txt file is an important part of responsible website management. Use OrkaTool's free generator to create accurate, search-engine-friendly directives in seconds.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.robots-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== ROBOTS.TXT GENERATOR CONTENT SECTION (END) ========== -->
+    <script src="../footer.js"></script>
+</body>
+</html>

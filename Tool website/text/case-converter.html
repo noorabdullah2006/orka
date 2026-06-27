@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Case Converter | Uppercase, Lowercase & Title Case | OrkaTool</title>
+
+<meta name="description" content="Convert text to uppercase, lowercase, title case, sentence case, alternating case, inverse case, and more with OrkaTool's free online Case Converter.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/case-converter">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Case Converter | OrkaTool">
+<meta property="og:description" content="Convert text between uppercase, lowercase, title case, sentence case, and more instantly with OrkaTool.">
+<meta property="og:url" content="https://orkatool.com/text/case-converter">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Case Converter | OrkaTool">
+<meta name="twitter:description" content="Convert text to uppercase, lowercase, title case, and more online for free.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Case Converter",
+  "url": "https://orkatool.com/text/case-converter",
+  "description": "Convert text to uppercase, lowercase, title case, sentence case, and other formats online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+ <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* mode toggle – exactly like resizer */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .editor-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .editor-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 350px;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* detection badge */
+    .detection-badge {
+      background: #f5f9ff;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: 1px solid #d0def5;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .detection-badge {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* middle action panel */
+    .action-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      justify-content: flex-start;
+      width: 100%;
+    }
+
+    .section-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      color: #5e729e;
+      margin-top: 0.5rem;
+      letter-spacing: 0.5px;
+    }
+
+    body.dark .section-label {
+      color: #b6caf0;
+    }
+
+    .button-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.5rem;
+    }
+
+    .action-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      color: #1f3a6b;
+      padding: 0.7rem 0.3rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 0.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .action-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .action-btn i {
+      color: #3f6ac0;
+      font-size: 1rem;
+    }
+
+    .action-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    .action-btn:hover i {
+      color: white;
+    }
+
+    .action-btn.wide {
+      grid-column: span 2;
+    }
+
+    /* right panel (output cards) */
+    .right-panel {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-panel {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .output-card {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .output-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .output-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.5rem;
+    }
+
+    .output-title {
+      font-weight: 600;
+      color: #3f6ac0;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .copy-chip {
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.3rem 1rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .copy-chip {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .copy-chip:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    .output-text {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.95rem;
+      word-break: break-word;
+      background: white;
+      padding: 0.8rem;
+      border-radius: 1rem;
+      border: 2px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .output-text {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .history-chip {
+      background: #f5f9ff;
+      border: 1px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.3rem 1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin: 0.2rem;
+      cursor: pointer;
+      font-size: 0.8rem;
+      color: #1f3a6b;
+    }
+
+    body.dark .history-chip {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .history-chip:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    /* footer */
+    .seo-block {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .seo-block {
+      background: #1b2333;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .action-panel {
+        flex-direction: row;
+        flex-wrap: wrap;
+        order: 2;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .top-toolbar {
+        padding: 0.8rem;
+      }
+      .tool-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+      }
+      .button-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-arrow-right-arrow-left"></i>Case Converter</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar with Undo -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+    <button class="tool-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left column: input editor + detection -->
+    <div class="left-col">
+      <div class="editor-card">
+        <textarea id="codeMirrorArea" placeholder="Enter or paste your text here..."></textarea>
+      </div>
+      <div class="detection-badge" id="detectionBadge">
+        <i class="fa-solid fa-eye"></i> Detected: <span id="detectedCase">Mixed</span>
+      </div>
+    </div>
+
+    <!-- middle action panel (AI button removed) -->
+    <div class="action-panel">
+      <div class="section-label"><i class="fa-solid fa-crown"></i> Case conversions</div>
+      <div class="button-grid">
+        <button class="action-btn" id="sentenceBtn"><span>SC</span> Sentence</button>
+        <button class="action-btn" id="lowerBtn"><span>lc</span> lower</button>
+        <button class="action-btn" id="upperBtn"><span>UC</span> UPPER</button>
+        <button class="action-btn" id="capitalizedBtn"><span>CC</span> Capitalized</button>
+        <button class="action-btn" id="alternatingBtn"><span>aC</span> Alternating</button>
+        <button class="action-btn" id="titleBtn"><span>TC</span> Title</button>
+        <button class="action-btn" id="inverseBtn"><span>iC</span> inverse</button>
+      </div>
+
+      <div class="section-label"><i class="fa-solid fa-hyphen"></i> Space / Hyphen</div>
+      <div class="button-grid">
+        <button class="action-btn wide" id="spaceToHyphen">Space → Hyphen</button>
+        <button class="action-btn wide" id="hyphenToSpace">Hyphen → Space</button>
+      </div>
+
+      <div class="section-label"><i class="fa-solid fa-toolbox"></i> Extra tools</div>
+      <div class="button-grid">
+        <button class="action-btn" id="removeExtraSpaces">Collapse spaces</button>
+        <button class="action-btn" id="removeLineBreaks">Remove line breaks</button>
+        <button class="action-btn" id="reverseText">Reverse text</button>
+        <button class="action-btn" id="sortWords">Sort words A-Z</button>
+        <button class="action-btn wide" id="removeDuplicateWords">Remove duplicates</button>
+      </div>
+    </div>
+
+    <!-- right panel: output cards (all cases) -->
+    <div class="right-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3 style="font-size: 1.2rem;"><i class="fa-solid fa-list"></i> All conversions</h3>
+        <span class="history-chip" id="historyToggle"><i class="fa-regular fa-clock"></i> History</span>
+      </div>
+      <div id="outputContainer">
+        <!-- dynamic cards will be injected here -->
+      </div>
+      <div id="historyPanel" style="display: none; margin-top:1rem; background: var(--card-bg); border-radius: 20px; padding:1rem;">
+        <div style="font-weight:600; margin-bottom:0.5rem;">Previous texts</div>
+        <div id="historyList"></div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- CodeMirror and scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  // ---- CodeMirror editor ----
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  editor.setValue(''); // start blank
+
+  // ---- Undo stack ----
+  let undoStack = [];
+  let ignoreNextChange = false;
+
+  function pushUndo() {
+    undoStack.push(editor.getValue());
+    if (undoStack.length > 30) undoStack.shift();
+  }
+
+  function undo() {
+    if (undoStack.length > 0) {
+      const previous = undoStack.pop();
+      ignoreNextChange = true;
+      editor.setValue(previous);
+      ignoreNextChange = false;
+    } else {
+      alert('Nothing to undo');
+    }
+  }
+
+  // Helper to apply an edit with undo
+  function applyEdit(transformFn) {
+    pushUndo();
+    const newText = transformFn(editor.getValue());
+    editor.setValue(newText);
+    addToHistory(newText);
+  }
+
+  // ---- Helper functions ----
+  function getText() { return editor.getValue(); }
+  function setText(t) { editor.setValue(t); }
+
+  // ---- Robust case conversion functions (always work) ----
+  function sentenceCase(str) {
+    if (!str) return str;
+    // First convert to lowercase, then capitalize first letter of each sentence
+    const lower = str.toLowerCase();
+    return lower.replace(/(^|[.!?]\s+)([a-z])/g, (m, p1, p2) => p1 + p2.toUpperCase());
+  }
+  function lowerCase(str) { return str.toLowerCase(); }
+  function upperCase(str) { return str.toUpperCase(); }
+  function capitalizedCase(str) {
+    // Capitalize first letter of each word, rest lowercase
+    return str.replace(/\b\w/g, l => l.toUpperCase()).replace(/\B\w/g, l => l.toLowerCase());
+  }
+  function alternatingCase(str) {
+    return str.split('').map((c, i) => i % 2 === 0 ? c.toLowerCase() : c.toUpperCase()).join('');
+  }
+  function titleCase(str) {
+    return str.replace(/\b\w/g, l => l.toUpperCase());
+  }
+  function inverseCase(str) {
+    return str.split('').map(c => c === c.toUpperCase() ? c.toLowerCase() : c.toUpperCase()).join('');
+  }
+
+  // ---- Space/hyphen tools ----
+  function spaceToHyphen(str) { return str.replace(/\s+/g, '-'); }
+  function hyphenToSpace(str) { return str.replace(/-+/g, ' '); }
+
+  // ---- Extra tools ----
+  function removeExtraSpaces(str) { return str.replace(/\s+/g, ' ').trim(); }
+  function removeLineBreaks(str) { return str.replace(/\n+/g, ' ').trim(); }
+  function reverseText(str) { return str.split('').reverse().join(''); }
+  function sortWords(str) {
+    return str.split(/\s+/).filter(w => w).sort().join(' ');
+  }
+  function removeDuplicateWords(str) {
+    let words = str.split(/\s+/).filter(w => w);
+    return [...new Set(words)].join(' ');
+  }
+
+  // ---- Detect case ----
+  function detectCase(str) {
+    if (!str.trim()) return 'Empty';
+    const upper = str.replace(/[^A-Z]/g, '').length;
+    const lower = str.replace(/[^a-z]/g, '').length;
+    if (upper > lower * 1.5) return 'UPPERCASE';
+    if (lower > upper * 1.5) return 'lowercase';
+    if (/^[A-Z][^A-Z]*$/.test(str.trim())) return 'Title Case';
+    return 'Mixed';
+  }
+
+  // ---- History ----
+  let history = [];
+  function addToHistory(text) {
+    if (!text.trim()) return;
+    history = history.filter(t => t !== text);
+    history.unshift(text);
+    if (history.length > 5) history.pop();
+    renderHistory();
+  }
+  function renderHistory() {
+    const list = document.getElementById('historyList');
+    list.innerHTML = history.map(t => `<span class="history-chip" onclick="window.loadHistoryText('${t.replace(/'/g, "\\'")}')">${t.substring(0,30)}…</span>`).join('');
+  }
+  window.loadHistoryText = function(t) { setText(t); addToHistory(t); };
+
+  // ---- Output rendering (all conversions) ----
+  const conversions = [
+    { name: 'Sentence Case', func: sentenceCase, icon: 'fa-solid fa-s' },
+    { name: 'lower case', func: lowerCase, icon: 'fa-solid fa-l' },
+    { name: 'UPPER CASE', func: upperCase, icon: 'fa-solid fa-u' },
+    { name: 'Capitalized Case', func: capitalizedCase, icon: 'fa-solid fa-c' },
+    { name: 'aLtErNaTiNg cAsE', func: alternatingCase, icon: 'fa-solid fa-a' },
+    { name: 'Title Case', func: titleCase, icon: 'fa-solid fa-t' },
+    { name: 'inverse Case', func: inverseCase, icon: 'fa-solid fa-i' }
+  ];
+
+  function renderOutput() {
+    const input = getText();
+    const container = document.getElementById('outputContainer');
+    container.innerHTML = conversions.map(conv => {
+      const output = conv.func(input);
+      return `
+        <div class="output-card">
+          <div class="output-header">
+            <span class="output-title"><i class="${conv.icon}"></i> ${conv.name}</span>
+            <span class="copy-chip" onclick="window.copyText('${output.replace(/'/g, "\\'")}')"><i class="fa-regular fa-copy"></i> Copy</span>
+          </div>
+          <div class="output-text">${escapeHtml(output) || ' '}</div>
+        </div>
+      `;
+    }).join('');
+    // update detection badge
+    document.getElementById('detectedCase').innerText = detectCase(input);
+  }
+
+  window.copyText = function(text) {
+    navigator.clipboard.writeText(text).then(() => alert('Copied!'));
+  };
+
+  function escapeHtml(unsafe) {
+    if (!unsafe) return unsafe;
+    return unsafe.replace(/[&<>"']/g, function(m) {
+      if (m === '&') return '&amp;'; if (m === '<') return '&lt;'; if (m === '>') return '&gt;'; if (m === '"') return '&quot;'; return '&#039;';
+    });
+  }
+
+  // ---- Event listeners ----
+  editor.on('change', () => {
+    if (!ignoreNextChange) {
+      renderOutput();
+    }
+  });
+
+  // Top toolbar
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    pushUndo();
+    setText('');
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Input copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    pushUndo();
+    setText(txt);
+    addToHistory(txt);
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushUndo();
+        setText(ev.target.result);
+        addToHistory(ev.target.result);
+      };
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'text.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Undo button
+  document.getElementById('undoBtn').addEventListener('click', undo);
+
+  // Case conversion buttons (now always work)
+  document.getElementById('sentenceBtn').addEventListener('click', () => applyEdit(sentenceCase));
+  document.getElementById('lowerBtn').addEventListener('click', () => applyEdit(lowerCase));
+  document.getElementById('upperBtn').addEventListener('click', () => applyEdit(upperCase));
+  document.getElementById('capitalizedBtn').addEventListener('click', () => applyEdit(capitalizedCase));
+  document.getElementById('alternatingBtn').addEventListener('click', () => applyEdit(alternatingCase));
+  document.getElementById('titleBtn').addEventListener('click', () => applyEdit(titleCase));
+  document.getElementById('inverseBtn').addEventListener('click', () => applyEdit(inverseCase));
+
+  // Space/hyphen tools
+  document.getElementById('spaceToHyphen').addEventListener('click', () => applyEdit(spaceToHyphen));
+  document.getElementById('hyphenToSpace').addEventListener('click', () => applyEdit(hyphenToSpace));
+
+  // Extra tools
+  document.getElementById('removeExtraSpaces').addEventListener('click', () => applyEdit(removeExtraSpaces));
+  document.getElementById('removeLineBreaks').addEventListener('click', () => applyEdit(removeLineBreaks));
+  document.getElementById('reverseText').addEventListener('click', () => applyEdit(reverseText));
+  document.getElementById('sortWords').addEventListener('click', () => applyEdit(sortWords));
+  document.getElementById('removeDuplicateWords').addEventListener('click', () => applyEdit(removeDuplicateWords));
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy toggle
+  document.getElementById('privacyToggle').addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // History toggle
+  document.getElementById('historyToggle').addEventListener('click', () => {
+    const panel = document.getElementById('historyPanel');
+    panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
+  });
+
+  // initial render
+  renderOutput();
+})();
+</script>
+<!-- ========== FREE CASE CONVERTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --case-bg: #f0f4fa;
+        --case-card-bg: #ffffff;
+        --case-text: #1f3a6b;
+        --case-text-secondary: #475569;
+        --case-primary: #3f6ac0;
+        --case-primary-dark: #2b4d9e;
+        --case-border: #d0def5;
+        --case-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --case-radius: 1.2rem;
+        --case-radius-lg: 1.8rem;
+        --case-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .case-content-section {
+        font-family: var(--case-font);
+        background: var(--case-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .case-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--case-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--case-shadow);
+        border: 1px solid var(--case-border);
+        color: var(--case-text);
+        line-height: 1.7;
+    }
+
+    .case-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--case-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .case-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .case-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .case-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--case-text);
+        border-left: 5px solid var(--case-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .case-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--case-primary-dark);
+    }
+    .case-content-section .content-card p {
+        color: var(--case-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .case-content-section .content-card ul,
+    .case-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--case-text-secondary);
+    }
+    .case-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .case-content-section .content-card strong {
+        color: var(--case-text);
+        font-weight: 600;
+    }
+
+    .case-content-section .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-radius: 1rem;
+        padding: 1.2rem 1.5rem;
+        margin: 1rem 0 1.5rem;
+        font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+    }
+
+    .case-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .case-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--case-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .case-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .case-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .case-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .case-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--case-border);
+        border-radius: var(--case-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .case-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .case-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--case-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .case-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .case-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--case-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .case-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--case-primary);
+        color: white;
+    }
+    .case-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--case-border);
+        color: var(--case-text-secondary);
+        font-size: 0.96rem;
+    }
+    .case-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .case-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--case-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--case-border);
+        text-align: center;
+    }
+    .case-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .case-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .case-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .case-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+        .case-content-section .code-block {
+            padding: 1rem;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<section class="case-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🔤 Free Case Converter</h2>
+            <p>Instantly transform text between uppercase, lowercase, title case, and more – perfect for writers, developers, and content creators.</p>
+        </div>
+
+        <p>In the world of digital writing, formatting text properly is just as important as the content itself. Whether you're writing blog posts, coding, creating social media captions, or preparing professional documents, consistent text formatting improves readability and presentation. The <strong>Free Case Converter</strong> from OrkaTool makes it effortless to transform text into different formats instantly.</p>
+        <p>With this powerful <strong>case converter</strong>, you can quickly <strong>convert text case online</strong>, switch between uppercase and lowercase, or apply title and sentence case without manual editing.</p>
+
+        <h2>What Is a Free Case Converter?</h2>
+        <p>A <strong>Free Case Converter</strong> is an online tool that allows users to change the format of text between different cases such as uppercase, lowercase, title case, and sentence case. Instead of manually rewriting text, users can instantly transform it with a single click.</p>
+        <p>A modern <strong>text transformer tool</strong> is especially useful for writers, developers, marketers, and students who need clean and consistent formatting in their content.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Formatting blog titles and headings</li>
+            <li>Converting text for SEO optimization</li>
+            <li>Writing social media captions</li>
+            <li>Cleaning up copied text</li>
+            <li>Formatting programming strings</li>
+            <li>Improving readability of documents</li>
+        </ul>
+        <p>With OrkaTool, you can easily use an <strong>online case changer</strong> to transform text instantly without installing any software.</p>
+
+        <h2>How to Use the Free Case Converter</h2>
+        <p>The OrkaTool <strong>uppercase converter</strong> and formatting tool is simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste your text into the input box.</li>
+            <li>Select the desired case format.</li>
+            <li>Click the convert button.</li>
+            <li>Instantly view the converted text.</li>
+            <li>Copy and use it anywhere you need.</li>
+        </ol>
+        <p>This quick process allows users to <strong>convert text to uppercase</strong>, lowercase, or any other format within seconds.</p>
+
+        <h2>Types of Text Case Formats</h2>
+        <p>A good <strong>case converter tool</strong> supports multiple formatting options for different needs.</p>
+
+        <h3>Uppercase (ALL CAPS)</h3>
+        <p>Converts all letters into capital form.</p>
+        <div class="code-block">HELLO WORLD</div>
+
+        <h3>Lowercase (all small letters)</h3>
+        <p>Converts all letters into lowercase format.</p>
+        <div class="code-block">hello world</div>
+
+        <h3>Title Case Converter</h3>
+        <p>Capitalizes the first letter of each word.</p>
+        <div class="code-block">Hello World</div>
+
+        <h3>Sentence Case Converter</h3>
+        <p>Capitalizes only the first letter of each sentence.</p>
+        <div class="code-block">Hello world.</div>
+
+        <h3>Alternating Case</h3>
+        <p>Alternates between uppercase and lowercase letters.</p>
+        <div class="code-block">hElLo WoRlD</div>
+
+        <h3>Capitalized Case</h3>
+        <p>Capitalizes only the first letter of each word in a simpler format.</p>
+
+        <p>Each format is useful depending on writing style and context.</p>
+
+        <h2>Why Use a Case Converter?</h2>
+        <p>Using a <strong>convert text case online</strong> tool offers several practical benefits:</p>
+        <ul>
+            <li><strong>Saves Time</strong> – Manually editing text takes time, especially in long documents.</li>
+            <li><strong>Improves Writing Consistency</strong> – Ensures uniform formatting across all content.</li>
+            <li><strong>Useful for SEO Content</strong> – Helps format titles, headings, and meta descriptions properly.</li>
+            <li><strong>Helps Developers</strong> – Useful for formatting strings, variables, and code snippets.</li>
+            <li><strong>Social Media Friendly</strong> – Quickly adjust captions for better engagement.</li>
+            <li><strong>Improves Readability</strong> – Proper casing makes content easier to read.</li>
+            <li><strong>Reduces Manual Effort</strong> – Automates repetitive formatting tasks.</li>
+        </ul>
+
+        <h2>Features of Our Free Case Converter</h2>
+        <p>The OrkaTool <strong>online case changer</strong> is designed for speed and simplicity.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ No installation required</li>
+            <li>✅ Works directly in browser</li>
+            <li>✅ Instant text conversion</li>
+            <li>✅ Supports multiple case formats</li>
+            <li>✅ Copy-to-clipboard feature</li>
+            <li>✅ Mobile-friendly design</li>
+            <li>✅ Lightweight and fast tool</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data storage or tracking</li>
+            <li>✅ Simple interface for beginners</li>
+            <li>✅ Works on all devices</li>
+        </ul>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>text transformer tool</strong> is useful in many real-world scenarios:</p>
+        <ul>
+            <li><strong>Blogging and Content Writing</strong> – Format headings, titles, and paragraphs easily.</li>
+            <li><strong>SEO Optimization</strong> – Ensure correct capitalization for meta titles and descriptions.</li>
+            <li><strong>Programming and Development</strong> – Convert strings and variables quickly.</li>
+            <li><strong>Social Media Posts</strong> – Format captions for Instagram, Facebook, and LinkedIn.</li>
+            <li><strong>Email Formatting</strong> – Create clean and professional email content.</li>
+            <li><strong>Academic Writing</strong> – Maintain consistency in assignments and reports.</li>
+            <li><strong>Marketing Copy</strong> – Improve readability and visual presentation of content.</li>
+        </ul>
+
+        <h2>Case Converter vs Manual Editing</h2>
+        <p>Using a <strong>case converter tool</strong> is far more efficient than manual editing.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Manual Editing</th><th>Case Converter</th></tr></thead>
+            <tbody>
+                <tr><td>Speed</td><td>Slow</td><td>Instant</td></tr>
+                <tr><td>Accuracy</td><td>Prone to errors</td><td>100% consistent</td></tr>
+                <tr><td>Convenience</td><td>Requires effort</td><td>One-click solution</td></tr>
+                <tr><td>Productivity</td><td>Time-consuming</td><td>Highly efficient</td></tr>
+            </tbody>
+        </table>
+        <p>A tool-based approach clearly saves time and effort.</p>
+
+        <h2>Benefits of Using a Case Converter Tool</h2>
+        <p>Using a <strong>lowercase converter</strong> or uppercase tool provides many advantages:</p>
+        <ul>
+            <li>Faster content formatting</li>
+            <li>Professional-looking text</li>
+            <li>Improved readability</li>
+            <li>Time-saving for writers and developers</li>
+            <li>Easy text transformation</li>
+            <li>Better content organization</li>
+            <li>Consistent writing style across platforms</li>
+        </ul>
+        <p>It is an essential tool for anyone working with digital text.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>case converter tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Choose the correct case based on context</li>
+            <li>Avoid excessive uppercase text (it looks unprofessional)</li>
+            <li>Use sentence case for long-form content</li>
+            <li>Maintain consistency across documents</li>
+            <li>Always review converted text before publishing</li>
+            <li>Use title case for headings and SEO titles</li>
+        </ul>
+        <p>These practices help maintain professional-quality writing.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple formatting can go wrong if not used carefully:</p>
+        <ul>
+            <li>Using ALL CAPS for long paragraphs</li>
+            <li>Ignoring readability while formatting</li>
+            <li>Using wrong case for SEO titles</li>
+            <li>Not reviewing converted output</li>
+            <li>Over-formatting text unnecessarily</li>
+            <li>Mixing multiple styles in one document</li>
+        </ul>
+        <p>Avoiding these mistakes improves content quality significantly.</p>
+
+        <h2>Who Can Use a Free Case Converter?</h2>
+        <p>The OrkaTool <strong>case converter</strong> is useful for almost everyone:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, notes, and academic writing.</li>
+            <li><strong>Writers</strong> – For editing articles and manuscripts.</li>
+            <li><strong>Bloggers</strong> – For formatting posts and headings.</li>
+            <li><strong>Developers</strong> – For code formatting and string conversion.</li>
+            <li><strong>SEO Experts</strong> – For optimizing titles and meta content.</li>
+            <li><strong>Social Media Managers</strong> – For captions and post formatting.</li>
+            <li><strong>Marketers</strong> – For ad copy and promotional content.</li>
+            <li><strong>Office Workers</strong> – For emails and official documents.</li>
+            <li><strong>Content Creators</strong> – For scripts, descriptions, and posts.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Case Converter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that changes text between uppercase, lowercase, title case, and other formats.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free to use? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool case converter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. What types of case formats are available? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Uppercase, lowercase, title case, sentence case, alternating case, and capitalized case.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Can I convert uppercase to lowercase? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, you can easily convert between all text cases.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it safe to use online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, secure browser-based tools process text privately.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works perfectly on smartphones and tablets.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Does it store my text? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Is it useful for SEO writing? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it helps format titles, headings, and metadata correctly.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Can developers use this tool? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is very useful for string and code formatting.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Does it support large text input? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it can handle large blocks of text efficiently.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Transform your text instantly</h2>
+            <p>Proper text formatting is essential for clear communication, professional writing, and SEO optimization. With OrkaTool's <strong>Free Case Converter</strong>, you can <strong>convert text case online</strong>, switch between uppercase and lowercase, and format content for blogs, social media, and professional use. Try it today for fast, simple, and powerful text transformation.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.case-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE CASE CONVERTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

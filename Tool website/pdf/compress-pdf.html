@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free PDF Compressor | Reduce PDF File Size Online | OrkaTool</title>
+
+<meta name="description" content="Compress PDF files online for free with OrkaTool. Reduce PDF file size quickly and securely while maintaining document quality.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/pdf/compress-pdf">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free PDF Compressor | OrkaTool">
+<meta property="og:description" content="Reduce PDF file size online for free with fast and secure PDF compression.">
+<meta property="og:url" content="https://orkatool.com/pdf/compress-pdf">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free PDF Compressor | OrkaTool">
+<meta name="twitter:description" content="Compress PDF files online and reduce file size instantly with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- SortableJS -->
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+
+<!-- PDF.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+
+<!-- PDF-lib -->
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+
+<!-- JSZip -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "PDF Compressor",
+  "url": "https://orkatool.com/pdf/compress-pdf",
+  "description": "Compress PDF files online and reduce document size for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+   <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    :root {
+        --bg: #f0f4fa;
+        --card-bg: #ffffff;
+        --sub-bg: #f5f9ff;
+        --pill-bg: #eef2f6;
+        --text: #1f3a6b;
+        --text-muted: #5e729e;
+        --border: #d0def5;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --success: #10b981;
+        --success-light: #d1fae5;
+        --badge-bg: #eef2f6;
+        --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+        --radius-lg: 2.5rem;
+        --radius-md: 2rem;
+        --radius-pill: 3rem;
+        --radius-input: 1rem;
+    }
+
+    body.dark {
+        --bg: #0a0e1a;
+        --card-bg: #1b2333;
+        --sub-bg: #1f2b40;
+        --pill-bg: #2d3648;
+        --text: #deeaff;
+        --text-muted: #b6caf0;
+        --border: #4c6390;
+        --primary: #3f6ac0;
+        --primary-hover: #2b4d9e;
+        --primary-light: #6f95e5;
+        --success: #10b981;
+        --success-light: #14532d;
+        --badge-bg: #2d3648;
+        --shadow: 0 30px 60px -15px #04070f;
+    }
+
+    * {
+        transition: background 0.3s, color 0.3s, border-color 0.3s;
+    }
+
+    body {
+        background: var(--bg);
+        color: var(--text);
+        padding: 2rem 1.5rem;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1600px;
+        margin: 0 auto;
+    }
+
+    /* Main card replaces glass-panel */
+    .glass-panel {
+        background: var(--card-bg);
+        border-radius: var(--radius-lg);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow);
+        padding: 1.5rem;
+    }
+
+    /* ====== TOP BAR ====== */
+    .top-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .logo-area h1 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    body.dark .logo-area h1 {
+        background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+        -webkit-background-clip: text;
+    }
+
+    .trust-badge {
+        display: flex;
+        gap: 1rem;
+        margin-top: 6px;
+        flex-wrap: wrap;
+    }
+
+    .badge {
+        background: var(--badge-bg);
+        padding: 0.3rem 0.8rem;
+        border-radius: var(--radius-pill);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .quick-actions {
+        display: flex;
+        gap: 0.7rem;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    /* Dark mode pill toggle (resizer style) */
+    .mode-toggle {
+        display: flex;
+        gap: 0.5rem;
+        background: var(--pill-bg);
+        padding: 0.4rem;
+        border-radius: var(--radius-pill);
+        border: none;
+    }
+
+    .mode-btn {
+        border: none;
+        background: transparent;
+        padding: 0.5rem 1.4rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        color: var(--text-muted);
+        cursor: pointer;
+    }
+
+    .mode-btn.active {
+        background: var(--primary);
+        color: white;
+    }
+
+    .mode-btn:hover {
+        background: var(--primary-hover);
+        color: white;
+    }
+
+    /* ====== BUTTONS ====== */
+    .btn {
+        background: var(--sub-bg);
+        border: 2px solid var(--border);
+        padding: 0.6rem 1.2rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        color: var(--text);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .btn-primary {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+        box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn-primary:hover {
+        background: var(--primary-hover);
+        border-color: var(--primary-hover);
+        transform: translateY(-2px);
+    }
+
+    .btn-outline {
+        border: 2px solid var(--primary);
+        background: transparent;
+    }
+
+    .btn-outline:hover {
+        background: var(--sub-bg);
+    }
+
+    .btn-success {
+        background: var(--success);
+        color: white;
+        border-color: var(--success);
+    }
+
+    .btn-success:hover {
+        background: #059669;
+        border-color: #059669;
+        transform: translateY(-2px);
+    }
+
+    /* ====== UPLOAD ZONE ====== */
+    .upload-zone {
+        border: 2px dashed var(--primary);
+        border-radius: var(--radius-md);
+        padding: 2.5rem;
+        text-align: center;
+        margin-bottom: 2rem;
+        background: var(--sub-bg);
+        cursor: pointer;
+        transition: all 0.2s;
+    }
+
+    .upload-zone i {
+        font-size: 3rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary);
+    }
+
+    .upload-zone p {
+        color: var(--text-muted);
+    }
+
+    .upload-zone.drag-over {
+        border-color: var(--primary-hover);
+        background: rgba(63, 106, 192, 0.08);
+        transform: scale(1.01);
+    }
+
+    /* ====== FILE GRID ====== */
+    .file-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin: 2rem 0;
+    }
+
+    .file-card {
+        background: var(--card-bg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: grab;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .file-card:active { cursor: grabbing; }
+
+    .file-card:hover {
+        box-shadow: var(--shadow);
+        border-color: var(--primary-light);
+    }
+
+    .thumbnail-preview {
+        height: 160px;
+        background: var(--sub-bg);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .thumb-canvas {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    .card-details {
+        padding: 1rem;
+    }
+
+    .filename {
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .file-meta {
+        font-size: 0.75rem;
+        color: var(--text-muted);
+        display: flex;
+        justify-content: space-between;
+        margin: 0.5rem 0;
+    }
+
+    .card-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.5rem;
+        margin-top: 0.5rem;
+    }
+
+    .icon-btn {
+        background: transparent;
+        border: 2px solid var(--border);
+        cursor: pointer;
+        color: var(--text);
+        font-size: 1rem;
+        padding: 0.3rem 0.8rem;
+        border-radius: var(--radius-pill);
+    }
+
+    .icon-btn:hover {
+        background: var(--primary);
+        color: white;
+        border-color: var(--primary);
+    }
+
+    /* ====== CONTROL BAR ====== */
+    .control-bar {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin: 1rem 0;
+        padding: 1rem 1.5rem;
+        background: var(--sub-bg);
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+    }
+
+    .stats {
+        display: flex;
+        gap: 1.5rem;
+        font-weight: 500;
+        color: var(--text);
+    }
+
+    .compress-actions {
+        display: flex;
+        gap: 1rem;
+        align-items: center;
+        flex-wrap: wrap;
+    }
+
+    .level-group {
+        display: flex;
+        gap: 0.5rem;
+        background: var(--pill-bg);
+        padding: 0.3rem;
+        border-radius: var(--radius-pill);
+    }
+
+    .level-option {
+        padding: 0.3rem 0.8rem;
+        border-radius: var(--radius-pill);
+        cursor: pointer;
+        font-size: 0.85rem;
+        font-weight: 600;
+        transition: 0.2s;
+        background: transparent;
+        color: var(--text);
+        border: none;
+    }
+
+    .level-option.selected {
+        background: var(--primary);
+        color: white;
+        box-shadow: 0 4px 10px rgba(63, 106, 192, 0.3);
+    }
+
+    .level-option:hover:not(.selected) {
+        background: var(--sub-bg);
+    }
+
+    .progress-area {
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    .progress-bar {
+        height: 6px;
+        background: var(--border);
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    .progress-fill {
+        width: 0%;
+        height: 100%;
+        background: var(--primary);
+        transition: width 0.3s;
+    }
+
+    /* ====== PROMINENT RESULTS SECTION ====== */
+    .results-container {
+        margin-top: 2rem;
+        border-radius: var(--radius-md);
+        background: var(--card-bg);
+        border: 1px solid var(--border);
+        overflow: hidden;
+        animation: fadeInUp 0.4s ease-out;
+        box-shadow: var(--shadow);
+    }
+
+    .results-header {
+        background: var(--success-light);
+        padding: 1.2rem 1.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .results-header h3 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: var(--success);
+    }
+
+    .results-header h3 i {
+        font-size: 1.6rem;
+    }
+
+    .total-savings {
+        background: var(--badge-bg);
+        padding: 0.3rem 1rem;
+        border-radius: var(--radius-pill);
+        font-weight: 600;
+        font-size: 0.9rem;
+    }
+
+    .results-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+        gap: 1rem;
+        padding: 1.5rem;
+    }
+
+    .result-card {
+        background: var(--sub-bg);
+        border-radius: var(--radius-input);
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        border: 1px solid var(--border);
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .result-card:hover {
+        transform: translateY(-2px);
+        box-shadow: var(--shadow);
+    }
+
+    .result-icon {
+        font-size: 2rem;
+        color: var(--primary);
+    }
+
+    .result-info {
+        flex: 1;
+    }
+
+    .result-name {
+        font-weight: 600;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 180px;
+    }
+
+    .result-size {
+        font-size: 0.75rem;
+        margin-top: 0.2rem;
+        color: var(--text-muted);
+    }
+
+    .result-size span {
+        font-weight: 600;
+        color: var(--success);
+    }
+
+    .result-actions {
+        display: flex;
+        gap: 0.5rem;
+    }
+
+    .result-actions .btn-sm {
+        padding: 0.3rem 0.8rem;
+        font-size: 0.8rem;
+    }
+
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @media (max-width: 640px) {
+        body { padding: 1rem; }
+        .file-grid { grid-template-columns: 1fr; }
+        .control-bar { flex-direction: column; align-items: stretch; }
+        .compress-actions { justify-content: space-between; }
+        .results-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+<body>
+    <script src="../header.js"></script>
+<div class="container">
+    <div class="top-bar">
+        <div class="logo-area">
+            <h1><i class="fas fa-file-pdf"></i> PDF Compressor</h1>
+            <div class="trust-badge">
+                <span class="badge"><i class="fas fa-lock"></i> Local only</span>
+                <span class="badge"><i class="fas fa-bolt"></i> Fast</span>
+                <span class="badge"><i class="fas fa-user-secret"></i> Private</span>
+            </div>
+        </div>
+        <div class="quick-actions">
+            <button id="uploadBtn" class="btn btn-primary"><i class="fas fa-plus"></i> Upload</button>
+            <button id="clearAllBtn" class="btn btn-outline"><i class="fas fa-trash-alt"></i> Reset all</button>
+            <button id="undoBtn" class="btn btn-outline"><i class="fas fa-undo"></i> Undo</button>
+            <button id="themeToggle" class="btn btn-outline"><i class="fas fa-moon"></i> Dark</button>
+        </div>
+    </div>
+
+    <div id="dropzone" class="upload-zone">
+        <i class="fas fa-cloud-upload-alt"></i>
+        <p style="font-size: 1.2rem; font-weight: 500;">Drag & Drop PDFs here</p>
+        <small>or click to browse · Secure local compression</small>
+        <input type="file" id="fileInput" multiple accept="application/pdf" style="display: none;">
+    </div>
+
+    <!-- Control bar with compression level selector and compress button -->
+    <div class="control-bar">
+        <div class="stats">
+            <div><i class="fas fa-layer-group"></i> <span id="totalFiles">0</span> files</div>
+            <div><i class="fas fa-chart-line"></i> Est. savings: <span id="estSavings">—</span></div>
+        </div>
+        <div class="compress-actions">
+            <div class="level-group" id="levelGroup">
+                <span class="level-option" data-level="High Quality">🎨 High Quality</span>
+                <span class="level-option selected" data-level="Balanced">⚖️ Balanced</span>
+                <span class="level-option" data-level="Maximum">⚡ Maximum</span>
+            </div>
+            <button id="compressBtn" class="btn-primary btn" style="padding: 0.7rem 2rem; font-size: 1rem;"><i class="fas fa-compress-alt"></i> Compress Now</button>
+            <button id="batchZipBtn" class="btn-outline btn"><i class="fas fa-file-archive"></i> ZIP all</button>
+        </div>
+    </div>
+
+    <!-- Progress bar -->
+    <div class="progress-area" id="progressArea" style="display: none;">
+        <div class="progress-bar"><div class="progress-fill" id="compressProgress"></div></div>
+        <p id="progressStatus" style="font-size:0.8rem; margin-top:0.3rem;">Processing...</p>
+    </div>
+
+    <!-- File grid -->
+    <div id="fileGridContainer" class="file-grid"></div>
+
+    <!-- Results area - will be populated after compression -->
+    <div id="resultsArea" style="margin-top: 1rem;"></div>
+</div>
+
+<script>
+    // Global state
+    let filesData = [];      // { id, file, name, size, pageCount, thumbnail }
+    let undoStack = [];
+    let nextId = 1;
+    let sortableInstance = null;
+    let compressedResults = [];
+    let currentCompressionLevel = "Balanced";
+
+    // Compression presets
+    const compressionPresets = {
+        "High Quality": { scale: 0.95, quality: 0.9 },
+        "Balanced": { scale: 0.7, quality: 0.7 },
+        "Maximum": { scale: 0.5, quality: 0.5 }
+    };
+
+    // Helper: generate thumbnail using pdf.js
+    async function generateThumbnail(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const page = await pdf.getPage(1);
+        const viewport = page.getViewport({ scale: 0.4 });
+        const canvas = document.createElement('canvas');
+        canvas.width = viewport.width;
+        canvas.height = viewport.height;
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        return canvas.toDataURL();
+    }
+
+    async function getPageCount(file) {
+        const arrayBuffer = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        return pdf.numPages;
+    }
+
+    async function addFiles(files) {
+        for (let f of files) {
+            if (f.type !== 'application/pdf') continue;
+            const pageCount = await getPageCount(f);
+            const thumb = await generateThumbnail(f);
+            filesData.push({
+                id: nextId++,
+                file: f,
+                name: f.name,
+                size: f.size,
+                pageCount: pageCount,
+                thumbnail: thumb
+            });
+        }
+        saveUndoState();
+        renderGrid();
+        updateStats();
+    }
+
+    function saveUndoState() {
+        undoStack.push(JSON.parse(JSON.stringify(filesData.map(item => ({...item, file: item.file})))));
+        if (undoStack.length > 20) undoStack.shift();
+    }
+
+    function undoLast() {
+        if (undoStack.length === 0) return;
+        const last = undoStack.pop();
+        filesData = last.map(item => ({...item, file: item.file}));
+        renderGrid();
+        updateStats();
+    }
+
+    function clearAll() {
+        if (filesData.length === 0) return;
+        saveUndoState();
+        filesData = [];
+        renderGrid();
+        updateStats();
+    }
+
+    function removeFile(id) {
+        saveUndoState();
+        filesData = filesData.filter(f => f.id !== id);
+        renderGrid();
+        updateStats();
+    }
+
+    function updateStats() {
+        document.getElementById('totalFiles').innerText = filesData.length;
+        let totalOriginalSize = filesData.reduce((sum, f) => sum + f.size, 0);
+        if (totalOriginalSize === 0) {
+            document.getElementById('estSavings').innerText = '—';
+            return;
+        }
+        let factor = (currentCompressionLevel === "High Quality") ? 0.85 : (currentCompressionLevel === "Balanced") ? 0.6 : 0.4;
+        let estimated = totalOriginalSize * factor;
+        let savings = ((totalOriginalSize - estimated) / totalOriginalSize * 100).toFixed(0);
+        document.getElementById('estSavings').innerHTML = `~${savings}% smaller`;
+    }
+
+    // Render file grid
+    function renderGrid() {
+        const container = document.getElementById('fileGridContainer');
+        container.innerHTML = '';
+        for (let item of filesData) {
+            const card = document.createElement('div');
+            card.className = 'file-card';
+            card.setAttribute('data-id', item.id);
+            card.innerHTML = `
+                <div class="thumbnail-preview">
+                    <img class="thumb-canvas" src="${item.thumbnail}" alt="thumb">
+                </div>
+                <div class="card-details">
+                    <div class="filename" title="${item.name}">${item.name.length > 28 ? item.name.slice(0,25)+'...' : item.name}</div>
+                    <div class="file-meta"><span>📄 ${item.pageCount} pages</span><span>${(item.size/1024).toFixed(1)} KB</span></div>
+                    <div class="card-actions">
+                        <button class="icon-btn remove-btn" data-id="${item.id}" title="Remove"><i class="fas fa-trash"></i></button>
+                    </div>
+                </div>
+            `;
+            container.appendChild(card);
+        }
+        document.querySelectorAll('.remove-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.dataset.id);
+                removeFile(id);
+            });
+        });
+        if (sortableInstance) sortableInstance.destroy();
+        sortableInstance = new Sortable(container, {
+            animation: 300,
+            onEnd: (evt) => {
+                const newOrder = Array.from(container.children).map(c => parseInt(c.dataset.id));
+                filesData.sort((a,b) => newOrder.indexOf(a.id) - newOrder.indexOf(b.id));
+                saveUndoState();
+            }
+        });
+    }
+
+    // Compress a single file (full document)
+    async function compressFile(item, progressCallback) {
+        const preset = compressionPresets[currentCompressionLevel];
+        const scale = preset.scale;
+        const jpegQuality = preset.quality;
+
+        const arrayBuffer = await item.file.arrayBuffer();
+        const pdfDoc = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
+        const totalPages = pdfDoc.numPages;
+        const newPdf = await PDFLib.PDFDocument.create();
+
+        for (let idx = 0; idx < totalPages; idx++) {
+            const pageNum = idx + 1;
+            const page = await pdfDoc.getPage(pageNum);
+            const viewport = page.getViewport({ scale: scale });
+            const canvas = document.createElement('canvas');
+            canvas.width = viewport.width;
+            canvas.height = viewport.height;
+            const ctx = canvas.getContext('2d');
+            await page.render({ canvasContext: ctx, viewport }).promise;
+            const imageData = canvas.toDataURL('image/jpeg', jpegQuality);
+            const imgBytes = await fetch(imageData).then(res => res.arrayBuffer());
+            const img = await newPdf.embedJpg(imgBytes);
+            const { width, height } = img.scale(1);
+            const pageToAdd = newPdf.addPage([width, height]);
+            pageToAdd.drawImage(img, { x: 0, y: 0, width, height });
+            if (progressCallback) progressCallback(idx+1, totalPages);
+        }
+        const pdfBytes = await newPdf.save({ useObjectStreams: true });
+        return new Blob([pdfBytes], { type: 'application/pdf' });
+    }
+
+    // Compress all files
+    async function compressAll() {
+        if (filesData.length === 0) { alert("No files to compress."); return; }
+        const compressBtn = document.getElementById('compressBtn');
+        const originalText = compressBtn.innerHTML;
+        compressBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Compressing...';
+        document.getElementById('progressArea').style.display = 'block';
+        const progressFill = document.getElementById('compressProgress');
+        const statusP = document.getElementById('progressStatus');
+        compressedResults = [];
+        let completed = 0;
+        for (let i = 0; i < filesData.length; i++) {
+            const item = filesData[i];
+            statusP.innerText = `Processing ${item.name}...`;
+            try {
+                const compressedBlob = await compressFile(item, (current, total) => {
+                    const filePercent = (current / total) * 100;
+                    const overall = ((completed + (current/total)) / filesData.length) * 100;
+                    progressFill.style.width = overall + '%';
+                });
+                compressedResults.push({
+                    originalName: item.name.replace(/\.pdf$/i, '_compressed.pdf'),
+                    compressedBlob: compressedBlob,
+                    originalSize: item.size,
+                    compressedSize: compressedBlob.size
+                });
+            } catch (err) {
+                console.error(err);
+                statusP.innerText = `Error on ${item.name}`;
+            }
+            completed++;
+            const overallPercent = (completed / filesData.length) * 100;
+            progressFill.style.width = overallPercent + '%';
+        }
+        statusP.innerText = "Compression complete!";
+        compressBtn.innerHTML = originalText;
+        displayResults();
+        setTimeout(() => {
+            document.getElementById('progressArea').style.display = 'none';
+            progressFill.style.width = '0%';
+        }, 2000);
+    }
+
+    // PROMINENT RESULTS DISPLAY
+    function displayResults() {
+        if (compressedResults.length === 0) return;
+
+        // Calculate total savings
+        let totalOriginal = compressedResults.reduce((sum, r) => sum + r.originalSize, 0);
+        let totalCompressed = compressedResults.reduce((sum, r) => sum + r.compressedSize, 0);
+        let totalSavedPercent = ((totalOriginal - totalCompressed) / totalOriginal * 100).toFixed(1);
+        let totalSavedKB = ((totalOriginal - totalCompressed) / 1024).toFixed(1);
+
+        const resultsDiv = document.getElementById('resultsArea');
+        resultsDiv.innerHTML = `
+            <div class="results-container">
+                <div class="results-header">
+                    <h3><i class="fas fa-check-circle"></i> Compression Complete!</h3>
+                    <div class="total-savings">
+                        <i class="fas fa-chart-line"></i> Total: ${(totalOriginal/1024).toFixed(1)}KB → ${(totalCompressed/1024).toFixed(1)}KB 
+                        <strong style="color: var(--success);">(-${totalSavedPercent}%)</strong>
+                    </div>
+                </div>
+                <div class="results-grid" id="resultsGrid"></div>
+                <div style="padding: 0 1.5rem 1.5rem 1.5rem; text-align: center;">
+                    <button id="downloadAllZipBtn" class="btn btn-success"><i class="fas fa-download"></i> Download All as ZIP</button>
+                </div>
+            </div>
+        `;
+
+        const grid = document.getElementById('resultsGrid');
+        for (let res of compressedResults) {
+            const savedPercent = ((res.originalSize - res.compressedSize) / res.originalSize * 100).toFixed(1);
+            const url = URL.createObjectURL(res.compressedBlob);
+            grid.innerHTML += `
+                <div class="result-card">
+                    <div class="result-icon"><i class="fas fa-file-pdf"></i></div>
+                    <div class="result-info">
+                        <div class="result-name" title="${res.originalName}">${res.originalName}</div>
+                        <div class="result-size">
+                            ${(res.originalSize/1024).toFixed(1)} KB → 
+                            <span>${(res.compressedSize/1024).toFixed(1)} KB</span> 
+                            (-${savedPercent}%)
+                        </div>
+                    </div>
+                    <div class="result-actions">
+                        <a href="${url}" download="${res.originalName}" class="btn btn-primary btn-sm" style="padding:0.3rem 0.8rem; font-size:0.8rem;"><i class="fas fa-download"></i></a>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Re-attach ZIP button event
+        document.getElementById('downloadAllZipBtn').addEventListener('click', downloadAllAsZip);
+    }
+
+    async function downloadAllAsZip() {
+        if (compressedResults.length === 0) { alert("No compressed files yet. Run compression first."); return; }
+        const zip = new JSZip();
+        for (let res of compressedResults) {
+            zip.file(res.originalName, res.compressedBlob);
+        }
+        const zipBlob = await zip.generateAsync({ type: "blob" });
+        const link = document.createElement('a');
+        link.href = URL.createObjectURL(zipBlob);
+        link.download = "compressed_pdfs.zip";
+        link.click();
+        URL.revokeObjectURL(link.href);
+    }
+
+    // Compression level selector UI
+    function initLevelSelector() {
+        const options = document.querySelectorAll('.level-option');
+        options.forEach(opt => {
+            opt.addEventListener('click', () => {
+                options.forEach(o => o.classList.remove('selected'));
+                opt.classList.add('selected');
+                currentCompressionLevel = opt.dataset.level;
+                updateStats();
+            });
+        });
+    }
+
+    // Event binding
+    document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+    document.getElementById('fileInput').addEventListener('change', (e) => addFiles(Array.from(e.target.files)));
+    document.getElementById('clearAllBtn').addEventListener('click', clearAll);
+    document.getElementById('undoBtn').addEventListener('click', undoLast);
+    document.getElementById('compressBtn').addEventListener('click', compressAll);
+    document.getElementById('batchZipBtn').addEventListener('click', downloadAllAsZip);
+
+    // Dark mode
+    const themeToggle = document.getElementById('themeToggle');
+    if(localStorage.getItem('darkMode') === 'true') document.body.classList.add('dark');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('darkMode', document.body.classList.contains('dark'));
+        themeToggle.innerHTML = document.body.classList.contains('dark') ? '<i class="fas fa-sun"></i> Light' : '<i class="fas fa-moon"></i> Dark';
+    });
+
+    // Drag & drop
+    const dropzone = document.getElementById('dropzone');
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('drag-over'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-over'));
+    dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('drag-over'); const files = Array.from(e.dataTransfer.files).filter(f=>f.type==='application/pdf'); addFiles(files); });
+    dropzone.addEventListener('click', () => document.getElementById('fileInput').click());
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+        if(e.ctrlKey && e.key === 'u') { e.preventDefault(); document.getElementById('fileInput').click(); }
+        if(e.ctrlKey && e.key === 'c') { e.preventDefault(); compressAll(); }
+    });
+
+    initLevelSelector();
+    updateStats();
+    renderGrid();
+</script>
+<!-- ========== FREE PDF COMPRESSOR CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --pdfcomp-bg: #f0f4fa;
+        --pdfcomp-card-bg: #ffffff;
+        --pdfcomp-text: #1f3a6b;
+        --pdfcomp-text-secondary: #475569;
+        --pdfcomp-primary: #3f6ac0;
+        --pdfcomp-primary-dark: #2b4d9e;
+        --pdfcomp-border: #d0def5;
+        --pdfcomp-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --pdfcomp-radius: 1.2rem;
+        --pdfcomp-radius-lg: 1.8rem;
+        --pdfcomp-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .pdfcomp-content-section {
+        font-family: var(--pdfcomp-font);
+        background: var(--pdfcomp-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .pdfcomp-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--pdfcomp-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--pdfcomp-shadow);
+        border: 1px solid var(--pdfcomp-border);
+        color: var(--pdfcomp-text);
+        line-height: 1.7;
+    }
+
+    .pdfcomp-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--pdfcomp-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .pdfcomp-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .pdfcomp-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .pdfcomp-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--pdfcomp-text);
+        border-left: 5px solid var(--pdfcomp-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .pdfcomp-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--pdfcomp-primary-dark);
+    }
+    .pdfcomp-content-section .content-card p {
+        color: var(--pdfcomp-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .pdfcomp-content-section .content-card ul,
+    .pdfcomp-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--pdfcomp-text-secondary);
+    }
+    .pdfcomp-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .pdfcomp-content-section .content-card strong {
+        color: var(--pdfcomp-text);
+        font-weight: 600;
+    }
+
+    .pdfcomp-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .pdfcomp-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--pdfcomp-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .pdfcomp-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .pdfcomp-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .pdfcomp-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .pdfcomp-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--pdfcomp-border);
+        border-radius: var(--pdfcomp-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .pdfcomp-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .pdfcomp-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--pdfcomp-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .pdfcomp-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .pdfcomp-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--pdfcomp-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .pdfcomp-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--pdfcomp-primary);
+        color: white;
+    }
+    .pdfcomp-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--pdfcomp-border);
+        color: var(--pdfcomp-text-secondary);
+        font-size: 0.96rem;
+    }
+    .pdfcomp-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .pdfcomp-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--pdfcomp-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--pdfcomp-border);
+        text-align: center;
+    }
+    .pdfcomp-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .pdfcomp-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .pdfcomp-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .pdfcomp-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="pdfcomp-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📑 Free PDF Compressor</h2>
+            <p>Reduce PDF file sizes instantly without losing quality – perfect for email, uploads, and storage.</p>
+        </div>
+
+        <p>In today's fast-moving digital world, sharing documents quickly and efficiently is more important than ever. Large PDF files can slow down uploads, create email issues, and consume unnecessary storage space. The <strong>Free PDF Compressor</strong> from OrkaTool solves this problem by helping you reduce file size without compromising essential quality.</p>
+        <p>Whether you want to <strong>compress PDF online</strong>, optimize documents for email, or simply <strong>make PDF smaller online</strong>, this tool provides a fast, secure, and beginner-friendly solution for everyone.</p>
+
+        <h2>What Is a Free PDF Compressor?</h2>
+        <p>A <strong>Free PDF Compressor</strong> is an online tool designed to reduce the size of PDF files while maintaining a balance between quality and usability. It works by optimizing images, removing unnecessary data, and restructuring content inside the file.</p>
+        <p>A modern <strong>PDF compressor</strong> is widely used because PDF files are often large, especially when they contain images, scanned pages, or detailed graphics. By using an <strong>online PDF compressor</strong>, users can easily share files across platforms without size restrictions.</p>
+        <p>Common uses include:</p>
+        <ul>
+            <li>Sending documents via email</li>
+            <li>Uploading files to websites and job portals</li>
+            <li>Sharing reports with clients or colleagues</li>
+            <li>Storing files efficiently in cloud storage</li>
+            <li>Reducing load time for web-based documents</li>
+        </ul>
+        <p>With OrkaTool, you can <strong>reduce PDF size</strong> in seconds without installing any software.</p>
+
+        <h2>How to Use the Free PDF Compressor</h2>
+        <p>The OrkaTool <strong>PDF file compressor tool</strong> is designed for simplicity and speed. Anyone can use it without technical knowledge.</p>
+        <ol>
+            <li>Upload your PDF file from your device.</li>
+            <li>Select a compression level (low, medium, or high).</li>
+            <li>Click the compress button to start processing.</li>
+            <li>Wait a few seconds while the tool optimizes your file.</li>
+            <li>Download your newly compressed PDF instantly.</li>
+        </ol>
+        <p>This simple process helps you <strong>compress PDF free</strong> without losing important document quality.</p>
+
+        <h2>Why Compress PDF Files?</h2>
+        <p>Compressing PDFs is essential for improving efficiency and usability in both personal and professional workflows.</p>
+        <ul>
+            <li><strong>Reduce File Size</strong> – Large PDFs take up storage space. Compression helps free up memory.</li>
+            <li><strong>Faster File Sharing</strong> – Smaller files upload and download faster, saving time.</li>
+            <li><strong>Easy Email Attachments</strong> – Many email services have size limits. Compression helps meet those limits easily.</li>
+            <li><strong>Save Storage Space</strong> – Optimized PDFs reduce cloud and device storage usage.</li>
+            <li><strong>Better Website Performance</strong> – Smaller PDFs load faster when used on websites.</li>
+            <li><strong>Improved Upload Speed</strong> – Compressed files upload quickly on forms and portals.</li>
+            <li><strong>Better Compatibility</strong> – Many platforms require optimized file sizes for smooth processing.</li>
+        </ul>
+
+        <h2>Features of Our Free PDF Compressor</h2>
+        <p>The OrkaTool <strong>online PDF compressor</strong> is built for performance, security, and simplicity.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ No installation required</li>
+            <li>✅ Fully browser-based tool</li>
+            <li>✅ Fast compression speed</li>
+            <li>✅ High-quality output results</li>
+            <li>✅ Multiple compression levels available</li>
+            <li>✅ Secure file processing</li>
+            <li>✅ Works on all devices (mobile, tablet, desktop)</li>
+            <li>✅ Supports large PDF files</li>
+            <li>✅ Privacy-focused (files are not stored)</li>
+            <li>✅ Simple and user-friendly interface</li>
+            <li>✅ Ideal for personal and professional use</li>
+        </ul>
+
+        <h2>PDF Compression Levels Explained</h2>
+        <p>Different situations require different levels of compression. The OrkaTool <strong>PDF size reducer</strong> offers flexible options:</p>
+
+        <h3>Low Compression</h3>
+        <ul>
+            <li>Maintains high quality</li>
+            <li>Slight reduction in file size</li>
+            <li>Best for professional documents and printing</li>
+        </ul>
+
+        <h3>Medium Compression</h3>
+        <ul>
+            <li>Balanced quality and size</li>
+            <li>Ideal for most everyday use cases</li>
+            <li>Recommended for emails and sharing</li>
+        </ul>
+
+        <h3>High Compression</h3>
+        <ul>
+            <li>Maximum file size reduction</li>
+            <li>Slight quality loss may occur</li>
+            <li>Best for storage or fast uploads</li>
+        </ul>
+
+        <p>Choosing the right level ensures you get the perfect balance between quality and file size.</p>
+
+        <h2>When Should You Compress a PDF?</h2>
+        <p>There are many practical situations where a <strong>compress PDF online</strong> tool becomes essential:</p>
+        <ul>
+            <li>Sending email attachments with size limits</li>
+            <li>Uploading documents to job portals</li>
+            <li>Submitting academic assignments</li>
+            <li>Filling online application forms</li>
+            <li>Sharing files on WhatsApp or social media</li>
+            <li>Saving space in cloud storage (Google Drive, etc.)</li>
+            <li>Uploading documents to websites or CRMs</li>
+        </ul>
+        <p>Whenever file size becomes a limitation, compression is the best solution.</p>
+
+        <h2>Benefits of Using a PDF Compressor</h2>
+        <p>Using a <strong>PDF size reducer</strong> provides multiple advantages:</p>
+        <ul>
+            <li>Faster uploads and downloads</li>
+            <li>Professional document handling</li>
+            <li>Reduced bandwidth usage</li>
+            <li>Improved file sharing experience</li>
+            <li>Efficient digital storage management</li>
+            <li>Better compatibility across platforms</li>
+            <li>Smoother workflow in professional environments</li>
+        </ul>
+        <p>A compressed PDF is easier to manage and distribute without technical issues.</p>
+
+        <h2>Best Practices for PDF Compression</h2>
+        <p>To get the best results from any <strong>compress PDF free</strong> tool, follow these simple practices:</p>
+        <ul>
+            <li>Always keep a backup of the original file</li>
+            <li>Choose compression level based on document purpose</li>
+            <li>Avoid over-compressing important or official documents</li>
+            <li>Remove unnecessary images or pages before compression</li>
+            <li>Review the final file after compression</li>
+            <li>Use medium compression for general use cases</li>
+        </ul>
+        <p>These steps help maintain both quality and usability.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools can produce poor results if used incorrectly.</p>
+        <ul>
+            <li>Using high compression for critical documents</li>
+            <li>Uploading already low-quality PDFs</li>
+            <li>Ignoring file purpose before compression</li>
+            <li>Compressing scanned files too aggressively</li>
+            <li>Not checking final output quality</li>
+            <li>Repeatedly compressing the same file multiple times</li>
+        </ul>
+        <p>Avoiding these mistakes ensures professional and clean results.</p>
+
+        <h2>Who Can Use a Free PDF Compressor?</h2>
+        <p>The OrkaTool <strong>PDF compressor</strong> is useful for almost everyone:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments, notes, and academic submissions.</li>
+            <li><strong>Teachers</strong> – For distributing educational materials efficiently.</li>
+            <li><strong>Freelancers</strong> – For sending client documents and proposals.</li>
+            <li><strong>Designers</strong> – For sharing portfolios and project files.</li>
+            <li><strong>Developers</strong> – For documentation and technical reports.</li>
+            <li><strong>Office Workers</strong> – For daily reports, invoices, and presentations.</li>
+            <li><strong>Businesses</strong> – For contracts, brochures, and official communication.</li>
+            <li><strong>Content Creators</strong> – For digital media kits and collaborations.</li>
+            <li><strong>Legal Professionals</strong> – For case files and official paperwork.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free PDF Compressor? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that reduces the size of PDF files while maintaining usable quality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool PDF compressor is completely free to use.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Does compressing a PDF reduce quality? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It may slightly reduce quality depending on the compression level, but good tools maintain readability.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Can I compress large PDF files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, most large PDFs can be optimized using this tool.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it safe to compress PDFs online? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, secure browser-based tools process files safely without storing them.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the tool works on smartphones, tablets, and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. How much can I reduce PDF size? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Depending on content, files can often be reduced significantly without major quality loss.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. Does it support scanned PDFs? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, scanned documents can also be compressed effectively.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Do you store my files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any uploaded files.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. What is the best compression level? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Medium compression is recommended for most users as it balances quality and size.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Make your PDFs lighter and faster</h2>
+            <p>Managing file size is essential in today's digital workflow. With OrkaTool's <strong>Free PDF Compressor</strong>, you can <strong>compress PDF online</strong>, reduce file size, and maintain quality in just a few clicks. Use it today for smooth, lightweight, and professional document handling.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.pdfcomp-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE PDF COMPRESSOR CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

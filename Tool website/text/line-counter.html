@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free Line Counter | Count Text Lines Online | OrkaTool</title>
+
+<meta name="description" content="Count lines in text instantly with OrkaTool's free Line Counter. Analyze line length, detect duplicates, filter empty lines, and view detailed text statistics online.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/text/line-counter">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free Line Counter | OrkaTool">
+<meta property="og:description" content="Count text lines, analyze line length, and detect duplicate lines online for free.">
+<meta property="og:url" content="https://orkatool.com/text/line-counter">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Line Counter | OrkaTool">
+<meta name="twitter:description" content="Count and analyze text lines online quickly and accurately with OrkaTool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "Line Counter",
+  "url": "https://orkatool.com/text/line-counter",
+  "description": "Count text lines, analyze line lengths, and detect duplicate lines online for free.",
+  "applicationCategory": "UtilityApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    body {
+      background: #f0f4fa;
+      color: #1f3a6b;
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+      min-height: 100vh;
+    }
+
+    body.dark {
+      background: #0a0e1a;
+      color: #deeaff;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* dark mode toggle — exactly like resizer */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #eef2f6;
+      padding: 0.4rem;
+      border-radius: 3rem;
+    }
+
+    body.dark .mode-toggle {
+      background: #2d3648;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: #2c3e5a;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    body.dark .mode-btn {
+      color: #b5c8e0;
+    }
+
+    .mode-btn.active {
+      background: #3f6ac0;
+      color: white;
+    }
+
+    /* other header icon buttons */
+    .icon-btn {
+      background: white;
+      border: 2px solid #3f6ac0;
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+    }
+
+    body.dark .icon-btn {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .icon-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    body.dark .icon-btn:hover {
+      background: #3f6ac0;
+      border-color: #3f6ac0;
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: #eef2f6;
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid #d0def5;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+      transition: background 0.3s, border-color 0.3s;
+    }
+
+    body.dark .top-toolbar {
+      background: #2d3648;
+      border-color: #4c6390;
+    }
+
+    .tool-btn {
+      background: white;
+      border: 2px solid #d0def5;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #1f3a6b;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    body.dark .tool-btn {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: #3f6ac0;
+    }
+
+    .tool-btn:hover {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* left column (input) */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .editor-card {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      overflow: hidden;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .editor-card {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    .CodeMirror {
+      height: 350px;
+      font-size: 15px;
+      background: transparent;
+      color: inherit;
+    }
+
+    /* right column (analysis) */
+    .right-col {
+      background: white;
+      border-radius: 2.5rem;
+      border: 1px solid #d0def5;
+      padding: 1.5rem;
+      box-shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      max-height: 900px;
+      overflow-y: auto;
+      transition: background 0.3s, border-color 0.3s, box-shadow 0.3s;
+    }
+
+    body.dark .right-col {
+      background: #1b2333;
+      border-color: #4c6390;
+      box-shadow: 0 30px 60px -15px #04070f;
+    }
+
+    /* stats cards */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      border: 1px solid #d0def5;
+      text-align: center;
+    }
+
+    body.dark .stat-card {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #3f6ac0;
+      line-height: 1.2;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: #5e729e;
+    }
+
+    body.dark .stat-label {
+      color: #b6caf0;
+    }
+
+    /* length analysis */
+    .length-row {
+      display: flex;
+      justify-content: space-between;
+      background: #f5f9ff;
+      border-radius: 1.5rem;
+      padding: 0.8rem;
+      margin: 0.5rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .length-row {
+      background: #1f2b40;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    /* filter options */
+    .filter-group {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1.2rem;
+      margin: 1.5rem 0;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .filter-group {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .filter-title {
+      font-weight: 600;
+      margin-bottom: 0.8rem;
+      color: #3f6ac0;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .filter-chip {
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 3rem;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: #1f3a6b;
+      font-weight: 600;
+    }
+
+    body.dark .filter-chip {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .filter-chip.active {
+      background: #3f6ac0;
+      color: white;
+      border-color: #3f6ac0;
+    }
+
+    .filter-chip:hover {
+      background: #eef2f6;
+    }
+
+    body.dark .filter-chip:hover {
+      background: #2d3648;
+    }
+
+    .filter-chip.active:hover {
+      background: #3f6ac0;
+    }
+
+    /* output area (filtered/processed lines) */
+    .output-area {
+      background: #f5f9ff;
+      border-radius: 2rem;
+      padding: 1rem;
+      margin: 1.5rem 0;
+      border: 1px solid #d0def5;
+    }
+
+    body.dark .output-area {
+      background: #1f2b40;
+      border-color: #4c6390;
+    }
+
+    .output-text {
+      width: 100%;
+      min-height: 150px;
+      background: white;
+      border: 2px solid #d0def5;
+      border-radius: 1rem;
+      padding: 0.8rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: #1f3a6b;
+      resize: vertical;
+      outline: none;
+    }
+
+    body.dark .output-text {
+      background: #253247;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .output-text:focus {
+      border-color: #3f6ac0;
+      box-shadow: 0 0 0 3px rgba(63, 106, 192, 0.15);
+    }
+
+    /* action buttons */
+    .action-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+    }
+
+    .btn {
+      background: #3f6ac0;
+      color: white;
+      border: none;
+      padding: 0.7rem 1.3rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .btn.secondary {
+      background: white;
+      color: #1f3a6b;
+      border: 2px solid #3f6ac0;
+      box-shadow: none;
+    }
+
+    body.dark .btn.secondary {
+      background: #253247;
+      border-color: #6f95e5;
+      color: #deeaff;
+    }
+
+    .btn.secondary:hover {
+      background: #eef2f6;
+      color: #1f3a6b;
+    }
+
+    body.dark .btn.secondary:hover {
+      background: #2d3648;
+      color: #deeaff;
+    }
+
+    .btn:hover {
+      background: #2b4d9e;
+      transform: scale(1.02);
+    }
+
+    /* highlight classes for CodeMirror */
+    .highlight-long {
+      background: #fee9e7 !important;
+    }
+
+    body.dark .highlight-long {
+      background: #7f1d1d !important;
+    }
+
+    .highlight-short {
+      background: #d1fae5 !important;
+    }
+
+    body.dark .highlight-short {
+      background: #14532d !important;
+    }
+
+    /* footer */
+    .seo-block {
+      background: white;
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid #d0def5;
+      color: #1f3a6b;
+    }
+
+    body.dark .seo-block {
+      background: #1b2333;
+      border-color: #4c6390;
+      color: #deeaff;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .top-toolbar {
+        padding: 0.8rem;
+      }
+      .tool-btn {
+        padding: 0.5rem 0.8rem;
+        font-size: 0.9rem;
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-ruler"></i> Smart Line Counter</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="findBtn"><i class="fa-solid fa-search"></i> Find</button>
+    <button class="tool-btn" id="replaceBtn"><i class="fa-solid fa-pen-to-square"></i> Replace</button>
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-solid fa-copy"></i> Copy</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-solid fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+    <button class="tool-btn" id="undoBtn"><i class="fa-solid fa-rotate-left"></i> Undo</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- left: input -->
+    <div class="left-col">
+      <div class="editor-card">
+        <textarea id="codeMirrorArea" placeholder="Enter your text here..."></textarea>
+      </div>
+      <div class="stats-grid" id="liveStats">
+        <div class="stat-card"><span class="stat-value" id="totalLines">0</span><div class="stat-label">Total Lines</div></div>
+        <div class="stat-card"><span class="stat-value" id="nonEmptyLines">0</span><div class="stat-label">Non‑Empty</div></div>
+        <div class="stat-card"><span class="stat-value" id="emptyLines">0</span><div class="stat-label">Empty</div></div>
+        <div class="stat-card"><span class="stat-value" id="uniqueLines">0</span><div class="stat-label">Unique (non‑empty)</div></div>
+        <div class="stat-card"><span class="stat-value" id="duplicateLines">0</span><div class="stat-label">Duplicates (non‑empty)</div></div>
+        <div class="stat-card"><span class="stat-value" id="codeLines">0</span><div class="stat-label">Code</div></div>
+        <div class="stat-card"><span class="stat-value" id="commentLines">0</span><div class="stat-label">Comments</div></div>
+      </div>
+    </div>
+
+    <!-- right: analysis -->
+    <div class="right-col">
+      <h3 style="margin-bottom:1rem;">📊 Line Analysis</h3>
+
+      <!-- length analyzer -->
+      <div class="filter-group">
+        <div class="filter-title"><i class="fa-solid fa-ruler-combined"></i> Line Length</div>
+        <div class="length-row"><span>Shortest:</span> <strong id="shortestLen">0</strong></div>
+        <div class="length-row"><span>Longest:</span> <strong id="longestLen">0</strong></div>
+        <div class="length-row"><span>Average:</span> <strong id="avgLen">0</strong></div>
+      </div>
+
+      <!-- filter options -->
+      <div class="filter-group">
+        <div class="filter-title"><i class="fa-solid fa-filter"></i> Show Only</div>
+        <div class="filter-options">
+          <span class="filter-chip" data-filter="all">All</span>
+          <span class="filter-chip" data-filter="empty">Empty</span>
+          <span class="filter-chip" data-filter="nonempty">Non‑Empty</span>
+          <span class="filter-chip" data-filter="duplicate">Duplicates (non‑empty)</span>
+          <span class="filter-chip" data-filter="long">Long (>80 chars)</span>
+          <span class="filter-chip" data-filter="short">Short (<20 chars)</span>
+        </div>
+      </div>
+
+      <!-- filtered output -->
+      <div class="output-area">
+        <div style="display:flex; justify-content:space-between; margin-bottom:0.5rem;">
+          <span><i class="fa-regular fa-file-lines"></i> Filtered Lines</span>
+          <span class="filter-chip" id="copyFiltered" style="padding:0.3rem 0.8rem;"><i class="fa-regular fa-copy"></i> Copy</span>
+        </div>
+        <textarea id="filteredOutput" class="output-text" readonly placeholder="Filtered lines will appear here..."></textarea>
+      </div>
+
+      <!-- action buttons -->
+      <div class="action-buttons">
+        <button class="btn secondary" id="removeEmptyBtn"><i class="fa-solid fa-eraser"></i> Remove Empty</button>
+        <button class="btn secondary" id="trimSpacesBtn"><i class="fa-solid fa-scissors"></i> Trim Spaces</button>
+        <button class="btn secondary" id="removeExtraSpacesBtn"><i class="fa-solid fa-compress"></i> Collapse Spaces</button>
+        <button class="btn secondary" id="numberLinesBtn"><i class="fa-solid fa-list-ol"></i> Number Lines</button>
+        <button class="btn secondary" id="highlightLongBtn"><i class="fa-solid fa-highlighter"></i> Highlight Long</button>
+        <button class="btn secondary" id="highlightShortBtn"><i class="fa-solid fa-highlighter"></i> Highlight Short</button>
+        <button class="btn secondary" id="clearHighlightsBtn"><i class="fa-regular fa-trash-can"></i> Clear Highlights</button>
+        <button class="btn secondary" id="sortAZBtn"><i class="fa-solid fa-arrow-down-a-z"></i> Sort A‑Z</button>
+        <button class="btn secondary" id="sortZABtn"><i class="fa-solid fa-arrow-up-z-a"></i> Sort Z‑A</button>
+        <button class="btn secondary" id="exportTxtBtn"><i class="fa-solid fa-download"></i> Export TXT</button>
+        <button class="btn secondary" id="exportCsvBtn"><i class="fa-solid fa-file-csv"></i> Export CSV</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+</div>
+
+<!-- CodeMirror and scripts -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/mode/css/css.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/search.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/search/searchcursor.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/addon/dialog/dialog.min.js"></script>
+<script>
+(function() {
+  // ---- CodeMirror editor ----
+  const editor = CodeMirror.fromTextArea(document.getElementById('codeMirrorArea'), {
+    mode: 'text/plain',
+    lineNumbers: true,
+    theme: 'material-darker',
+    lineWrapping: true,
+    extraKeys: {
+      'Ctrl-F': 'find', 'Cmd-F': 'find',
+      'Ctrl-H': 'replace', 'Cmd-H': 'replace'
+    }
+  });
+  editor.setValue(''); // start blank
+
+  // ---- Undo stack ----
+  let undoStack = [];
+  let ignoreNextChange = false;
+
+  function pushUndo() {
+    undoStack.push(editor.getValue());
+    if (undoStack.length > 30) undoStack.shift();
+  }
+
+  function undo() {
+    if (undoStack.length > 0) {
+      const previous = undoStack.pop();
+      ignoreNextChange = true;
+      editor.setValue(previous);
+      ignoreNextChange = false;
+      updateAll();
+    } else {
+      alert('Nothing to undo');
+    }
+  }
+
+  // ---- Helper functions ----
+  function getText() { return editor.getValue(); }
+  function setText(t) { editor.setValue(t); }
+
+  // ---- Statistics ----
+  function analyzeLines() {
+    const text = getText();
+    const lines = text.split('\n');
+    const total = lines.length;
+    const nonEmpty = lines.filter(l => l.trim() !== '').length;
+    const empty = total - nonEmpty;
+
+    // Unique and duplicate among non‑empty lines only
+    const nonEmptyLines = lines.filter(l => l.trim() !== '');
+    const uniqueNonEmpty = new Set(nonEmptyLines).size;
+    const duplicateNonEmpty = nonEmptyLines.length - uniqueNonEmpty;
+
+    // Code/comment detection (very simple)
+    let codeLines = 0, commentLines = 0;
+    lines.forEach(l => {
+      const trimmed = l.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('/*') || trimmed.startsWith('*')) {
+        commentLines++;
+      } else if (trimmed !== '') {
+        codeLines++;
+      }
+    });
+
+    // Lengths (all lines, including empty)
+    const lengths = lines.map(l => l.length);
+    const shortest = lengths.length ? Math.min(...lengths) : 0;
+    const longest = lengths.length ? Math.max(...lengths) : 0;
+    const avg = lengths.length ? (lengths.reduce((a,b) => a+b, 0) / lengths.length).toFixed(1) : 0;
+
+    // Update DOM
+    document.getElementById('totalLines').innerText = total;
+    document.getElementById('nonEmptyLines').innerText = nonEmpty;
+    document.getElementById('emptyLines').innerText = empty;
+    document.getElementById('uniqueLines').innerText = uniqueNonEmpty;
+    document.getElementById('duplicateLines').innerText = duplicateNonEmpty;
+    document.getElementById('codeLines').innerText = codeLines;
+    document.getElementById('commentLines').innerText = commentLines;
+    document.getElementById('shortestLen').innerText = shortest;
+    document.getElementById('longestLen').innerText = longest;
+    document.getElementById('avgLen').innerText = avg;
+
+    return lines;
+  }
+
+  // ---- Highlighting ----
+  function clearHighlights() {
+    editor.getAllMarks().forEach(m => m.clear());
+  }
+
+  function highlightLongLines(threshold = 80) {
+    clearHighlights();
+    const lines = getText().split('\n');
+    lines.forEach((line, idx) => {
+      if (line.length > threshold) {
+        editor.markText({line: idx, ch: 0}, {line: idx, ch: line.length}, {className: 'highlight-long'});
+      }
+    });
+  }
+
+  function highlightShortLines(threshold = 20) {
+    clearHighlights();
+    const lines = getText().split('\n');
+    lines.forEach((line, idx) => {
+      if (line.length < threshold && line.trim() !== '') {
+        editor.markText({line: idx, ch: 0}, {line: idx, ch: line.length}, {className: 'highlight-short'});
+      }
+    });
+  }
+
+  // ---- Filtering ----
+  let currentFilter = 'all';
+
+  function applyFilter() {
+    const lines = getText().split('\n');
+    let filtered = [];
+    switch (currentFilter) {
+      case 'empty':
+        filtered = lines.filter(l => l.trim() === '');
+        break;
+      case 'nonempty':
+        filtered = lines.filter(l => l.trim() !== '');
+        break;
+      case 'duplicate':
+        // Only consider non‑empty lines
+        const nonEmpty = lines.filter(l => l.trim() !== '');
+        const counts = {};
+        nonEmpty.forEach(l => counts[l] = (counts[l] || 0) + 1);
+        filtered = nonEmpty.filter(l => counts[l] > 1);
+        break;
+      case 'long':
+        filtered = lines.filter(l => l.length > 80);
+        break;
+      case 'short':
+        filtered = lines.filter(l => l.length < 20 && l.trim() !== '');
+        break;
+      default:
+        filtered = lines;
+    }
+    document.getElementById('filteredOutput').value = filtered.join('\n');
+  }
+
+  // ---- Tool actions ----
+  function removeEmptyLines() {
+    pushUndo();
+    const lines = getText().split('\n');
+    const filtered = lines.filter(l => l.trim() !== '');
+    setText(filtered.join('\n'));
+  }
+
+  function trimSpaces() {
+    pushUndo();
+    const lines = getText().split('\n');
+    const trimmed = lines.map(l => l.trim());
+    setText(trimmed.join('\n'));
+  }
+
+  function removeExtraSpaces() {
+    pushUndo();
+    const lines = getText().split('\n');
+    const collapsed = lines.map(l => l.replace(/\s+/g, ' '));
+    setText(collapsed.join('\n'));
+  }
+
+  function numberLines(start = 1) {
+    pushUndo();
+    const lines = getText().split('\n');
+    // Remove existing numbers if any (simple: remove leading digits and dot)
+    const cleaned = lines.map(l => l.replace(/^\d+\.\s*/, ''));
+    const numbered = cleaned.map((l, i) => `${start + i}. ${l}`);
+    setText(numbered.join('\n'));
+  }
+
+  function sortAZ() {
+    pushUndo();
+    const lines = getText().split('\n');
+    lines.sort((a, b) => a.localeCompare(b, undefined, {sensitivity: 'base'}));
+    setText(lines.join('\n'));
+  }
+
+  function sortZA() {
+    pushUndo();
+    const lines = getText().split('\n');
+    lines.sort((a, b) => b.localeCompare(a, undefined, {sensitivity: 'base'}));
+    setText(lines.join('\n'));
+  }
+
+  // ---- Export ----
+  function exportTxt(content) {
+    const blob = new Blob([content], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lines.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportCsv(content) {
+    // Simple CSV: each line as a row
+    const csv = content.split('\n').map(l => `"${l.replace(/"/g, '""')}"`).join('\n');
+    const blob = new Blob([csv], {type: 'text/csv'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'lines.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  // ---- Event listeners ----
+  editor.on('change', () => {
+    if (!ignoreNextChange) {
+      analyzeLines();
+      applyFilter();
+    }
+  });
+
+  // Filter chips
+  document.querySelectorAll('.filter-chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      currentFilter = chip.dataset.filter;
+      applyFilter();
+    });
+  });
+
+  // Copy filtered output
+  document.getElementById('copyFiltered').addEventListener('click', () => {
+    const output = document.getElementById('filteredOutput').value;
+    navigator.clipboard.writeText(output).then(() => alert('Filtered lines copied!'));
+  });
+
+  // Tool buttons
+  document.getElementById('removeEmptyBtn').addEventListener('click', removeEmptyLines);
+  document.getElementById('trimSpacesBtn').addEventListener('click', trimSpaces);
+  document.getElementById('removeExtraSpacesBtn').addEventListener('click', removeExtraSpaces);
+  document.getElementById('numberLinesBtn').addEventListener('click', () => numberLines(1));
+  document.getElementById('highlightLongBtn').addEventListener('click', () => highlightLongLines(80));
+  document.getElementById('highlightShortBtn').addEventListener('click', () => highlightShortLines(20));
+  document.getElementById('clearHighlightsBtn').addEventListener('click', clearHighlights);
+  document.getElementById('sortAZBtn').addEventListener('click', sortAZ);
+  document.getElementById('sortZABtn').addEventListener('click', sortZA);
+  document.getElementById('exportTxtBtn').addEventListener('click', () => exportTxt(getText()));
+  document.getElementById('exportCsvBtn').addEventListener('click', () => exportCsv(getText()));
+
+  // Top toolbar
+  document.getElementById('findBtn').addEventListener('click', () => editor.execCommand('find'));
+  document.getElementById('replaceBtn').addEventListener('click', () => editor.execCommand('replace'));
+  document.getElementById('clearBtn').addEventListener('click', () => {
+    pushUndo();
+    setText('');
+  });
+  document.getElementById('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(getText()).then(() => alert('Input copied!'));
+  });
+  document.getElementById('pasteBtn').addEventListener('click', async () => {
+    const txt = await navigator.clipboard.readText();
+    pushUndo();
+    setText(txt);
+  });
+  document.getElementById('uploadBtn').addEventListener('click', () => document.getElementById('fileInput').click());
+  document.getElementById('fileInput').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        pushUndo();
+        setText(ev.target.result);
+      };
+      reader.readAsText(file);
+    }
+  });
+  document.getElementById('downloadBtn').addEventListener('click', () => {
+    const blob = new Blob([getText()], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'input.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+  document.getElementById('undoBtn').addEventListener('click', undo);
+
+  // Dark mode
+  const darkToggle = document.getElementById('darkToggle');
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    editor.setOption('theme', isDark ? 'material-darker' : 'neo');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy toggle
+  document.getElementById('privacyToggle').addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // Initial update
+  analyzeLines();
+  applyFilter();
+})();
+</script>
+<!-- ========== FREE LINE COUNTER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --line-bg: #f0f4fa;
+        --line-card-bg: #ffffff;
+        --line-text: #1f3a6b;
+        --line-text-secondary: #475569;
+        --line-primary: #3f6ac0;
+        --line-primary-dark: #2b4d9e;
+        --line-border: #d0def5;
+        --line-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --line-radius: 1.2rem;
+        --line-radius-lg: 1.8rem;
+        --line-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .line-content-section {
+        font-family: var(--line-font);
+        background: var(--line-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .line-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--line-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--line-shadow);
+        border: 1px solid var(--line-border);
+        color: var(--line-text);
+        line-height: 1.7;
+    }
+
+    .line-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--line-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .line-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .line-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .line-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--line-text);
+        border-left: 5px solid var(--line-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .line-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--line-primary-dark);
+    }
+    .line-content-section .content-card p {
+        color: var(--line-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .line-content-section .content-card ul,
+    .line-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--line-text-secondary);
+    }
+    .line-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .line-content-section .content-card strong {
+        color: var(--line-text);
+        font-weight: 600;
+    }
+
+    .line-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .line-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--line-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .line-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .line-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .line-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .line-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--line-border);
+        border-radius: var(--line-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .line-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .line-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--line-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .line-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .line-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--line-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .line-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--line-primary);
+        color: white;
+    }
+    .line-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--line-border);
+        color: var(--line-text-secondary);
+        font-size: 0.96rem;
+    }
+    .line-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .line-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--line-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--line-border);
+        text-align: center;
+    }
+    .line-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .line-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .line-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .line-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+    }
+</style>
+
+<section class="line-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>📋 Free Line Counter</h2>
+            <p>Instantly count lines in text or code – perfect for developers, writers, and content analysis.</p>
+        </div>
+
+        <p>When working with text, documents, or code, understanding structure is just as important as understanding content. Whether you're a developer debugging code, a writer formatting articles, or a student preparing assignments, counting lines manually is slow and inefficient. The <strong>Free Line Counter</strong> from OrkaTool provides a fast, accurate, and simple way to analyze text structure instantly.</p>
+        <p>This powerful <strong>line counter</strong> helps you <strong>count lines online</strong>, check document structure, and improve readability without any manual effort.</p>
+
+        <h2>What Is a Free Line Counter?</h2>
+        <p>A <strong>Free Line Counter</strong> is an online tool that helps users instantly calculate the total number of lines in any text, code, or document. Instead of manually counting each line, the tool automatically analyzes the input and provides instant results.</p>
+        <p>A modern <strong>text line counter tool</strong> is widely used in programming, writing, and content analysis because it helps users understand structure and formatting quickly.</p>
+        <p>Common use cases include:</p>
+        <ul>
+            <li>Counting lines in programming code</li>
+            <li>Analyzing written documents</li>
+            <li>Checking SEO content structure</li>
+            <li>Reviewing scripts and articles</li>
+            <li>Formatting academic assignments</li>
+            <li>Debugging and code review tasks</li>
+        </ul>
+        <p>With OrkaTool, you can easily use an <strong>online line counter</strong> that works instantly in your browser.</p>
+
+        <h2>How to Use the Free Line Counter</h2>
+        <p>The OrkaTool <strong>line counting tool online</strong> is simple and beginner-friendly.</p>
+        <ol>
+            <li>Paste your text or code into the input box.</li>
+            <li>The tool automatically detects and counts all lines.</li>
+            <li>View results instantly on the screen.</li>
+            <li>Edit or modify your text if needed.</li>
+            <li>Copy or reuse the analyzed content.</li>
+        </ol>
+        <p>There is no need for manual counting or additional steps—everything is automatic.</p>
+
+        <h2>Why Use a Line Counter?</h2>
+        <p>Using a <strong>count number of lines</strong> tool offers many practical advantages:</p>
+        <ul>
+            <li><strong>Helps Developers</strong> – Programmers can quickly count lines of code during development or debugging.</li>
+            <li><strong>Useful for Writing</strong> – Writers can analyze structure and improve readability.</li>
+            <li><strong>Improves Document Analysis</strong> – Understanding line structure helps organize content better.</li>
+            <li><strong>Saves Time</strong> – Manual counting becomes unnecessary for large files.</li>
+            <li><strong>Ensures Content Clarity</strong> – Helps maintain proper formatting and structure.</li>
+            <li><strong>Useful in Academic and Professional Work</strong> – Ideal for assignments, reports, and technical documents.</li>
+        </ul>
+
+        <h2>Features of Our Free Line Counter</h2>
+        <p>The OrkaTool <strong>text analyzer tool</strong> is designed for speed, accuracy, and simplicity.</p>
+        <ul>
+            <li>✅ 100% free to use</li>
+            <li>✅ Instant line counting</li>
+            <li>✅ No installation required</li>
+            <li>✅ Fully browser-based tool</li>
+            <li>✅ Works with both text and code</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Fast and lightweight performance</li>
+            <li>✅ Secure and private usage</li>
+            <li>✅ No data stored or tracked</li>
+            <li>✅ Simple copy-paste functionality</li>
+            <li>✅ Clean and beginner-friendly design</li>
+            <li>✅ Compatible with all devices</li>
+        </ul>
+
+        <h2>What Can You Analyze?</h2>
+        <p>The <strong>code line counter tool</strong> provides valuable insights into your text:</p>
+        <ul>
+            <li><strong>Total Lines in Text</strong> – Counts every line in your content.</li>
+            <li><strong>Code Lines</strong> – Useful for analyzing programming files.</li>
+            <li><strong>Paragraph Structure</strong> – Helps understand document formatting.</li>
+            <li><strong>Blank vs Active Lines</strong> – Identifies empty lines if needed.</li>
+            <li><strong>Large Documents</strong> – Handles long text efficiently without lag.</li>
+        </ul>
+        <p>This makes it a complete <strong>word and line counter</strong> for both writers and developers.</p>
+
+        <h2>Common Use Cases</h2>
+        <p>The <strong>count lines in text</strong> tool is widely used across different fields:</p>
+        <ul>
+            <li><strong>Programming and Software Development</strong> – Track and analyze code structure.</li>
+            <li><strong>Academic Assignments</strong> – Ensure proper formatting and structure.</li>
+            <li><strong>Content Writing</strong> – Improve readability and organization.</li>
+            <li><strong>SEO Content Creation</strong> – Analyze structure for better optimization.</li>
+            <li><strong>Document Formatting</strong> – Clean and organize long documents.</li>
+            <li><strong>Script Writing</strong> – Break down scripts into structured lines.</li>
+            <li><strong>Data Analysis</strong> – Review structured text data efficiently.</li>
+        </ul>
+
+        <h2>Line Counter vs Word Counter</h2>
+        <p>Both tools are useful but serve different purposes.</p>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>Line Counter</th><th>Word Counter</th></tr></thead>
+            <tbody>
+                <tr><td>Focus</td><td>Structure analysis</td><td>Content length analysis</td></tr>
+                <tr><td>Counts</td><td>Each line in text/code</td><td>Total number of words</td></tr>
+                <tr><td>Best For</td><td>Developers, formatting tasks</td><td>Writers, SEO experts</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Key Difference:</strong> Line counter = structure analysis; Word counter = content length analysis. <strong>Why Both Matter:</strong> Developers prefer line counters for code; writers prefer word counters for content. Together, they provide full text analysis.</p>
+
+        <h2>Benefits of Using a Line Counter Tool</h2>
+        <p>Using a reliable <strong>online line counter</strong> provides several advantages:</p>
+        <ul>
+            <li>Better code and text organization</li>
+            <li>Improved document structure</li>
+            <li>Time-saving automation</li>
+            <li>Easy content review</li>
+            <li>Helps in debugging code</li>
+            <li>Enhances readability</li>
+            <li>Supports professional workflow</li>
+        </ul>
+        <p>It is an essential tool for structured digital work.</p>
+
+        <h2>Best Practices</h2>
+        <p>To get the best results from a <strong>text analyzer tool</strong>, follow these tips:</p>
+        <ul>
+            <li>Remove unnecessary blank lines</li>
+            <li>Keep code properly formatted</li>
+            <li>Use consistent indentation</li>
+            <li>Review structure before final submission</li>
+            <li>Combine with word counter tools for full analysis</li>
+            <li>Keep content clean and organized</li>
+        </ul>
+        <p>These practices improve both readability and performance.</p>
+
+        <h2>Common Mistakes to Avoid</h2>
+        <p>Even simple tools can be misused if not understood properly:</p>
+        <ul>
+            <li>Ignoring blank lines in analysis</li>
+            <li>Confusing lines with paragraphs</li>
+            <li>Manually counting large files</li>
+            <li>Poorly formatted text input</li>
+            <li>Overlooking code structure issues</li>
+            <li>Not reviewing final output</li>
+        </ul>
+        <p>Avoiding these mistakes ensures accurate results.</p>
+
+        <h2>Who Can Use a Free Line Counter?</h2>
+        <p>The OrkaTool <strong>line counter</strong> is useful for many users:</p>
+        <ul>
+            <li><strong>Students</strong> – For assignments and academic formatting.</li>
+            <li><strong>Developers</strong> – For coding and debugging tasks.</li>
+            <li><strong>Programmers</strong> – For analyzing source code structure.</li>
+            <li><strong>Writers</strong> – For organizing articles and scripts.</li>
+            <li><strong>Bloggers</strong> – For improving content readability.</li>
+            <li><strong>SEO Experts</strong> – For structuring optimized content.</li>
+            <li><strong>Content Creators</strong> – For scripts and structured writing.</li>
+            <li><strong>Researchers</strong> – For analyzing large text data.</li>
+            <li><strong>Office Workers</strong> – For reports and documentation.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">1. What is a Free Line Counter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>It is an online tool that counts the number of lines in text or code.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">2. Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, the OrkaTool line counter is completely free.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">3. Can it count code lines? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works perfectly for programming code.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">4. Does it count blank lines? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, most line counters include blank lines in total count.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">5. Is it accurate? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it provides real-time and highly accurate results.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">6. Can I use it on mobile? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it works on smartphones, tablets, and desktops.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">7. Does it store my text? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No, OrkaTool does not store any user input.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">8. What is the difference between line and word counter? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Line counter counts structure, while word counter counts total words.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">9. Is it useful for programming? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it is widely used by developers and programmers.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">10. Can it handle large text files? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes, it can process large documents efficiently.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Analyze text structure instantly</h2>
+            <p>Understanding text structure is essential for developers, writers, and professionals who work with digital content. With OrkaTool's <strong>Free Line Counter</strong>, you can <strong>count lines online</strong>, review structure, and improve productivity without manual effort. Try it today for fast, accurate, and efficient text analysis.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.line-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== FREE LINE COUNTER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>

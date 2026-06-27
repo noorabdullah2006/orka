@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blog & Guides – OrkaTools</title>
+<meta name="description" content="Read helpful guides, tutorials, and tips on how to use OrkaTools free online tools effectively. Learn about calculators, image tools, PDF tools, and more.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --primary: #4f46e5; --primary-dark: #3730a3; --primary-light: #818cf8;
+  --accent: #06b6d4; --bg: #f8faff; --bg-card: #ffffff; --bg-sub: #f1f5ff;
+  --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+  --header-h: 68px; --radius-lg: 1.25rem; --radius-xl: 1.75rem;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 20px rgba(79,70,229,0.10);
+  --shadow-lg: 0 20px 60px rgba(79,70,229,0.15);
+}
+html, body { font-family: 'Inter', system-ui, sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+
+
+/* PAGE HERO */
+.page-hero {
+  text-align: center; padding: 60px 24px 48px;
+  background: linear-gradient(160deg, #f0f4ff 0%, #fafbff 60%, #eef9ff 100%);
+  border-bottom: 1px solid var(--border);
+}
+.page-hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(79,70,229,0.08); color: var(--primary);
+  border: 1px solid rgba(79,70,229,0.2); border-radius: 100px;
+  padding: 5px 14px; font-size: 0.78rem; font-weight: 700;
+  letter-spacing: 0.5px; margin-bottom: 16px; text-transform: uppercase;
+}
+.page-hero h1 {
+  font-size: clamp(1.8rem, 4vw, 3rem); font-weight: 900;
+  letter-spacing: -1px; color: var(--text); margin-bottom: 12px;
+}
+.page-hero h1 span {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+}
+.page-hero p { font-size: 1rem; color: var(--text-muted); max-width: 500px; margin: 0 auto; line-height: 1.7; }
+
+/* BLOG LISTING */
+.blog-listing { max-width: 1200px; margin: 0 auto; padding: 56px 24px 80px; }
+
+.blog-listing-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 32px; flex-wrap: wrap; gap: 12px;
+}
+.blog-listing-title { font-size: 1.1rem; font-weight: 700; color: var(--text); }
+.blog-listing-count { font-size: 0.85rem; color: var(--text-muted); }
+
+/* Loading state */
+.blog-loading {
+  text-align: center; padding: 60px 24px; color: var(--text-muted);
+}
+.blog-loading-spinner {
+  width: 40px; height: 40px; border: 3px solid var(--border);
+  border-top-color: var(--primary); border-radius: 50%;
+  animation: spin 0.8s linear infinite; margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Error state */
+.blog-error {
+  text-align: center; padding: 60px 24px;
+  background: var(--bg-card); border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border);
+}
+.blog-error-icon { font-size: 2.5rem; margin-bottom: 12px; }
+.blog-error h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 8px; }
+.blog-error p { font-size: 0.88rem; color: var(--text-muted); }
+
+/* Blog Grid */
+.blog-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 24px; margin-bottom: 0;
+}
+
+/* Blog Card */
+.blog-card {
+  background: var(--bg-card); border-radius: var(--radius-xl);
+  border: 1.5px solid var(--border); box-shadow: var(--shadow-sm);
+  overflow: hidden; text-decoration: none; color: var(--text);
+  display: flex; flex-direction: column; transition: all 0.25s ease;
+}
+.blog-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(79,70,229,0.14);
+  border-color: var(--primary-light);
+}
+.blog-card-img {
+  position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.blog-card-img-placeholder { font-size: 3.5rem; opacity: 0.6; transition: transform 0.3s ease; }
+.blog-card:hover .blog-card-img-placeholder { transform: scale(1.1); }
+.blog-cat-badge {
+  position: absolute; top: 12px; left: 12px; color: #fff;
+  font-size: 0.7rem; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; padding: 4px 10px; border-radius: 100px;
+}
+.blog-card-body { padding: 20px 22px 22px; display: flex; flex-direction: column; flex: 1; }
+.blog-card-meta {
+  display: flex; align-items: center; gap: 10px;
+  font-size: 0.75rem; color: var(--text-muted); margin-bottom: 10px;
+}
+.blog-meta-dot { width: 3px; height: 3px; background: var(--border); border-radius: 50%; }
+.blog-card-title {
+  font-size: 1.05rem; font-weight: 800; line-height: 1.35; color: var(--text);
+  margin-bottom: 10px; transition: color 0.15s;
+}
+.blog-card:hover .blog-card-title { color: var(--primary); }
+.blog-card-excerpt {
+  font-size: 0.83rem; color: var(--text-muted); line-height: 1.65;
+  margin-bottom: 18px; flex: 1;
+}
+.blog-card-tool-link {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--bg-sub); color: var(--primary);
+  font-size: 0.78rem; font-weight: 700; padding: 7px 12px;
+  border-radius: 8px; text-decoration: none; margin-bottom: 14px;
+  transition: all 0.15s; border: 1px solid rgba(79,70,229,0.15);
+  align-self: flex-start;
+}
+.blog-card-tool-link:hover { background: rgba(79,70,229,0.12); transform: translateX(2px); }
+.blog-card-footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding-top: 14px; border-top: 1px solid var(--border); margin-top: auto;
+}
+.blog-read-more {
+  display: inline-flex; align-items: center; gap: 5px;
+  color: var(--primary); font-size: 0.82rem; font-weight: 700;
+  text-decoration: none; transition: gap 0.2s;
+}
+.blog-read-more:hover { gap: 8px; }
+
+
+
+/* RESPONSIVE */
+@media (max-width: 900px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 580px) {
+  .blog-grid { grid-template-columns: 1fr; }
+  .header-nav { display: none; }
+  .page-hero { padding: 40px 16px 32px; }
+  .blog-listing { padding: 36px 16px 60px; }
+}
+</style>
+</head>
+<body>
+ <script src="../header.js"></script>
+
+<section class="page-hero">
+  <div class="page-hero-badge">📰 Guides & Tutorials</div>
+  <h1>Articles &amp; <span>Guides</span></h1>
+  <p>Helpful tutorials, tips, and explanations to get the most out of our free online tools.</p>
+</section>
+
+<main class="blog-listing">
+  <div class="blog-listing-header">
+    <div class="blog-listing-title">All Articles</div>
+    <div class="blog-listing-count" id="postCount">Loading...</div>
+  </div>
+
+  <!-- Posts render here -->
+  <div id="blogContainer">
+    <div class="blog-loading">
+      <div class="blog-loading-spinner"></div>
+      <p>Loading articles...</p>
+    </div>
+  </div>
+</main>
+
+
+<script>
+async function loadPosts() {
+  const container = document.getElementById('blogContainer');
+  const countEl = document.getElementById('postCount');
+
+  try {
+    // Fetch from root — works on Netlify
+    const res = await fetch('/blog-posts.json');
+    if (!res.ok) throw new Error('Failed to load');
+    const posts = await res.json();
+
+    // Sort by date newest first
+    posts.sort((a, b) => new Date(b.dateISO) - new Date(a.dateISO));
+
+    countEl.textContent = posts.length + ' article' + (posts.length !== 1 ? 's' : '');
+
+    if (!posts.length) {
+      container.innerHTML = '<div class="blog-error"><div class="blog-error-icon">📭</div><h3>No articles yet</h3><p>Check back soon — guides are coming!</p></div>';
+      return;
+    }
+
+    container.innerHTML = `<div class="blog-grid">${posts.map(renderCard).join('')}</div>`;
+
+  } catch (err) {
+    countEl.textContent = '';
+    container.innerHTML = `
+      <div class="blog-error">
+        <div class="blog-error-icon">⚠️</div>
+        <h3>Could not load articles</h3>
+        <p>Please refresh the page or try again later.</p>
+      </div>`;
+  }
+}
+
+function renderCard(post) {
+  return `
+    <article class="blog-card" itemscope itemtype="https://schema.org/Article">
+      <a href="/blog/${post.slug}.html" tabindex="-1" aria-label="Read: ${post.title}">
+        <div class="blog-card-img" style="background:${post.iconBg}">
+          <div class="blog-card-img-placeholder" aria-hidden="true">${post.icon}</div>
+          <span class="blog-cat-badge" style="background:${post.categoryColor}">${post.category}</span>
+        </div>
+      </a>
+      <div class="blog-card-body">
+        <div class="blog-card-meta">
+          <span>🕐 ${post.readTime}</span>
+          <div class="blog-meta-dot"></div>
+          <span>${post.date}</span>
+        </div>
+        <h2 class="blog-card-title" itemprop="headline">
+          <a href="/blog/${post.slug}.html" style="text-decoration:none;color:inherit;">${post.title}</a>
+        </h2>
+        <p class="blog-card-excerpt">${post.excerpt}</p>
+        <a href="${post.relatedTool.url}" class="blog-card-tool-link">
+          ${post.relatedTool.icon} ${post.relatedTool.label} →
+        </a>
+        <div class="blog-card-footer">
+          <a href="/blog/${post.slug}.html" class="blog-read-more">
+            Read article
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    </article>`;
+}
+
+loadPosts();
+</script>
+ <script src="../footer.js"></script>
+</body>
+</html>

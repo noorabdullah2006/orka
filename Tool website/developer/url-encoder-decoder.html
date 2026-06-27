@@ -1,0 +1,1290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Free URL Encoder & Decoder | Encode or Decode URLs Online | OrkaTool</title>
+
+<meta name="description" content="Encode and decode URLs instantly with OrkaTool's free URL Encoder & Decoder. Supports real-time conversion, batch processing, and URL analysis.">
+
+<meta name="robots" content="index, follow">
+<meta name="author" content="OrkaTool">
+
+<link rel="canonical" href="https://orkatool.com/developer/url-encoder-decoder">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Free URL Encoder & Decoder | OrkaTool">
+<meta property="og:description" content="Encode or decode URLs online for free with OrkaTool. Fast, secure, and easy to use.">
+<meta property="og:url" content="https://orkatool.com/developer/url-encoder-decoder">
+<meta property="og:site_name" content="OrkaTool">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free URL Encoder & Decoder | OrkaTool">
+<meta name="twitter:description" content="Encode and decode URLs instantly with OrkaTool's free online tool.">
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<!-- CodeMirror -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/material-darker.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/neo.min.css">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "URL Encoder & Decoder",
+  "url": "https://orkatool.com/developer/url-encoder-decoder",
+  "description": "Encode and decode URLs online for free with real-time conversion and analysis.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "All",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    /* Design tokens – aligned with image resizer */
+    :root {
+      --bg-page: #f0f4fa;
+      --bg-card: #ffffff;
+      --bg-sub: #f5f9ff;
+      --bg-pill: #eef2f6;
+      --primary: #3f6ac0;
+      --primary-hover: #2b4d9e;
+      --primary-light: #6f95e5;
+      --text-main: #1f3a6b;
+      --text-muted: #5e729e;
+      --border: #d0def5;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --accent: #3f6ac0;
+      --shadow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+      --toolbar-bg: #eef2f6;
+      --card-bg: #f5f9ff;
+      --highlight: #fef08a;
+      --panel-glow: 0 30px 60px -15px rgba(30, 60, 180, 0.2);
+    }
+
+    body.dark {
+      --bg-page: #0a0e1a;
+      --bg-card: #1b2333;
+      --bg-sub: #1f2b40;
+      --bg-pill: #2d3648;
+      --primary: #3f6ac0;
+      --primary-hover: #2b4d9e;
+      --primary-light: #6f95e5;
+      --text-main: #deeaff;
+      --text-muted: #b6caf0;
+      --border: #4c6390;
+      --toolbar-bg: #2d3648;
+      --card-bg: #1f2b40;
+      --highlight: #b45309;
+      --shadow: 0 30px 60px -15px #04070f;
+      --panel-glow: 0 30px 60px -15px #04070f;
+    }
+
+    body {
+      background: var(--bg-page);
+      color: var(--text-main);
+      transition: background 0.3s, color 0.3s;
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    .container {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    /* header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .logo h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      background: linear-gradient(145deg, #2d4c9e, #3f6ac0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    body.dark .logo h1 {
+      background: linear-gradient(145deg, #9bbaff, #c0d2ff);
+      -webkit-background-clip: text;
+    }
+
+    .header-controls {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    /* Dark mode pill toggle (like resizer) */
+    .mode-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: var(--bg-pill);
+      padding: 0.4rem;
+      border-radius: 3rem;
+      border: none;
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      padding: 0.5rem 1.4rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .mode-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    .mode-btn:hover {
+      background: var(--primary-hover);
+      color: white;
+    }
+
+    .icon-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--primary);
+      border-radius: 3rem;
+      padding: 0.5rem 1.2rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      cursor: pointer;
+      transition: 0.2s;
+      color: var(--text-main);
+    }
+
+    .icon-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* top toolbar */
+    .top-toolbar {
+      background: var(--toolbar-bg);
+      border-radius: 4rem;
+      padding: 0.8rem 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem 1.5rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+    }
+
+    .tool-btn {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.6rem 1.2rem;
+      border-radius: 3rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-main);
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+    }
+
+    .tool-btn i {
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+
+    .tool-btn:hover {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+      transform: scale(1.02);
+      box-shadow: 0 8px 15px rgba(63,106,192,0.2);
+    }
+
+    .tool-btn:hover i {
+      color: white;
+    }
+
+    /* main grid */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    /* input/output panels - ENHANCED */
+    .panel {
+      background: var(--bg-card);
+      border-radius: 2.5rem;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--panel-glow);
+      transition: box-shadow 0.2s;
+    }
+
+    .panel:hover {
+      box-shadow: 0 0 0 4px rgba(63, 106, 192, 0.15), 0 15px 30px -10px rgba(0,0,0,0.3);
+    }
+
+    .panel-header {
+      padding: 1rem 1.8rem;
+      background: var(--bg-sub);
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--text-main);
+    }
+
+    .panel-header i {
+      color: var(--primary);
+      margin-right: 0.5rem;
+    }
+
+    .CodeMirror {
+      height: 300px;
+      font-size: 15px;
+    }
+
+    .output-textarea {
+      width: 100%;
+      min-height: 300px;
+      background: var(--card-bg);
+      border: none;
+      padding: 1.2rem;
+      font-family: 'JetBrains Mono', monospace;
+      color: var(--text-main);
+      resize: vertical;
+      outline: none;
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* action buttons */
+    .action-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+      margin: 2rem 0;
+    }
+
+    .action-btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.8rem 2rem;
+      border-radius: 3rem;
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.7rem;
+      cursor: pointer;
+      transition: 0.2s;
+      box-shadow: 0 8px 18px -6px rgba(63, 106, 192, 0.5);
+    }
+
+    .action-btn.secondary {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+    }
+
+    .action-btn.secondary:hover {
+      background: var(--bg-sub);
+      color: var(--text-main);
+      border-color: var(--primary-hover);
+    }
+
+    .action-btn:hover {
+      background: var(--primary-hover);
+      transform: scale(1.03);
+    }
+
+    /* analyzer section */
+    .analyzer-panel {
+      background: var(--bg-card);
+      border-radius: 2.5rem;
+      border: 1px solid var(--border);
+      padding: 1.5rem;
+      margin: 2rem 0;
+      box-shadow: var(--panel-glow);
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+    }
+
+    .part-item {
+      background: var(--card-bg);
+      border-radius: 2rem;
+      padding: 1rem;
+      border: 1px solid var(--border);
+    }
+
+    .part-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .part-value {
+      font-weight: 600;
+      word-break: break-all;
+      font-size: 0.95rem;
+      margin-top: 0.2rem;
+    }
+
+    .copy-chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 3rem;
+      padding: 0.2rem 0.8rem;
+      font-size: 0.8rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-left: 0.5rem;
+      transition: 0.2s;
+    }
+
+    .copy-chip:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* options */
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      align-items: center;
+      margin: 1rem 0;
+      padding: 1rem;
+      background: var(--card-bg);
+      border-radius: 3rem;
+      border: 1px solid var(--border);
+    }
+
+    .select-style {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: 3rem;
+      padding: 0.5rem 1.5rem;
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 500;
+    }
+
+    /* stats */
+    .stats-row {
+      display: flex;
+      gap: 2rem;
+      font-weight: 500;
+      margin-top: 1rem;
+    }
+
+    /* footer */
+    .seo-block {
+      background: var(--bg-card);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      margin: 2rem 0;
+      border: 1px solid var(--border);
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 1000px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+</style>
+</head>
+<body>
+  <script src="../header.js"></script>
+<div class="container">
+  <!-- header -->
+  <div class="header">
+    <div class="logo">
+      <h1><i class="fa-solid fa-link"></i> URL Encoder/Decoder</h1>
+    </div>
+    <div class="header-controls">
+      <button class="icon-btn" id="darkToggle"><i class="fa-solid fa-moon"></i> Dark</button>
+      <button class="icon-btn" id="privacyToggle"><i class="fa-solid fa-lock"></i> Privacy</button>
+    </div>
+  </div>
+
+  <!-- top toolbar -->
+  <div class="top-toolbar">
+    <button class="tool-btn" id="clearBtn"><i class="fa-solid fa-eraser"></i> Clear</button>
+    <button class="tool-btn" id="copyBtn"><i class="fa-regular fa-copy"></i> Copy Output</button>
+    <button class="tool-btn" id="pasteBtn"><i class="fa-regular fa-clipboard"></i> Paste</button>
+    <button class="tool-btn" id="swapBtn"><i class="fa-solid fa-arrow-right-arrow-left"></i> Swap</button>
+    <button class="tool-btn" id="uploadBtn"><i class="fa-solid fa-file-arrow-up"></i> Upload</button>
+    <button class="tool-btn" id="downloadBtn"><i class="fa-solid fa-file-arrow-down"></i> Download</button>
+  </div>
+
+  <!-- main grid -->
+  <div class="main-grid">
+    <!-- input panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span><i class="fa-regular fa-keyboard"></i> Input</span>
+        <span id="inputStats">0 chars</span>
+      </div>
+      <textarea id="inputArea" class="output-textarea" placeholder="Enter text or URL here..."></textarea>
+    </div>
+    <!-- output panel -->
+    <div class="panel">
+      <div class="panel-header">
+        <span><i class="fa-regular fa-eye"></i> Output</span>
+        <span id="outputStats">0 chars</span>
+      </div>
+      <textarea id="outputArea" class="output-textarea" readonly placeholder="Result will appear here..."></textarea>
+    </div>
+  </div>
+
+  <!-- action buttons -->
+  <div class="action-bar">
+    <button class="action-btn" id="encodeBtn"><i class="fa-solid fa-lock"></i> Encode</button>
+    <button class="action-btn secondary" id="decodeBtn"><i class="fa-solid fa-unlock"></i> Decode</button>
+    <button class="action-btn secondary" id="autoBtn"><i class="fa-solid fa-magic"></i> Auto Detect</button>
+  </div>
+
+  <!-- options row -->
+  <div class="options-row">
+    <div>
+      <label class="checkbox-label"><input type="checkbox" id="batchMode"> Batch mode (one per line)</label>
+    </div>
+    <div>
+      <label>Scope: </label>
+      <select id="scopeSelect" class="select-style">
+        <option value="full">Encode Full URL</option>
+        <option value="query">Encode Query Only</option>
+        <option value="path">Encode Path Only</option>
+        <option value="values">Encode Parameter Values Only</option>
+      </select>
+    </div>
+    <div>
+      <label>Format: </label>
+      <select id="formatSelect" class="select-style">
+        <option value="standard">Standard</option>
+        <option value="utf8">UTF‑8</option>
+        <option value="rfc3986">RFC 3986</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- URL Analyzer Panel -->
+  <div class="analyzer-panel">
+    <div class="section-title"><i class="fa-solid fa-diagram-project"></i> URL Parts Analyzer</div>
+    <div id="urlParts" class="parts-grid">
+      <!-- filled by JS -->
+    </div>
+    <div class="stats-row" id="urlStats">
+      <span>Valid URL: <span id="urlValid">❌</span></span>
+      <span>Suspicious: <span id="suspicious">0</span></span>
+    </div>
+  </div>
+
+  <!-- hidden file input -->
+  <input type="file" id="fileInput" accept=".txt" style="display:none;">
+
+
+</div>
+
+<!-- scripts -->
+<script>
+(function() {
+  // DOM elements
+  const inputArea = document.getElementById('inputArea');
+  const outputArea = document.getElementById('outputArea');
+  const encodeBtn = document.getElementById('encodeBtn');
+  const decodeBtn = document.getElementById('decodeBtn');
+  const autoBtn = document.getElementById('autoBtn');
+  const batchMode = document.getElementById('batchMode');
+  const scopeSelect = document.getElementById('scopeSelect');
+  const formatSelect = document.getElementById('formatSelect');
+  const urlPartsDiv = document.getElementById('urlParts');
+  const urlValidSpan = document.getElementById('urlValid');
+  const suspiciousSpan = document.getElementById('suspicious');
+  const inputStats = document.getElementById('inputStats');
+  const outputStats = document.getElementById('outputStats');
+  const darkToggle = document.getElementById('darkToggle');
+  const privacyToggle = document.getElementById('privacyToggle');
+
+  // Toolbar buttons
+  const clearBtn = document.getElementById('clearBtn');
+  const copyBtn = document.getElementById('copyBtn');
+  const pasteBtn = document.getElementById('pasteBtn');
+  const swapBtn = document.getElementById('swapBtn');
+  const uploadBtn = document.getElementById('uploadBtn');
+  const downloadBtn = document.getElementById('downloadBtn');
+  const fileInput = document.getElementById('fileInput');
+
+  // Current mode: 'encode' or 'decode' (auto mode sets this based on detection)
+  let currentMode = 'encode'; // default
+
+  // Live update flag
+  let liveUpdate = true;
+
+  // Helper: encode according to selected format and scope
+  function encodeText(text, scope, format) {
+    if (batchMode.checked) {
+      const lines = text.split('\n');
+      return lines.map(line => encodeSingle(line, scope, format)).join('\n');
+    } else {
+      return encodeSingle(text, scope, format);
+    }
+  }
+
+  function encodeSingle(text, scope, format) {
+    if (scope === 'full') {
+      return encodeURIComponent(text);
+    } else if (scope === 'query') {
+      // Encode only the part after ? (simulate)
+      try {
+        let url = new URL(text.startsWith('http') ? text : 'http://example.com?' + text);
+        let params = new URLSearchParams(url.search);
+        let encodedParams = new URLSearchParams();
+        params.forEach((value, key) => {
+          encodedParams.append(key, encodeURIComponent(value));
+        });
+        return url.origin + url.pathname + '?' + encodedParams.toString();
+      } catch {
+        // If not a valid URL, fallback to full encode
+        return encodeURIComponent(text);
+      }
+    } else if (scope === 'path') {
+      // Encode only path segments
+      try {
+        let url = new URL(text.startsWith('http') ? text : 'http://example.com' + text);
+        let encodedPath = url.pathname.split('/').map(seg => encodeURIComponent(seg)).join('/');
+        return url.origin + encodedPath + url.search + url.hash;
+      } catch {
+        return encodeURIComponent(text);
+      }
+    } else if (scope === 'values') {
+      // Encode only parameter values
+      try {
+        let url = new URL(text.startsWith('http') ? text : 'http://example.com?' + text);
+        let params = new URLSearchParams(url.search);
+        let encodedParams = new URLSearchParams();
+        params.forEach((value, key) => {
+          encodedParams.append(key, encodeURIComponent(value));
+        });
+        return url.origin + url.pathname + '?' + encodedParams.toString();
+      } catch {
+        return encodeURIComponent(text);
+      }
+    } else {
+      return encodeURIComponent(text);
+    }
+  }
+
+  function decodeText(text, format) {
+    if (batchMode.checked) {
+      const lines = text.split('\n');
+      return lines.map(line => decodeSingle(line)).join('\n');
+    } else {
+      return decodeSingle(text);
+    }
+  }
+
+  function decodeSingle(text) {
+    try {
+      return decodeURIComponent(text);
+    } catch {
+      return text; // fallback
+    }
+  }
+
+  // Auto detect: if text contains % and is decodable, assume encoded, else assume raw
+  function detectMode(text) {
+    if (!text) return 'encode';
+    // Simple heuristic: if contains % followed by two hex digits, try to decode
+    if (/%[0-9A-Fa-f]{2}/.test(text)) {
+      try {
+        let decoded = decodeURIComponent(text);
+        if (decoded !== text) return 'decode';
+      } catch {}
+    }
+    return 'encode';
+  }
+
+  // Update output based on current input and mode
+  function updateOutput() {
+    const input = inputArea.value;
+    const scope = scopeSelect.value;
+    const format = formatSelect.value; // we'll ignore for now, just use standard
+    let output = '';
+    if (currentMode === 'encode') {
+      output = encodeText(input, scope, format);
+    } else {
+      output = decodeText(input, format);
+    }
+    outputArea.value = output;
+    updateStats();
+    analyzeUrl(input);
+  }
+
+  // Stats
+  function updateStats() {
+    inputStats.innerText = inputArea.value.length + ' chars';
+    outputStats.innerText = outputArea.value.length + ' chars';
+  }
+
+  // URL Parts Analyzer
+  function analyzeUrl(text) {
+    let partsHtml = '';
+    let valid = false;
+    let suspiciousCount = 0;
+    try {
+      let url = new URL(text.startsWith('http') ? text : 'https://' + text);
+      valid = true;
+      const params = [];
+      url.searchParams.forEach((value, key) => {
+        params.push(`<div class="part-item"><span class="part-label">${key}</span> <span class="part-value">${value}</span> <span class="copy-chip" onclick="navigator.clipboard.writeText('${value}')"><i class="fa-regular fa-copy"></i></span></div>`);
+      });
+      partsHtml = `
+        <div class="part-item"><span class="part-label">Protocol</span> <span class="part-value">${url.protocol}</span></div>
+        <div class="part-item"><span class="part-label">Domain</span> <span class="part-value">${url.hostname}</span></div>
+        <div class="part-item"><span class="part-label">Path</span> <span class="part-value">${url.pathname}</span></div>
+        ${params.length ? params.join('') : '<div class="part-item">No query params</div>'}
+      `;
+      // Check for suspicious characters
+      if (/[<>{}|^`\\]/.test(text)) suspiciousCount++;
+    } catch {
+      partsHtml = '<div class="part-item">Not a valid URL</div>';
+    }
+    urlPartsDiv.innerHTML = partsHtml;
+    urlValidSpan.innerText = valid ? '✅' : '❌';
+    suspiciousSpan.innerText = suspiciousCount;
+  }
+
+  // Event listeners
+  inputArea.addEventListener('input', updateOutput);
+
+  encodeBtn.addEventListener('click', () => {
+    currentMode = 'encode';
+    updateOutput();
+  });
+
+  decodeBtn.addEventListener('click', () => {
+    currentMode = 'decode';
+    updateOutput();
+  });
+
+  autoBtn.addEventListener('click', () => {
+    currentMode = detectMode(inputArea.value);
+    updateOutput();
+  });
+
+  batchMode.addEventListener('change', updateOutput);
+  scopeSelect.addEventListener('change', updateOutput);
+  formatSelect.addEventListener('change', updateOutput);
+
+  // Toolbar functions
+  clearBtn.addEventListener('click', () => {
+    inputArea.value = '';
+    updateOutput();
+  });
+
+  copyBtn.addEventListener('click', () => {
+    navigator.clipboard.writeText(outputArea.value).then(() => alert('Output copied!'));
+  });
+
+  pasteBtn.addEventListener('click', async () => {
+    const text = await navigator.clipboard.readText();
+    inputArea.value = text;
+    updateOutput();
+  });
+
+  swapBtn.addEventListener('click', () => {
+    const input = inputArea.value;
+    inputArea.value = outputArea.value;
+    outputArea.value = input;
+    updateOutput(); // will recalc based on new input and current mode
+  });
+
+  uploadBtn.addEventListener('click', () => fileInput.click());
+  fileInput.addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        inputArea.value = ev.target.result;
+        updateOutput();
+      };
+      reader.readAsText(file);
+    }
+  });
+
+  downloadBtn.addEventListener('click', () => {
+    const blob = new Blob([outputArea.value], {type: 'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'output.txt';
+    a.click();
+    URL.revokeObjectURL(url);
+  });
+
+  // Dark mode
+  darkToggle.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    const isDark = document.body.classList.contains('dark');
+    darkToggle.innerHTML = isDark ? '<i class="fa-solid fa-sun"></i> Light' : '<i class="fa-solid fa-moon"></i> Dark';
+  });
+
+  // Privacy toggle
+  privacyToggle.addEventListener('click', () => {
+    alert('Privacy mode: your text is processed locally and never stored.');
+  });
+
+  // Initial update
+  updateOutput();
+
+  // Add copy chips functionality (for dynamically generated parts)
+  window.navigator.clipboard.writeText = window.navigator.clipboard.writeText || function(text) { alert('Copy not supported'); };
+})();
+</script>
+
+<!-- ========== URL ENCODER & DECODER CONTENT SECTION (START) ========== -->
+<style>
+    :root {
+        --url-bg: #f0f4fa;
+        --url-card-bg: #ffffff;
+        --url-text: #1f3a6b;
+        --url-text-secondary: #475569;
+        --url-primary: #3f6ac0;
+        --url-primary-dark: #2b4d9e;
+        --url-border: #d0def5;
+        --url-shadow: 0 12px 30px rgba(30,60,180,0.1);
+        --url-radius: 1.2rem;
+        --url-radius-lg: 1.8rem;
+        --url-font: 'Inter', system-ui, -apple-system, sans-serif;
+    }
+
+    .url-content-section {
+        font-family: var(--url-font);
+        background: var(--url-bg);
+        padding: 2rem 1.5rem 3rem;
+    }
+
+    .url-content-section .content-card {
+        max-width: 860px;
+        margin: 0 auto;
+        background: var(--url-card-bg);
+        border-radius: 2rem;
+        padding: 2.5rem 2.2rem;
+        box-shadow: var(--url-shadow);
+        border: 1px solid var(--url-border);
+        color: var(--url-text);
+        line-height: 1.7;
+    }
+
+    .url-content-section .content-hero {
+        background: linear-gradient(135deg, #2d4c9e, #3f6ac0);
+        border-radius: var(--url-radius-lg);
+        padding: 2rem 2rem 1.6rem;
+        margin-bottom: 2rem;
+        color: white;
+        text-align: center;
+        box-shadow: 0 10px 20px -8px rgba(63,106,192,0.3);
+    }
+    .url-content-section .content-hero h2 {
+        font-size: 1.8rem;
+        font-weight: 700;
+        margin: 0 0 0.5rem;
+        color: white;
+    }
+    .url-content-section .content-hero p {
+        margin: 0;
+        font-size: 1rem;
+        opacity: 0.93;
+    }
+
+    .url-content-section .content-card h2 {
+        font-size: 1.5rem;
+        font-weight: 700;
+        margin: 2rem 0 1rem;
+        color: var(--url-text);
+        border-left: 5px solid var(--url-primary);
+        padding-left: 1rem;
+        background: linear-gradient(to right, #f5f9ff, transparent);
+        border-radius: 0 8px 8px 0;
+    }
+    .url-content-section .content-card h3 {
+        font-size: 1.2rem;
+        font-weight: 700;
+        margin: 1.8rem 0 0.8rem;
+        color: var(--url-primary-dark);
+    }
+    .url-content-section .content-card p {
+        color: var(--url-text-secondary);
+        margin-bottom: 1rem;
+        font-size: 1rem;
+    }
+    .url-content-section .content-card ul,
+    .url-content-section .content-card ol {
+        margin: 0.5rem 0 1.5rem 1.5rem;
+        color: var(--url-text-secondary);
+    }
+    .url-content-section .content-card li {
+        margin-bottom: 0.4rem;
+    }
+    .url-content-section .content-card strong {
+        color: var(--url-text);
+        font-weight: 600;
+    }
+
+    .url-content-section .code-block {
+        background: #1e293b;
+        color: #e2e8f0;
+        border-radius: 1rem;
+        padding: 1.2rem 1.5rem;
+        margin: 1rem 0 1.5rem;
+        font-family: 'JetBrains Mono', 'SF Mono', 'Consolas', monospace;
+        font-size: 0.9rem;
+        overflow-x: auto;
+        white-space: pre;
+        line-height: 1.6;
+    }
+
+    .url-content-section .example-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 1rem 0 1.8rem;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+    .url-content-section .example-table th {
+        background: #eef2ff;
+        color: var(--url-primary);
+        font-weight: 600;
+        padding: 0.9rem 1rem;
+        text-align: left;
+        font-size: 0.9rem;
+    }
+    .url-content-section .example-table td {
+        padding: 0.8rem 1rem;
+        border-bottom: 1px solid #e2e8f0;
+        font-size: 0.95rem;
+        color: #334155;
+    }
+    .url-content-section .example-table tr:last-child td {
+        border-bottom: none;
+    }
+
+    .url-content-section .faq-list {
+        margin-top: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.8rem;
+    }
+    .url-content-section .faq-item {
+        background: #ffffff;
+        border: 1px solid var(--url-border);
+        border-radius: var(--url-radius);
+        overflow: hidden;
+        transition: box-shadow 0.2s;
+    }
+    .url-content-section .faq-item.open {
+        box-shadow: 0 8px 20px rgba(63,106,192,0.12);
+    }
+    .url-content-section .faq-question {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 1.1rem 1.6rem;
+        text-align: left;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--url-text);
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2rem;
+        font-family: inherit;
+        outline: none;
+        transition: background 0.15s;
+    }
+    .url-content-section .faq-question:hover {
+        background: #f6f9ff;
+    }
+    .url-content-section .faq-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        background: #eef2ff;
+        border-radius: 50%;
+        color: var(--url-primary);
+        font-weight: 700;
+        font-size: 1.1rem;
+        transition: transform 0.3s, background 0.2s;
+        flex-shrink: 0;
+    }
+    .url-content-section .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        background: var(--url-primary);
+        color: white;
+    }
+    .url-content-section .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        padding: 0 1.6rem;
+        transition: max-height 0.4s ease, padding 0.4s ease;
+        background: #f8faff;
+        border-top: 1px solid var(--url-border);
+        color: var(--url-text-secondary);
+        font-size: 0.96rem;
+    }
+    .url-content-section .faq-item.open .faq-answer {
+        max-height: 500px;
+        padding: 1rem 1.6rem 1.4rem;
+    }
+
+    .url-content-section .conclusion-box {
+        background: linear-gradient(120deg, #eef2ff, #ffffff);
+        border-radius: var(--url-radius-lg);
+        padding: 2rem;
+        margin-top: 2.5rem;
+        border: 1px solid var(--url-border);
+        text-align: center;
+    }
+    .url-content-section .conclusion-box h2 {
+        border: none;
+        background: none;
+        padding: 0;
+        margin: 0 0 0.8rem;
+    }
+
+    @media (max-width: 600px) {
+        .url-content-section .content-card {
+            padding: 1.5rem 1.2rem;
+        }
+        .url-content-section .content-hero h2 {
+            font-size: 1.4rem;
+        }
+        .url-content-section .faq-question {
+            padding: 1rem 1.2rem;
+        }
+        .url-content-section .code-block {
+            padding: 1rem;
+            font-size: 0.8rem;
+        }
+    }
+</style>
+
+<section class="url-content-section">
+    <div class="content-card">
+        <div class="content-hero">
+            <h2>🔗 URL Encoder & Decoder</h2>
+            <p>Instantly encode or decode URLs and query strings – essential for web development and APIs.</p>
+        </div>
+
+        <p>A <strong>URL Encoder & Decoder</strong> is an essential utility for developers, webmasters, API users, and anyone working with web addresses or query parameters. It converts special characters into a URL-safe format using percent encoding and can also reverse the process to restore encoded text to its original readable form.</p>
+        <p>Whether you're building websites, integrating APIs, sharing links, or debugging applications, OrkaTool's <strong>URL Encoder & Decoder</strong> makes encoding and decoding fast, accurate, and hassle-free.</p>
+
+        <h2>What Is a URL Encoder & Decoder?</h2>
+        <p>A <strong>URL Encoder & Decoder</strong> is an online tool that transforms ordinary text into a format that can be safely transmitted in URLs and converts encoded values back into human-readable text.</p>
+        <p>Certain characters—such as spaces, ampersands (<code>&</code>), question marks (<code>?</code>), and hash symbols (<code>#</code>)—have special meanings in URLs. If these characters are not encoded properly, browsers and servers may interpret them incorrectly, potentially causing broken links or unexpected behavior.</p>
+        <p>Using a reliable <strong>URL encoding tool</strong> ensures that special characters are represented safely, while a URL decoder restores encoded data whenever needed.</p>
+
+        <h2>How to Use the URL Encoder & Decoder</h2>
+        <p>Using OrkaTool is simple:</p>
+        <ol>
+            <li>Paste your text or URL into the input field.</li>
+            <li>Choose <strong>Encode</strong> or <strong>Decode</strong>.</li>
+            <li>Click the process button.</li>
+            <li>View the converted result instantly.</li>
+            <li>Copy or download the output.</li>
+            <li>Use the processed value in websites, APIs, applications, or documentation.</li>
+        </ol>
+        <p>The entire process takes only a few seconds and works directly in your browser.</p>
+
+        <h2>What Is URL Encoding?</h2>
+        <p>URL encoding, also called <strong>percent encoding</strong>, converts reserved or unsafe characters into a standardized format that browsers and servers can interpret correctly.</p>
+        <p>Each encoded character is replaced with a percent sign (<code>%</code>) followed by its hexadecimal value.</p>
+        <p>For example:</p>
+        <table class="example-table">
+            <thead><tr><th>Original</th><th>Encoded</th></tr></thead>
+            <tbody>
+                <tr><td>Hello World</td><td><code>Hello%20World</code></td></tr>
+                <tr><td>user@example.com</td><td><code>user%40example.com</code></td></tr>
+                <tr><td>A&amp;B</td><td><code>A%26B</code></td></tr>
+            </tbody>
+        </table>
+        <p>Spaces commonly become <code>%20</code>, while many special symbols are encoded to prevent ambiguity.</p>
+        <h3>Why URL Encoding Is Important</h3>
+        <ul>
+            <li>Prevents malformed URLs</li>
+            <li>Preserves special characters</li>
+            <li>Ensures compatibility between browsers and servers</li>
+            <li>Improves API communication</li>
+            <li>Supports reliable data transmission</li>
+        </ul>
+        <p>Without proper encoding, URLs containing reserved characters may not function as intended.</p>
+
+        <h2>What Is URL Decoding?</h2>
+        <p>URL decoding performs the opposite operation. It converts percent-encoded sequences back into their original readable characters.</p>
+        <p>For example:</p>
+        <table class="example-table">
+            <thead><tr><th>Encoded</th><th>Decoded</th></tr></thead>
+            <tbody>
+                <tr><td><code>Hello%20World</code></td><td>Hello World</td></tr>
+                <tr><td><code>user%40example.com</code></td><td>user@example.com</td></tr>
+                <tr><td><code>A%26B</code></td><td>A&amp;B</td></tr>
+            </tbody>
+        </table>
+        <p>Developers commonly decode values received from:</p>
+        <ul>
+            <li>Query parameters</li>
+            <li>API requests</li>
+            <li>Form submissions</li>
+            <li>Redirect URLs</li>
+            <li>Shared links</li>
+            <li>Database records</li>
+        </ul>
+        <p>A <strong>URL decoder</strong> makes debugging and data inspection significantly easier.</p>
+
+        <h2>URL Encoding vs URL Decoding</h2>
+        <table class="example-table">
+            <thead><tr><th>Feature</th><th>URL Encoding</th><th>URL Decoding</th></tr></thead>
+            <tbody>
+                <tr><td>Purpose</td><td>Converts text into URL-safe format</td><td>Restores readable text</td></tr>
+                <tr><td>Input</td><td>Plain text or URL</td><td>Percent-encoded string</td></tr>
+                <tr><td>Output</td><td>Encoded values</td><td>Original characters</td></tr>
+                <tr><td>Common Use Cases</td><td>APIs, URLs, forms</td><td>Debugging, parsing, processing</td></tr>
+                <tr><td>Typical Users</td><td>Developers, webmasters</td><td>Developers, analysts, testers</td></tr>
+            </tbody>
+        </table>
+        <p>Encoding prepares data for transmission, while decoding restores it for interpretation.</p>
+
+        <h2>Common Characters That Get Encoded</h2>
+        <p>Many reserved characters are converted into percent-encoded values.</p>
+        <table class="example-table">
+            <thead><tr><th>Character</th><th>Encoded Value</th></tr></thead>
+            <tbody>
+                <tr><td>Space</td><td><code>%20</code></td></tr>
+                <tr><td>@</td><td><code>%40</code></td></tr>
+                <tr><td>&amp;</td><td><code>%26</code></td></tr>
+                <tr><td>=</td><td><code>%3D</code></td></tr>
+                <tr><td>?</td><td><code>%3F</code></td></tr>
+                <tr><td>/</td><td><code>%2F</code></td></tr>
+                <tr><td>:</td><td><code>%3A</code></td></tr>
+                <tr><td>#</td><td><code>%23</code></td></tr>
+                <tr><td>+</td><td><code>%2B</code></td></tr>
+                <tr><td>%</td><td><code>%25</code></td></tr>
+            </tbody>
+        </table>
+        <p>Encoding these symbols helps avoid conflicts with URL syntax and ensures consistent behavior across platforms.</p>
+        <p>For example:</p>
+        <div class="code-block">Original:
+https://example.com/search?q=red & blue
+
+Encoded:
+https://example.com/search?q=red%20%26%20blue</div>
+
+        <h2>Benefits of Using Our URL Encoder & Decoder</h2>
+        <p>OrkaTool's <strong>URL Encoder & Decoder</strong> offers several practical advantages:</p>
+        <ul>
+            <li>✅ Instant encoding and decoding</li>
+            <li>✅ Free to use</li>
+            <li>✅ Browser-based processing</li>
+            <li>✅ No software installation required</li>
+            <li>✅ Supports long URLs and text strings</li>
+            <li>✅ Improves API compatibility</li>
+            <li>✅ Mobile-friendly interface</li>
+            <li>✅ Fast performance</li>
+            <li>✅ Easy copy-and-paste workflow</li>
+            <li>✅ Suitable for beginners and professionals</li>
+        </ul>
+        <p>Because processing occurs directly in your browser, you can convert data quickly whenever needed.</p>
+
+        <h2>Common Use Cases</h2>
+        <p>URL encoding and decoding appear in many areas of modern web development.</p>
+        <h3>REST APIs</h3>
+        <p>Query parameters often require encoding before transmission.</p>
+        <p>Example: <code>name=John Doe</code> becomes <code>name=John%20Doe</code></p>
+        <h3>Query Parameters</h3>
+        <p>Search terms, filters, and user inputs frequently contain spaces or symbols that must be encoded.</p>
+        <h3>Form Submissions</h3>
+        <p>Web forms automatically encode special characters before sending data.</p>
+        <h3>Search URLs</h3>
+        <p>Search engines often encode phrases containing spaces or punctuation.</p>
+        <h3>Database Values</h3>
+        <p>Applications may encode stored URLs before displaying or processing them.</p>
+        <h3>Email Links</h3>
+        <p>Mail links and tracking URLs often contain encoded parameters.</p>
+        <h3>Web Development</h3>
+        <p>Developers use encoding when generating dynamic links or routing requests.</p>
+        <h3>Data Transmission</h3>
+        <p>Encoding ensures reliable communication between browsers, servers, and third-party services.</p>
+
+        <h2>Best Practices for URL Encoding</h2>
+        <ul>
+            <li><strong>Encode Query Parameter Values</strong> – User-generated input should be encoded before being added to a URL.</li>
+            <li><strong>Avoid Double Encoding</strong> – Encoding an already encoded value may produce incorrect results (e.g., <code>Hello%2520World</code> instead of <code>Hello%20World</code>).</li>
+            <li><strong>Decode Only Trusted Data</strong> – Always verify external input before processing decoded values.</li>
+            <li><strong>Preserve URL Integrity</strong> – Encode only the necessary portions of a URL rather than the entire address indiscriminately.</li>
+            <li><strong>Test Generated URLs</strong> – Verify links in browsers or applications before deploying them to production.</li>
+            <li><strong>Use Standard Encoding Methods</strong> – Follow widely accepted percent-encoding conventions to maximize compatibility across platforms.</li>
+        </ul>
+
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+            <div class="faq-item">
+                <button class="faq-question">What is URL encoding? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>URL encoding converts special characters into a percent-based format so they can be safely included in web addresses and transmitted across the internet.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">What is URL decoding? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>URL decoding restores encoded characters to their original readable form.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Why are spaces encoded as %20? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Spaces are not valid in URLs, so they are commonly represented by <code>%20</code> using percent encoding.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is URL encoding required for APIs? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Many APIs expect parameters to be properly encoded, especially when values contain spaces or reserved characters.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can this tool decode encoded URLs? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. The decoder converts percent-encoded values back into readable text.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does encoding change the original data? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. Encoding changes only the representation used for transmission. Decoding restores the original content.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is this tool free? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. OrkaTool provides this URL Encoder & Decoder free of charge.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Does this tool store my URLs? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>The tool is designed for browser-based processing, allowing quick conversions without requiring software installation.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Can I encode long URLs? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Yes. Long links, query strings, and text values can all be encoded for safe transmission.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is URL encoding important for SEO and web development? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Proper encoding helps ensure that URLs are interpreted correctly by browsers, servers, and applications. It also prevents errors caused by special characters and contributes to reliable website functionality.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">Is URL encoding the same as encryption? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>No. URL encoding is a formatting technique that improves compatibility. It does not secure or hide information.</p></div>
+            </div>
+            <div class="faq-item">
+                <button class="faq-question">When should I decode a URL? <span class="faq-icon">+</span></button>
+                <div class="faq-answer"><p>Decoding is useful when inspecting query parameters, debugging applications, reviewing API responses, or reading encoded links.</p></div>
+            </div>
+        </div>
+
+        <div class="conclusion-box">
+            <h2>Encode and decode with confidence</h2>
+            <p>A <strong>URL Encoder & Decoder</strong> is an indispensable utility for modern web development, API integration, and data transmission. Use OrkaTool's free online tool to keep your URLs safe, compatible, and error-free – directly in your browser, no installation needed.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+    (function() {
+        const faqItems = document.querySelectorAll('.url-content-section .faq-item');
+        faqItems.forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                faqItems.forEach(other => {
+                    if (other !== item && other.classList.contains('open')) {
+                        other.classList.remove('open');
+                    }
+                });
+                item.classList.toggle('open');
+            });
+        });
+    })();
+</script>
+<!-- ========== URL ENCODER & DECODER CONTENT SECTION (END) ========== -->
+<script src="../footer.js"></script>
+</body>
+</html>
